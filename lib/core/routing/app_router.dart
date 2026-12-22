@@ -1,3 +1,4 @@
+import '../widgets/arena_ui.dart';
 import '../../sports/domain.dart';
 import 'package:flutter/material.dart';
 import '../../presentation/views/auth/login_page.dart';
@@ -43,9 +44,7 @@ class AppRouter {
           createTournament,
           matchMaking,
         }.contains(settings.name)) {
-      return _buildRoute(
-        const Scaffold(body: Center(child: Text('Organizer access required.'))),
-      );
+      return _buildRoute(const ArenaStatePage('Organizer access required.'));
     }
     if (settings.name == signUp) return _buildRoute(const SignUpPage());
     if (settings.name == userPanel || settings.name == adminPanel) {
@@ -60,9 +59,7 @@ class AppRouter {
         }
       }
     }
-    return _buildRoute(
-      const Scaffold(body: Center(child: Text('Page unavailable.'))),
-    );
+    return _buildRoute(const ArenaStatePage('Page unavailable.'));
   }
 
   static Route<dynamic> _buildRoute(Widget page) {

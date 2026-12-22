@@ -1,3 +1,4 @@
+import '../../core/widgets/arena_ui.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../commands.dart';
@@ -315,13 +316,15 @@ class _PlayHistoryState extends State<PlayHistory> {
             ),
           if (invalid) const Text('Match changed. Refresh before editing.'),
           if (state != null) ...[
-            Text(
-              "${state!['home']['name']} vs ${state!['away']['name']}",
-              style: Theme.of(context).textTheme.titleMedium,
+            ArenaBanner(
+              label: organizer ? 'Result review' : 'Scoring history',
+              icon: Icons.history,
+              title: "${state!['home']['name']} vs ${state!['away']['name']}",
             ),
+            const SizedBox(height: 14),
             if (organizer) ...[
               if (state!['locked'] == true)
-                const Text(
+                const ArenaNotice(
                   'Result locked. The next match started or this competition ended.',
                 ),
               for (final r in state!['revisions'] ?? [])

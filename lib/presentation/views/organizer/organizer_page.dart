@@ -1,3 +1,4 @@
+import '../../../core/widgets/arena_ui.dart';
 import '../../../sports/domain.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -44,6 +45,7 @@ class OrganizerPage extends StatelessWidget {
                       child: const Text('Reload application'),
                     ),
                   if (request != null) ...[
+                    const ArenaHeading('Application status'),
                     Card(
                       child: Padding(
                         padding: const EdgeInsets.all(20),
@@ -91,7 +93,9 @@ class OrganizerPage extends StatelessWidget {
                                               TextButton(
                                                 onPressed: () =>
                                                     Navigator.pop(c, false),
-                                                child: const Text('Keep pending'),
+                                                child: const Text(
+                                                  'Keep pending',
+                                                ),
                                               ),
                                               FilledButton(
                                                 onPressed: () =>
@@ -171,12 +175,13 @@ class _ApplicationFormState extends State<_ApplicationForm> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          'Host tournaments',
-          style: Theme.of(context).textTheme.headlineSmall,
+        ArenaBanner(
+          icon: Icons.badge_outlined,
+          label: 'Organizer application',
+          title: 'Host tournaments',
+          detail: '${widget.name}\n${widget.email}',
         ),
-        const SizedBox(height: 8),
-        Text('${widget.name}\n${widget.email}'),
+        const ArenaHeading('Organization'),
         field('Club or organization', 2, 100, (v) => organization = v),
         field('City', 2, 80, (v) => city = v),
         const SizedBox(height: 16),
@@ -200,7 +205,7 @@ class _ApplicationFormState extends State<_ApplicationForm> {
           (v) => experience = v,
         ),
         field('Why apply? (20 to 500 characters)', 20, 500, (v) => reason = v),
-        const Text('Select sports to organize'),
+        const ArenaHeading('Select sports to organize'),
         Wrap(
           spacing: 8,
           children: [

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="arena_launch">#231C24</color>
+    <style name="ArenaLaunchBase" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:statusBarColor">@color/arena_launch</item>
+        <item name="android:navigationBarColor">@color/arena_launch</item>
+    </style>
+    <style name="LaunchTheme" parent="ArenaLaunchBase" />
+</resources>

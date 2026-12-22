@@ -1,3 +1,4 @@
+import '../../core/widgets/arena_ui.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import '../domain.dart';
@@ -48,10 +49,7 @@ Widget pausedReviewBanner(BuildContext context, ScoringController controller) {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.pause_circle_outline,
-            color: scheme.onSecondaryContainer,
-          ),
+          Icon(Icons.pause_circle_outline, color: scheme.onSecondaryContainer),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -109,10 +107,7 @@ Future<String?> showReasonDialog(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (message != null) ...[
-              Text(message),
-              const SizedBox(height: 12),
-            ],
+            if (message != null) ...[Text(message), const SizedBox(height: 12)],
             TextField(
               maxLength: maxLength,
               decoration: InputDecoration(labelText: label),
@@ -217,7 +212,7 @@ class _MatchTimelineTabState extends State<MatchTimelineTab> {
         if (loading && rows.isEmpty) const LinearProgressIndicator(),
         if (error != null) Text(error!),
         if (!loading && rows.isEmpty && error == null)
-          const Text('No events recorded yet.'),
+          const ArenaNotice('No events recorded yet.'),
         for (final doc in rows)
           Builder(
             builder: (context) {

@@ -68,6 +68,46 @@ void main() {
     await bloc.close();
     await repo.sessions.close();
   });
+  for (final dark in [true, false]) {
+    testWidgets('Sign in to reset keeps the email at large text, dark=$dark', (
+      t,
+    ) async {
+      await t.binding.setSurfaceSize(const Size(320, 580));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.pumpWidget(
+        BlocProvider.value(
+          value: bloc,
+          child: MaterialApp(
+            theme: dark ? ThemeData.dark() : ThemeData.light(),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(1.6)),
+              child: child!,
+            ),
+            home: const LoginPage(),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      await t.enterText(find.byType(TextFormField).first, 'user@example.org');
+      Future<void> tap(Finder f) async {
+        await t.ensureVisible(f);
+        await t.pumpAndSettle();
+        await t.tap(f);
+        await t.pumpAndSettle();
+      }
+
+      await tap(find.byTooltip('Show password'));
+      expect(find.byTooltip('Hide password'), findsOneWidget);
+      await tap(find.text('Forgot Password?'));
+      expect(find.text('user@example.org'), findsOneWidget);
+      await tap(find.text('Back to sign in'));
+      expect(find.text('Sign In'), findsOneWidget);
+      expect(repo.requests, 0);
+      expect(t.takeException(), isNull);
+    });
+  }
   test('new profiles have exactly the allowed participant fields', () {
     final data = UserModel.newParticipant(' Captain ');
     expect(

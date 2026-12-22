@@ -335,11 +335,24 @@ class ScheduleView extends StatelessWidget {
         : 'Time and playing area not assigned yet';
     return Card(
       child: ListTile(
-        title: Text('$home vs $away'),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('$home vs $away'),
+            if (f.scoreSummary != null)
+              Text(
+                f.scoreSummary!,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+          ],
+        ),
         subtitle: Text(
           '$roundName ${f.position} • ${matchStatusLabel(f.status)}\n$time',
         ),
-        trailing: f.scoreSummary != null ? Text(f.scoreSummary!) : null,
+        trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => Navigator.pushNamed(
           context,
           '/${bracket.sport.root}/publicFixtures/${f.id}',
@@ -714,7 +727,9 @@ class _OrganizerBracketState extends State<OrganizerBracketPage> {
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          title: Text(assign ? 'Replace current scorer?' : 'Revoke current scorer?'),
+          title: Text(
+            assign ? 'Replace current scorer?' : 'Revoke current scorer?',
+          ),
           content: Text(
             assign
                 ? 'The current scorer will lose live scoring access immediately.'
@@ -770,10 +785,13 @@ class _OrganizerBracketState extends State<OrganizerBracketPage> {
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                heading(context, event['name'] as String),
-                Text(
-                  '$count confirmed • '
-                  '${drawn ? (published ? 'Bracket published' : 'Draw ready (private)') : 'No draw yet'}',
+                ArenaBanner(
+                  label: 'Tournament management',
+                  icon: Icons.account_tree_outlined,
+                  title: event['name'] as String,
+                  detail:
+                      '$count confirmed • '
+                      '${drawn ? (published ? 'Bracket published' : 'Draw ready (private)') : 'No draw yet'}',
                 ),
                 const SizedBox(height: 8),
                 const Text(
@@ -1053,8 +1071,9 @@ class _PublicFixtureState extends State<PublicFixturePage> {
                 children: [
                   if (snapshot.requireData.metadata.isFromCache)
                     const Text('Cached match • Waiting for server'),
-                  Card(
-                    child: Padding(
+                  ArenaScoreboard(
+                    accent: widget.sport.accent,
+                    builder: (context) => Padding(
                       padding: const EdgeInsets.all(16),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1069,7 +1088,9 @@ class _PublicFixtureState extends State<PublicFixturePage> {
                             const SizedBox(height: 6),
                             Chip(
                               avatar: const Icon(Icons.history_edu, size: 16),
-                              label: Text('Corrected • Rev ${f.resultRevision}'),
+                              label: Text(
+                                'Corrected • Rev ${f.resultRevision}',
+                              ),
                             ),
                           ],
                           const SizedBox(height: 8),

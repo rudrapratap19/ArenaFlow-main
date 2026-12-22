@@ -72,8 +72,7 @@ class _EventControlsState extends State<EventControls> {
                   ),
                   onChanged: (v) => refresh(() => reason = v.trim()),
                 ),
-              ]
-              else if (action == 'publish')
+              ] else if (action == 'publish')
                 const Text(
                   'The tournament will appear in discovery. Dates, venue and rules will be locked.',
                 )
@@ -147,7 +146,8 @@ class _EventControlsState extends State<EventControls> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(d['name'], style: Theme.of(c).textTheme.titleMedium),
-            DeadlineView(d, (_) => Text(schedule(d))),
+            const SizedBox(height: 10),
+            DeadlineView(d, (_) => EventFacts(d)),
             if (status == 'open' || status == 'closed') ...[
               Text("${d['confirmedCount']} confirmed of ${d['capacity']}"),
               if (status == 'closed' && d['confirmedCount'] < 2)
@@ -316,29 +316,30 @@ class _PlayerListState extends State<PlayerList> {
           if (r['sport'] != widget.repo.sport.name || r['revision'] is! int) {
             throw const FormatException();
           }
-          return ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: CircleAvatar(child: Text(player.jersey.toString())),
-            title: Text(player.name),
-            subtitle: Text(player.role),
-            onTap: archived || busy || !localCommands
-                ? null
-                : () => open(
-                    c,
-                    EntryPage(
-                      widget.repo,
-                      EntryKind.player,
-                      team: widget.team,
-                      record: EditRecord.fromRow(r),
+          return Card(
+            child: ListTile(
+              leading: ArenaBadge(Icons.person_outline, number: player.jersey),
+              title: Text(player.name),
+              subtitle: Text(player.role),
+              onTap: archived || busy || !localCommands
+                  ? null
+                  : () => open(
+                      c,
+                      EntryPage(
+                        widget.repo,
+                        EntryKind.player,
+                        team: widget.team,
+                        record: EditRecord.fromRow(r),
+                      ),
                     ),
-                  ),
-            trailing: archived || !localCommands
-                ? null
-                : IconButton(
-                    tooltip: 'Archive ${player.name}',
-                    onPressed: busy ? null : () => archive(r),
-                    icon: const Icon(Icons.archive_outlined),
-                  ),
+              trailing: archived || !localCommands
+                  ? null
+                  : IconButton(
+                      tooltip: 'Archive ${player.name}',
+                      onPressed: busy ? null : () => archive(r),
+                      icon: const Icon(Icons.archive_outlined),
+                    ),
+            ),
           );
         },
         key: ValueKey(archived),

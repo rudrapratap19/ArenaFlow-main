@@ -1,3 +1,4 @@
+import '../core/widgets/arena_ui.dart';
 import 'schedule.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' show Timestamp;
 import 'package:flutter/material.dart';
@@ -236,6 +237,21 @@ class _EntryState extends State<EntryPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  ArenaBanner(
+                    label: sport.label,
+                    icon: player
+                        ? Icons.person_outline_rounded
+                        : draft
+                        ? Icons.emoji_events_outlined
+                        : Icons.groups_outlined,
+                    title: player
+                        ? (existing == null ? 'Add player' : 'Edit player')
+                        : draft
+                        ? (existing == null
+                              ? 'Create tournament'
+                              : 'Edit tournament')
+                        : (existing == null ? 'Create team' : 'Rename team'),
+                  ),
                   field(
                     player
                         ? 'Player name'
@@ -273,6 +289,7 @@ class _EntryState extends State<EntryPage> {
                       zone,
                       (v) => setState(() => zone = v as String),
                     ),
+                    const ArenaHeading('Schedule'),
                     dateTile(false),
                     dateTile(true),
                     if (sport == Sport.cricket)
@@ -281,6 +298,7 @@ class _EntryState extends State<EntryPage> {
                       ),
                     if (sport == Sport.volleyball)
                       Text('Sets to win: ${config['bestOf'] ~/ 2 + 1}'),
+                    const ArenaHeading('Competition rules'),
                     const Text('Free entry • Single elimination'),
                     for (final e in sport.options.entries)
                       choice(

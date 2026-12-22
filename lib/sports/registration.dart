@@ -334,7 +334,17 @@ class _SquadState extends State<SquadEditor> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Text(details(settings)),
+              ArenaBanner(
+                label: sport.label,
+                icon: sport.icon,
+                title: widget.entry == null ? 'Select squad' : 'Update squad',
+                detail: details(settings),
+              ),
+              LinearProgressIndicator(
+                value: starters.length / settings.side,
+                semanticsLabel: 'Starting lineup',
+              ),
+              const SizedBox(height: 10),
               if (widget.entry != null)
                 const Text(
                   'Choose the complete replacement squad. Prior versions stay in your history.',
@@ -365,8 +375,20 @@ class _SquadState extends State<SquadEditor> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          "#${p.fields['jerseyNumber']} ${p.fields['displayName']} · ${p.fields['role']}",
+                        Row(
+                          children: [
+                            ArenaBadge(
+                              Icons.person_outline,
+                              number: p.fields['jerseyNumber'],
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                "${p.fields['displayName']} · ${p.fields['role']}",
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                            ),
+                          ],
                         ),
                         Wrap(
                           spacing: 6,

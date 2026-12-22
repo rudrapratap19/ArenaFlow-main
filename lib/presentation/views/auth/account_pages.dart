@@ -1,4 +1,6 @@
+import '../../../core/widgets/arena_ui.dart';
 import 'dart:async';
+import 'auth_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/utils/helpers.dart';
@@ -88,22 +90,31 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         }
         if (state is AuthError) setState(() => error = state.message);
       },
-      builder: (context, state) => _AccountPage(
-        icon: Icons.lock_reset,
-        title: 'Reset password',
-        children: [
-          Text(
-            sent
-                ? 'If an account exists, check your inbox for reset instructions.'
-                : 'Enter your account email to request a reset link.',
-            textAlign: TextAlign.center,
+      builder: (context, state) => AuthLayout(
+        title: sent ? 'Check your inbox' : 'Reset password',
+        subtitle: sent
+            ? 'If an account exists, check your inbox for reset instructions.'
+            : 'Enter your account email and we’ll send you a password reset link.',
+        footer: Center(
+          child: TextButton.icon(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.arrow_back_rounded),
+            label: const Text('Back to sign in'),
           ),
+        ),
+        children: [
           TextFormField(
             key: _field,
             initialValue: widget.email,
             keyboardType: TextInputType.emailAddress,
             enabled: state is! AuthLoading,
-            decoration: const InputDecoration(labelText: 'Email address'),
+            autofillHints: const [AutofillHints.email],
+            autocorrect: false,
+            decoration: const InputDecoration(
+              labelText: 'Email address',
+              prefixIcon: Icon(Icons.mail_outline_rounded),
+              errorMaxLines: 3,
+            ),
             onChanged: (_) {
               if (sent || error != null) {
                 setState(() {
@@ -112,13 +123,22 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 });
               }
             },
-            validator: (v) => Helpers.isValidEmail(v ?? '')
+            validator: (v) => Helpers.isValidEmail(v?.trim() ?? '')
                 ? null
                 : 'Enter a valid email address',
           ),
-          if (error != null) Text(error!, textAlign: TextAlign.center),
+          if (error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
+          const SizedBox(height: 22),
           _SendButton(
             deadline: bloc.resetAvailableAt,
+            primary: true,
             label: sent ? 'Send again' : 'Send reset link',
             onSend: state is AuthLoading
                 ? null
@@ -132,10 +152,6 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     }
                   },
           ),
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Back to sign in'),
-          ),
         ],
       ),
     );
@@ -146,7 +162,9 @@ class _SendButton extends StatefulWidget {
   final DateTime? deadline;
   final String label;
   final VoidCallback? onSend;
+  final bool primary;
   const _SendButton({
+    this.primary = false,
     required this.deadline,
     required this.label,
     required this.onSend,
@@ -189,10 +207,16 @@ class _SendButtonState extends State<_SendButton> {
   }
 
   @override
-  Widget build(BuildContext context) => OutlinedButton(
-    onPressed: seconds > 0 ? null : widget.onSend,
-    child: Text(seconds > 0 ? 'Resend in ${seconds}s' : widget.label),
-  );
+  Widget build(BuildContext context) => widget.primary
+      ? AuthAction(
+          label: seconds > 0 ? 'Resend in ${seconds}s' : widget.label,
+          busy: widget.onSend == null,
+          onPressed: seconds > 0 ? null : widget.onSend,
+        )
+      : OutlinedButton(
+          onPressed: seconds > 0 ? null : widget.onSend,
+          child: Text(seconds > 0 ? 'Resend in ${seconds}s' : widget.label),
+        );
 }
 
 class _AccountPage extends StatelessWidget {
@@ -216,16 +240,10 @@ class _AccountPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  icon,
-                  size: 60,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  title,
-                  style: Theme.of(context).textTheme.headlineSmall,
-                  textAlign: TextAlign.center,
+                ArenaBanner(
+                  label: 'ArenaFlow account',
+                  icon: icon,
+                  title: title,
                 ),
                 for (final child in children) ...[
                   const SizedBox(height: 16),

@@ -1,3 +1,5 @@
+import '../../core/widgets/arena_ui.dart';
+import '../../core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../domain.dart';
 import '../repository.dart';
@@ -410,8 +412,9 @@ class _BasketballLiveScorerPageState extends State<BasketballLiveScorerPage> {
                 child: ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    Card(
-                      child: Padding(
+                    ArenaScoreboard(
+                      accent: AppColors.basketballColor,
+                      builder: (context) => Padding(
                         padding: const EdgeInsets.all(16),
                         child: Column(
                           children: [
@@ -633,12 +636,9 @@ class _BasketballLiveScorerPageState extends State<BasketballLiveScorerPage> {
                       ),
                     ],
                     const SizedBox(height: 16),
-                    Text(
-                      'Recent events',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
+                    const ArenaHeading('Recent events'),
                     if (controller.recentEvents.isEmpty)
-                      const Text('No events recorded yet.'),
+                      const ArenaNotice('No events recorded yet.'),
                     for (final e in controller.recentEvents.reversed)
                       Builder(
                         builder: (context) {

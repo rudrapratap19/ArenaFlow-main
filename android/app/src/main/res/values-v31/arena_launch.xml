@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="LaunchTheme" parent="ArenaLaunchBase">
+        <item name="android:windowSplashScreenBackground">@color/arena_launch</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/arena_splash_icon</item>
+    </style>
+</resources>

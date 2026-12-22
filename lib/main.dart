@@ -1,3 +1,5 @@
+import 'core/widgets/arena_ui.dart';
+import 'core/widgets/arena_splash.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'presentation/views/auth/account_pages.dart';
 import 'package:flutter/foundation.dart';
@@ -15,52 +17,65 @@ import 'presentation/blocs/auth/auth_bloc.dart';
 import 'presentation/blocs/theme/theme_cubit.dart';
 import 'firebase_options.dart';
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  try {
-    await clearLegacySession();
-    const local = kDebugMode && bool.fromEnvironment('USE_EMULATORS');
-    final app = local
-        ? await Firebase.initializeApp(
-            name: 'demo-arenaflow',
-            options: const FirebaseOptions(
-              appId: '1:1234567890:android:1234567890abcdef',
-              projectId: 'demo-arenaflow',
-              messagingSenderId: '1234567890',
-              apiKey: 'demo-api-key',
+  runApp(
+    FutureBuilder<FirebaseService>(
+      future: _initialize(),
+      builder: (context, snapshot) {
+        if (snapshot.hasData) {
+          return ArenaFlowApp(firebaseService: snapshot.requireData);
+        }
+        if (snapshot.hasError) {
+          return const MaterialApp(
+            debugShowCheckedModeBanner: false,
+            home: ArenaStatePage(
+              'Unable to start ArenaFlow. Please restart the app.',
             ),
-          )
-        : await Firebase.initializeApp(
-            options: DefaultFirebaseOptions.currentPlatform,
           );
-    if (!local &&
-        !kIsWeb &&
-        defaultTargetPlatform == TargetPlatform.android &&
-        const bool.fromEnvironment('ENABLE_APP_CHECK')) {
-      await FirebaseAppCheck.instanceFor(app: app).activate(
-        androidProvider: kDebugMode
-            ? AndroidProvider.debug
-            : AndroidProvider.playIntegrity,
-      );
-    }
-    final service = FirebaseService(app);
-    if (local) {
-      await service.auth.useAuthEmulator('localhost', 9099);
-      service.firestore.useFirestoreEmulator('localhost', 8080);
-    }
-    runApp(ArenaFlowApp(firebaseService: service));
-  } catch (_) {
-    runApp(
-      const MaterialApp(
-        home: Scaffold(
-          body: Center(
-            child: Text('Unable to start ArenaFlow. Please restart the app.'),
+        }
+        return const MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: ArenaSplash(),
+        );
+      },
+    ),
+  );
+}
+
+Future<FirebaseService> _initialize() async {
+  await clearLegacySession();
+  const local = kDebugMode && bool.fromEnvironment('USE_EMULATORS');
+  final app = local
+      ? await Firebase.initializeApp(
+          name: 'demo-arenaflow',
+          options: const FirebaseOptions(
+            appId: '1:1234567890:android:1234567890abcdef',
+            projectId: 'demo-arenaflow',
+            messagingSenderId: '1234567890',
+            apiKey: 'demo-api-key',
           ),
-        ),
-      ),
+        )
+      : await Firebase.initializeApp(
+          options: DefaultFirebaseOptions.currentPlatform,
+        );
+  if (!local &&
+      !kIsWeb &&
+      defaultTargetPlatform == TargetPlatform.android &&
+      const bool.fromEnvironment('ENABLE_APP_CHECK')) {
+    await FirebaseAppCheck.instanceFor(app: app).activate(
+      androidProvider: kDebugMode
+          ? AndroidProvider.debug
+          : AndroidProvider.playIntegrity,
     );
   }
+  final service = FirebaseService(app);
+  if (local) {
+    await service.auth.useAuthEmulator('localhost', 9099);
+    service.firestore.useFirestoreEmulator('localhost', 8080);
+  }
+  return service;
 }
 
 class ArenaFlowApp extends StatelessWidget {
@@ -112,9 +127,7 @@ class ArenaFlowApp extends StatelessWidget {
                           : state is AuthProfileUnavailable
                           ? const _ProfileRecovery()
                           : state is AuthInitial || state is AuthLoading
-                          ? const Scaffold(
-                              body: Center(child: CircularProgressIndicator()),
-                            )
+                          ? const ArenaSplash()
                           : null,
                       onGenerateRoute: (settings) => AppRouter.generateRoute(
                         settings,
@@ -136,24 +149,18 @@ class ArenaFlowApp extends StatelessWidget {
 class _ProfileRecovery extends StatelessWidget {
   const _ProfileRecovery();
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text('Unable to open your profile.'),
-          FilledButton(
-            onPressed: () => context.read<AuthBloc>().add(AuthCheckRequested()),
-            child: const Text('Retry'),
-          ),
-          TextButton(
-            onPressed: () =>
-                context.read<AuthBloc>().add(AuthLogoutRequested()),
-            child: const Text('Sign out'),
-          ),
-        ],
+  Widget build(BuildContext context) => ArenaStatePage(
+    'Unable to open your profile.',
+    actions: [
+      FilledButton(
+        onPressed: () => context.read<AuthBloc>().add(AuthCheckRequested()),
+        child: const Text('Retry'),
       ),
-    ),
+      TextButton(
+        onPressed: () => context.read<AuthBloc>().add(AuthLogoutRequested()),
+        child: const Text('Sign out'),
+      ),
+    ],
   );
 }
 

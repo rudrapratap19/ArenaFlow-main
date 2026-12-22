@@ -19,14 +19,15 @@ DateTime instant(DateTime wallTime, String zone) =>
 String clock(DateTime value) => DateFormat('d MMM yyyy, HH:mm').format(value);
 String when(Fields event, String field) =>
     clock(wall((event[field] as Timestamp).toDate(), event['timeZone']));
+String registrationStatus(Fields event) =>
+    event['status'] == 'open' &&
+        !(event['registrationDeadline'] as Timestamp).toDate().isAfter(
+          DateTime.now(),
+        )
+    ? 'closed'
+    : event['status'];
 String schedule(Fields event) {
-  final status =
-      event['status'] == 'open' &&
-          !(event['registrationDeadline'] as Timestamp).toDate().isAfter(
-            DateTime.now(),
-          )
-      ? 'closed'
-      : event['status'];
+  final status = registrationStatus(event);
   return '${event['venue']} • ${event['timeZone']}\nStarts ${when(event, 'startsAt')}\nRegistration deadline ${when(event, 'registrationDeadline')}\n$status • ${event['confirmedCount']}/${event['capacity']} teams • Free';
 }
 
