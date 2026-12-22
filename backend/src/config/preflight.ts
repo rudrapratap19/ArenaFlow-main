@@ -21,6 +21,7 @@ export type PreflightInput = {
       string,
       {
         name?: string;
+        workers_dev?: boolean;
         vars?: Record<string, unknown>;
         secrets?: { required?: string[] };
         ratelimits?: unknown[];
@@ -133,7 +134,11 @@ export function validateStagingPreflight(
       errors.push("api_missing_rate_limits");
     }
     if (!Array.isArray(apiCfg.routes) || apiCfg.routes.length === 0) {
-      blockers.push("missing_api_controlled_route");
+      if (apiCfg.workers_dev === true) {
+        warnings.push("staging_uses_temporary_workers_dev");
+      } else {
+        blockers.push("missing_api_controlled_route");
+      }
     }
     if (apiCfg.vars?.MAINTENANCE_MODE !== "true") {
       warnings.push("api_initial_maintenance_mode_is_false");

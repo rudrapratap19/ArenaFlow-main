@@ -6,12 +6,13 @@
   "env": {
     "staging": {
       "name": "arenaflow-api-staging",
+      "workers_dev": true,
       "vars": {
         "ARENA_ENV": "staging",
         "FIREBASE_PROJECT_ID": "arenaflow-staging",
         "FIRESTORE_DATABASE_ID": "(default)",
-        "FIREBASE_ANDROID_APP_ID": "",
-        "MAINTENANCE_MODE": "false",
+        "FIREBASE_ANDROID_APP_ID": "1:873498019005:android:1ab5f17af0afbcfdb523d4",
+        "MAINTENANCE_MODE": "true",
         "MAINTENANCE_CHECK_DOC": "false"
       },
       "secrets": {

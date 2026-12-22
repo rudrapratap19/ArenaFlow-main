@@ -96,3 +96,15 @@ test("6H.1: validateStagingPreflight flags missing Android App ID and route as b
   assert.ok(report.warnings.includes("api_initial_maintenance_mode_is_false"));
   assert.ok(report.warnings.includes("scheduler_enabled_before_h6_gate"));
 });
+
+test("6H.1: validateStagingPreflight accepts zero-cost staging-only workers_dev with warning", () => {
+  const input = validInput();
+  input.apiWrangler.env!.staging.routes = [];
+  input.apiWrangler.env!.staging.workers_dev = true;
+
+  const report = validateStagingPreflight(input);
+  assert.equal(report.readiness, "ready");
+  assert.deepEqual(report.errors, []);
+  assert.deepEqual(report.blockers, []);
+  assert.ok(report.warnings.includes("staging_uses_temporary_workers_dev"));
+});

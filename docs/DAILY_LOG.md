@@ -272,3 +272,11 @@ Built read-only staging preflight tooling and H8 documentation templates (zero l
 
 - Added `backend/src/config/preflight.ts`, `backend/test/stage6h-preflight.mjs` (`npm.cmd run preflight:staging --prefix backend`), `backend/test/stage6h.test.ts`, [STAGING_RUNBOOK.md](STAGING_RUNBOOK.md), and [STAGING_VERIFICATION.md](STAGING_VERIFICATION.md).
 - Verification: `tsc --noEmit` **0 errors**, backend unit **217 / 217 passed**, `preflight:staging` reported `errors: []`, `readiness: "blocked"` with exact SHA-256 digests and 4 external blockers: `missing_staging_android_app_id`, `missing_api_controlled_route`, `staging_api_secret_not_provisioned`, `staging_scheduler_secret_not_provisioned` (plus warning `api_initial_maintenance_mode_is_false`).
+
+### Stage 6H H3 — Controlled staging deploy — 2026-12-22
+- Cleared all 4 external blockers at **₹0** cost (`arenaflow-2db49` untouched, billing off):
+  - Registered `com.rudrapratap.arenaflow.staging` (`1:873498019005:android:1ab5f17af0afbcfdb523d4`) in `arenaflow-staging`, updated `backend/wrangler.json` (`MAINTENANCE_MODE: "true"`, staging-only `workers_dev: true`), `preflight.ts`, `environment.test.ts`, and `stage6h.test.ts` (**218 / 218** unit tests, `check:env` **6 / 6**, `check:bundles` **4 / 4**).
+  - Created least-privilege IAM roles `arenaflowApiRole` (6 perms, no `list`) and `arenaflowSchedulerRole` (5 perms, no `delete`/`firebaseauth`) in `arenaflow-staging`, uploaded `FIREBASE_SERVICE_ACCOUNT_JSON` to both Workers via Wrangler (verified secret names only; local keys deleted).
+- Deployed `firestore.indexes.json` (**14** composite indexes + `versions.players` exemption) to `arenaflow-staging` (locked rules still active).
+- Deployed `arenaflow-api-staging` to `https://arenaflow-api-staging.rpsinghiiitr.workers.dev` (Version ID `6725e16c-8f75-48f9-859e-dab454901d1c`, **156.01 KiB** / **47.75 KiB** gzip, **Worker Startup Time: 3 ms**, `preview_urls: false`, `SCHEDULER_ENABLED: "false"`).
+- Live smoke probes passed: `GET /health` → `200` (`cache-control: no-store`, `x-request-id: 37f0521f-90c3-459f-b4b4-df4e84b3ac87`, `{"status":"ok"}`), `GET /sports/football` → `404`, unauthenticated `GET /v1/sports/football/operations/freshkey1234567890` → `401`.

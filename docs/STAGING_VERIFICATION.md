@@ -1,19 +1,16 @@
 # ArenaFlow Staging Verification Matrix (Stage 6H)
 
-**Status:** **Not yet executed against hosted staging.** Every row requiring live Firebase/Cloudflare services is honestly marked `BLOCKED` until H2 prerequisites are supplied. No skipped or blocked test is counted as a pass.
+**Status:** **H3 deployed & basic H4 smoke checks passed** (`https://arenaflow-api-staging.rpsinghiiitr.workers.dev`, version `6725e16c-8f75-48f9-859e-dab454901d1c`, `MAINTENANCE_MODE: "true"`, `SCHEDULER_ENABLED: "false"`, billing off, `arenaflow-2db49` untouched). Remaining authenticated H4–H7 rows remain `BLOCKED` until staging test accounts + App Check debug token are exercised. No skipped or blocked test is counted as a pass.
 
 ---
 
-## 1. H1 — Read-Only Preflight Evidence
-- Command: `npm.cmd run preflight:staging --prefix backend`
-- Latest local result recorded in [DAILY_LOG.md](DAILY_LOG.md): `errors: []`, `readiness: "blocked"` (expected external prerequisites listed below).
-
-| Blocker | Action Needed | Owner |
-|---|---|---|
-| `missing_staging_android_app_id` | Register staging Android app in `arenaflow-staging`, set `FIREBASE_ANDROID_APP_ID`, update `environment.test.ts` | Release owner |
-| `missing_api_controlled_route` | Attach controlled staging route/domain in Cloudflare | Release owner |
-| `staging_api_secret_not_provisioned` | Grant `runtime-role.json` to `arenaflow-api@arenaflow-staging` and upload secret via Wrangler | Release owner |
-| `staging_scheduler_secret_not_provisioned` | Create `arenaflow-scheduler@arenaflow-staging`, grant `scheduler-role.json`, and upload secret via Wrangler | Release owner |
+## 1. H1–H3 — Provisioning & Deploy Evidence
+- `FIREBASE_ANDROID_APP_ID`: `1:873498019005:android:1ab5f17af0afbcfdb523d4` (`com.rudrapratap.arenaflow.staging`).
+- Zero-cost staging route: `env.staging.workers_dev: true` (warning `staging_uses_temporary_workers_dev` tracked; `production` & `scheduler` stay `workers_dev: false`, `preview_urls: false`).
+- IAM custom roles created in `arenaflow-staging` only: `arenaflowApiRole` (6 perms, no `list`) and `arenaflowSchedulerRole` (5 perms, no `delete`/`firebaseauth`).
+- Encrypted `FIREBASE_SERVICE_ACCOUNT_JSON` secret confirmed via `wrangler secret list` on both `arenaflow-api-staging` and `arenaflow-scheduler-staging` (local key files deleted after upload).
+- `firestore.indexes.json` (**14** composite indexes + `versions.players` exemption) deployed to `arenaflow-staging` while locked deny-all rules remain active.
+- `arenaflow-api-staging` deployed cleanly: **156.01 KiB** (`47.75 KiB` gzip), **Worker Startup Time: 3 ms**, Version ID `6725e16c-8f75-48f9-859e-dab454901d1c`.
 
 ---
 
@@ -21,9 +18,10 @@
 
 | Test | Status | Evidence / Run ID |
 |---|---|---|
-| `GET /health` liveness + headers | BLOCKED | Needs staging deploy |
-| Authorized `GET /v1/sports/football/operations/{freshKey}` | BLOCKED | Needs App Check + Auth + secret |
-| Missing/expired/wrong-app token denied | BLOCKED | Needs staging deploy |
+| `GET /health` liveness + headers | **PASSED** | `200`, `cache-control: no-store`, `x-request-id: 37f0521f-90c3-459f-b4b4-df4e84b3ac87`, `{"status":"ok"}` |
+| `GET /sports/football` (non-`/v1` route) | **PASSED** | `404`, `cache-control: no-store`, `x-request-id: d4cb6187-ca24-46da-96fa-f767cf1bc1af` |
+| Authorized `GET /v1/sports/football/operations/{freshKey}` | BLOCKED | Needs App Check debug token + Auth test user |
+| Missing/expired/wrong-app token denied | **PASSED (missing)** | Unauth `GET /v1/sports/football/operations/freshkey1234567890` → `401`, `x-request-id: fc7b1b35-4532-4586-96fa-f767cf1bc1af` |
 | Disabled/revoked/suspended account denied | BLOCKED | Needs staging test accounts |
 | Cross-sport / wrong organizer / replaced scorer denied | BLOCKED | Needs staging test accounts |
 | Duplicate mutation idempotency replay | BLOCKED | Needs staging deploy |

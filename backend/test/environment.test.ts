@@ -43,12 +43,13 @@ for (const stage of ["staging", "production"] as const) {
     stage + " pins bindings and rejects local or crossed environments",
     () => {
       assert.equal(entry.name, "arenaflow-api-" + stage);
-      assert.deepEqual(Object.keys(entry).sort(), [
-        "name",
-        "ratelimits",
-        "secrets",
-        "vars",
-      ]);
+      const expectedKeys =
+        stage === "staging"
+          ? ["name", "ratelimits", "secrets", "vars", "workers_dev"]
+          : ["name", "ratelimits", "secrets", "vars"];
+      assert.deepEqual(Object.keys(entry).sort(), expectedKeys);
+      if (stage === "staging") assert.equal(entry.workers_dev, true);
+      else assert.equal(entry.workers_dev, undefined);
       assert.deepEqual(entry.secrets.required, [
         "FIREBASE_SERVICE_ACCOUNT_JSON",
       ]);
@@ -58,11 +59,11 @@ for (const stage of ["staging", "production"] as const) {
           stage === "production"
             ? json("../../firebase.json").flutter.platforms.android.default
                 .appId
-            : "",
+            : "1:873498019005:android:1ab5f17af0afbcfdb523d4",
         ARENA_ENV: stage,
         FIREBASE_PROJECT_ID: projects[stage],
         FIRESTORE_DATABASE_ID: "(default)",
-        MAINTENANCE_MODE: "false",
+        MAINTENANCE_MODE: stage === "staging" ? "true" : "false",
         MAINTENANCE_CHECK_DOC: "false",
       });
       assert.equal(hostedTarget(stage, vars).projectId, projects[stage]);
