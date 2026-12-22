@@ -48,7 +48,7 @@ class MatchRepository {
       final results = await Future.wait([
         _getTournamentMatchesSnapshot(),
       ]);
-      final tournamentMatches = results[0] as List<MatchModel>;
+      final tournamentMatches = results[0];
       final allMatches = [...regularMatches, ...tournamentMatches];
       
       // Enrich with team names
@@ -78,7 +78,7 @@ class MatchRepository {
       final results = await Future.wait([
         _getTournamentMatchesSnapshotByAdmin(adminId),
       ]);
-      final tournamentMatches = results[0] as List<MatchModel>;
+      final tournamentMatches = results[0];
       final allMatches = [...regularMatches, ...tournamentMatches];
 
       final enrichedMatches = await _enrichMatchesWithTeamNames(allMatches);
@@ -107,7 +107,7 @@ class MatchRepository {
       final results = await Future.wait([
         _getTournamentMatchesByStatus('Live'),
       ]);
-      final tournamentMatches = results[0] as List<MatchModel>;
+      final tournamentMatches = results[0];
       final allMatches = [...regularMatches, ...tournamentMatches];
       
       // Enrich with team names
@@ -135,7 +135,7 @@ class MatchRepository {
       final results = await Future.wait([
         _getTournamentMatchesByStatusAndAdmin('Live', adminId),
       ]);
-      final tournamentMatches = results[0] as List<MatchModel>;
+      final tournamentMatches = results[0];
       final allMatches = [...regularMatches, ...tournamentMatches];
 
       final enrichedMatches = await _enrichMatchesWithTeamNames(allMatches);
@@ -163,7 +163,7 @@ class MatchRepository {
       final results = await Future.wait([
         _getTournamentMatchesByStatus('Scheduled'),
       ]);
-      final tournamentMatches = results[0] as List<MatchModel>;
+      final tournamentMatches = results[0];
       final allMatches = [...regularMatches, ...tournamentMatches];
       
       // Enrich with team names
@@ -194,7 +194,7 @@ class MatchRepository {
       final results = await Future.wait([
         _getTournamentMatchesByStatusAndAdmin('Scheduled', adminId),
       ]);
-      final tournamentMatches = results[0] as List<MatchModel>;
+      final tournamentMatches = results[0];
       final allMatches = [...regularMatches, ...tournamentMatches];
 
       final enrichedMatches = await _enrichMatchesWithTeamNames(allMatches);
@@ -222,31 +222,25 @@ class MatchRepository {
 
   // Update Match
   Future<void> updateMatch(MatchModel match) async {
-    print('[DEBUG] Updating match: ${match.id}');
     
     try {
       // Try regular matches collection first
       var matchDoc = await _firebaseService.getMatchDoc(match.id).get();
       DocumentReference docRef = _firebaseService.getMatchDoc(match.id);
       
-      print('[DEBUG] Match exists in regular collection: ${matchDoc.exists}');
       
       // If not found, try tournament matches collection
       if (!matchDoc.exists) {
         matchDoc = await _firebaseService.getTournamentMatchDoc(match.id).get();
         docRef = _firebaseService.getTournamentMatchDoc(match.id);
-        print('[DEBUG] Match exists in tournament collection: ${matchDoc.exists}');
       }
       
       if (!matchDoc.exists) {
-        print('[DEBUG] Match not found in any collection');
         return;
       }
 
       await docRef.update(match.toMap());
-      print('[DEBUG] Match updated successfully');
     } catch (e) {
-      print('[ERROR] Failed to update match: $e');
       rethrow;
     }
   }
@@ -254,8 +248,6 @@ class MatchRepository {
   // Update Match Score
   Future<void> updateMatchScore(
       String matchId, int team1Score, int team2Score) async {
-    print('[DEBUG] Updating match score for matchId: $matchId');
-    print('[DEBUG] Scores - Team1: $team1Score, Team2: $team2Score');
     
     try {
       String? winnerId;
@@ -265,17 +257,14 @@ class MatchRepository {
       var matchDoc = await _firebaseService.getMatchDoc(matchId).get();
       DocumentReference docRef = _firebaseService.getMatchDoc(matchId);
       
-      print('[DEBUG] Match exists in regular collection: ${matchDoc.exists}');
       
       // If not found, try tournament matches collection
       if (!matchDoc.exists) {
         matchDoc = await _firebaseService.getTournamentMatchDoc(matchId).get();
         docRef = _firebaseService.getTournamentMatchDoc(matchId);
-        print('[DEBUG] Match exists in tournament collection: ${matchDoc.exists}');
       }
       
       if (!matchDoc.exists) {
-        print('[DEBUG] Match not found in any collection');
         return;
       }
 
@@ -298,40 +287,32 @@ class MatchRepository {
         if (loserId != null) 'loserId': loserId,
       });
       
-      print('[DEBUG] Match score updated successfully');
     } catch (e) {
-      print('[ERROR] Failed to update match score: $e');
       rethrow;
     }
   }
 
   // Update Match Status
   Future<void> updateMatchStatus(String matchId, String status) async {
-    print('[DEBUG] Updating match status for matchId: $matchId to $status');
     
     try {
       // Try regular matches collection first
       var matchDoc = await _firebaseService.getMatchDoc(matchId).get();
       DocumentReference docRef = _firebaseService.getMatchDoc(matchId);
       
-      print('[DEBUG] Match exists in regular collection: ${matchDoc.exists}');
       
       // If not found, try tournament matches collection
       if (!matchDoc.exists) {
         matchDoc = await _firebaseService.getTournamentMatchDoc(matchId).get();
         docRef = _firebaseService.getTournamentMatchDoc(matchId);
-        print('[DEBUG] Match exists in tournament collection: ${matchDoc.exists}');
       }
       
       if (!matchDoc.exists) {
-        print('[DEBUG] Match not found in any collection');
         return;
       }
 
       await docRef.update({'status': status});
-      print('[DEBUG] Match status updated successfully');
     } catch (e) {
-      print('[ERROR] Failed to update match status: $e');
       rethrow;
     }
   }
@@ -491,25 +472,20 @@ class MatchRepository {
 
   // Add Commentary to Match
   Future<void> addCommentary(String matchId, Commentary commentary) async {
-    print('[DEBUG] Adding commentary for matchId: $matchId');
-    print('[DEBUG] Commentary: ${commentary.toMap()}');
     
     try {
       // Try regular matches collection first
       var matchDoc = await _firebaseService.getMatchDoc(matchId).get();
       DocumentReference docRef = _firebaseService.getMatchDoc(matchId);
       
-      print('[DEBUG] Match exists in regular collection: ${matchDoc.exists}');
       
       // If not found, try tournament matches collection
       if (!matchDoc.exists) {
         matchDoc = await _firebaseService.getTournamentMatchDoc(matchId).get();
         docRef = _firebaseService.getTournamentMatchDoc(matchId);
-        print('[DEBUG] Match exists in tournament collection: ${matchDoc.exists}');
       }
       
       if (!matchDoc.exists) {
-        print('[DEBUG] Match not found in any collection');
         return;
       }
 
@@ -518,44 +494,35 @@ class MatchRepository {
         (matchData['commentaries'] as List?) ?? [],
       );
 
-      print('[DEBUG] Current commentaries count: ${commentaries.length}');
       
       commentaries.add(commentary.toMap());
 
-      print('[DEBUG] Updating document with ${commentaries.length} commentaries');
       
       await docRef.update({
         'commentaries': commentaries,
       });
       
-      print('[DEBUG] Commentary added successfully');
     } catch (e) {
-      print('[ERROR] Failed to add commentary: $e');
       rethrow;
     }
   }
 
   // Update Player Stats
   Future<void> updatePlayerStats(String matchId, PlayerStat playerStat) async {
-    print('[DEBUG] Updating player stats for matchId: $matchId');
-    print('[DEBUG] Player: ${playerStat.playerName}, Goals: ${playerStat.goals}');
     
     try {
       // Try regular matches collection first
       var matchDoc = await _firebaseService.getMatchDoc(matchId).get();
       DocumentReference docRef = _firebaseService.getMatchDoc(matchId);
       
-      print('[DEBUG] Match exists in regular collection: ${matchDoc.exists}');
       
       // If not found, try tournament matches collection
       if (!matchDoc.exists) {
         matchDoc = await _firebaseService.getTournamentMatchDoc(matchId).get();
         docRef = _firebaseService.getTournamentMatchDoc(matchId);
-        print('[DEBUG] Match exists in tournament collection: ${matchDoc.exists}');
       }
       
       if (!matchDoc.exists) {
-        print('[DEBUG] Match not found in any collection');
         return;
       }
 
@@ -564,7 +531,6 @@ class MatchRepository {
         (matchData['playerStats'] as List?) ?? [],
       );
 
-      print('[DEBUG] Current player stats count: ${playerStatsList.length}');
       
       // Check if player already exists, if yes update, else add
       final existingIndex = playerStatsList.indexWhere(
@@ -572,22 +538,17 @@ class MatchRepository {
       );
 
       if (existingIndex != -1) {
-        print('[DEBUG] Updating existing player at index $existingIndex');
         playerStatsList[existingIndex] = playerStat.toMap();
       } else {
-        print('[DEBUG] Adding new player to stats list');
         playerStatsList.add(playerStat.toMap());
       }
 
-      print('[DEBUG] Updating document with ${playerStatsList.length} player stats');
       
       await docRef.update({
         'playerStats': playerStatsList,
       });
       
-      print('[DEBUG] Player stats updated successfully');
     } catch (e) {
-      print('[ERROR] Failed to update player stats: $e');
       rethrow;
     }
   }

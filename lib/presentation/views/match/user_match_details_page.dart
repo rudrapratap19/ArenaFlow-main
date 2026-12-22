@@ -88,7 +88,7 @@ class _UserMatchDetailsPageState extends State<UserMatchDetailsPage> with Ticker
                     gradient: LinearGradient(
                       colors: [
                         sportColor,
-                        sportColor.withOpacity(0.8),
+                        sportColor.withValues(alpha: 0.8),
                       ],
                     ),
                   ),
@@ -383,7 +383,7 @@ class _UserMatchDetailsPageState extends State<UserMatchDetailsPage> with Ticker
               ],
             ),
           );
-        }).toList(),
+        }),
       ],
     );
   }
@@ -506,7 +506,7 @@ class _UserMatchDetailsPageState extends State<UserMatchDetailsPage> with Ticker
               child: Row(
                 children: [
                   CircleAvatar(
-                    backgroundColor: sportColor.withOpacity(0.1),
+                    backgroundColor: sportColor.withValues(alpha: 0.1),
                     radius: 24,
                     child: Icon(
                       Icons.person,
@@ -538,7 +538,7 @@ class _UserMatchDetailsPageState extends State<UserMatchDetailsPage> with Ticker
                 ],
               ),
             );
-          }).toList(),
+          }),
       ],
     );
   }
@@ -574,10 +574,10 @@ class _UserMatchDetailsPageState extends State<UserMatchDetailsPage> with Ticker
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: sportColor.withOpacity(0.05),
+                color: sportColor.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: sportColor.withOpacity(0.1),
+                  color: sportColor.withValues(alpha: 0.1),
                   width: 1,
                 ),
               ),
@@ -593,7 +593,7 @@ class _UserMatchDetailsPageState extends State<UserMatchDetailsPage> with Ticker
                           vertical: 5,
                         ),
                         decoration: BoxDecoration(
-                          color: sportColor.withOpacity(0.15),
+                          color: sportColor.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -647,7 +647,7 @@ class _UserMatchDetailsPageState extends State<UserMatchDetailsPage> with Ticker
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );

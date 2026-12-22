@@ -162,3 +162,10 @@ lib/generated/
 test/.test_coverage.dart
 coverage/
 .test_coverage.dart
+
+# Android Kotlin compiler diagnostics
+/android/.kotlin/
+
+# Local operator dependencies and environment overrides
+/tools/admin/node_modules/
+/tools/admin/.env*

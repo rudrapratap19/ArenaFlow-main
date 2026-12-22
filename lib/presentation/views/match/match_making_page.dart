@@ -249,12 +249,12 @@ class _MatchMakingPageState extends State<MatchMakingPage> {
             firstDate: DateTime.now(),
             lastDate: DateTime.now().add(const Duration(days: 365)),
           );
-          if (date != null) {
+          if (date != null && mounted) {
             final time = await showTimePicker(
               context: context,
               initialTime: TimeOfDay.fromDateTime(_scheduled),
             );
-            if (time != null) {
+            if (time != null && mounted) {
               setState(() {
                 _scheduled = DateTime(
                   date.year,

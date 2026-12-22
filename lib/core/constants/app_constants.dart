@@ -12,10 +12,6 @@ class AppConstants {
   static const String tournamentMatchesCollection = 'tournamentMatches';
   static const String performancesCollection = 'performances';
 
-  // User Roles
-  static const String roleAdmin = 'Admin';
-  static const String roleUser = 'User';
-
   // Sports
   static const String sportFootball = 'football';
   static const String sportCricket = 'cricket';
@@ -29,21 +25,16 @@ class AppConstants {
   static const String statusCancelled = 'Cancelled';
 
   // Tournament Types
-  static const String tournamentSingleElimination = 'TournamentType.singleElimination';
-  static const String tournamentDoubleElimination = 'TournamentType.doubleElimination';
+  static const String tournamentSingleElimination =
+      'TournamentType.singleElimination';
+  static const String tournamentDoubleElimination =
+      'TournamentType.doubleElimination';
   static const String tournamentRoundRobin = 'TournamentType.roundRobin';
 
   // Tournament Status
   static const String tournamentRegistration = 'TournamentStatus.registration';
   static const String tournamentInProgress = 'TournamentStatus.inProgress';
   static const String tournamentCompleted = 'TournamentStatus.completed';
-
-  // Shared Preferences Keys
-  static const String keyRememberMe = 'remember_me';
-  static const String keyUserEmail = 'user_email';
-  static const String keyUserPassword = 'user_password';
-  static const String keyUserId = 'user_id';
-  static const String keyUserRole = 'user_role';
 
   // Animation Durations
   static const Duration defaultAnimationDuration = Duration(milliseconds: 800);

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_constants.dart';
 import '../../../core/utils/helpers.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../data/models/tournament/tournament_model.dart';
@@ -34,7 +33,7 @@ class _TournamentsListPageState extends State<TournamentsListPage> {
         onPressed: () async {
           final result = await Navigator.pushNamed(context, AppRouter.createTournament);
           // Reload tournaments if one was created
-          if (result == true && mounted) {
+          if (result == true && context.mounted) {
             context.read<TournamentBloc>().add(TournamentLoadAllRequested());
           }
         },
@@ -131,7 +130,7 @@ class _TournamentsListPageState extends State<TournamentsListPage> {
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [AppColors.primary, AppColors.primary.withOpacity(0.7)],
+          colors: [AppColors.primary, AppColors.primary.withValues(alpha: 0.7)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -154,7 +153,7 @@ class _TournamentsListPageState extends State<TournamentsListPage> {
             'Manage and track all your tournaments',
             style: TextStyle(
               fontSize: 14,
-              color: Colors.white.withOpacity(0.9),
+              color: Colors.white.withValues(alpha: 0.9),
             ),
           ),
           const SizedBox(height: 24),
@@ -215,9 +214,9 @@ class _TournamentsListPageState extends State<TournamentsListPage> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.15),
+        color: Colors.white.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withOpacity(0.2)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
       ),
       child: Column(
         children: [
@@ -236,7 +235,7 @@ class _TournamentsListPageState extends State<TournamentsListPage> {
             label,
             style: TextStyle(
               fontSize: 12,
-              color: Colors.white.withOpacity(0.8),
+              color: Colors.white.withValues(alpha: 0.8),
             ),
             textAlign: TextAlign.center,
           ),
@@ -298,7 +297,7 @@ class _TournamentsListPageState extends State<TournamentsListPage> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppColors.primary.withOpacity(0.1),
+                        color: AppColors.primary.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Icon(
@@ -329,7 +328,7 @@ class _TournamentsListPageState extends State<TournamentsListPage> {
                               vertical: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: AppColors.primary.withOpacity(0.15),
+                              color: AppColors.primary.withValues(alpha: 0.15),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(

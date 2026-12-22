@@ -1,0 +1,24 @@
+{
+  "name": "arenaflow-backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "check": "tsc --noEmit",
+    "goldens": "node test/goldens.ts",
+    "test:local": "node --test test/local.mjs && node --test test/management.mjs && node --test test/competition.mjs && node --test test/scoring.mjs && node --test test/scoring-volleyball.mjs && node --test test/scoring-basketball.mjs && node --test test/scoring-cricket.mjs && node --test test/scoring-cricket-budget.mjs",
+    "build:runtime": "node test/build-runtime.mjs",
+    "format": "prettier --write src test/*.ts test/*.mjs",
+    "serve:local": "node src/local/server.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "miniflare": "4.20251125.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  }
+}

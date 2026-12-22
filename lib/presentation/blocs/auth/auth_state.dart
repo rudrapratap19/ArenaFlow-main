@@ -32,3 +32,21 @@ class AuthError extends AuthState {
 }
 
 class AuthPasswordResetSent extends AuthState {}
+
+class AuthProfileUnavailable extends AuthState {}
+
+class AuthEmailUnverified extends AuthState {
+  final String email;
+  final DateTime? resendAt;
+  final String message;
+  const AuthEmailUnverified(this.email, this.resendAt, this.message);
+  @override
+  List<Object?> get props => [email, resendAt, message];
+}
+
+class AuthRestricted extends AuthState {
+  final Restriction reason;
+  const AuthRestricted(this.reason);
+  @override
+  List<Object> get props => [reason];
+}

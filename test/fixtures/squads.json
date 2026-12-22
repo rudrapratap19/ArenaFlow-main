@@ -1,0 +1,936 @@
+[
+  {
+    "sport": "football",
+    "config": {
+      "side": 5,
+      "squad": 12
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "bench": [
+        "reserve"
+      ]
+    },
+    "roles": {
+      "p0": "Goalkeeper",
+      "p1": "Forward",
+      "p2": "Forward",
+      "p3": "Forward",
+      "p4": "Forward",
+      "reserve": "Forward"
+    },
+    "valid": true
+  },
+  {
+    "sport": "football",
+    "config": {
+      "side": 5,
+      "squad": 12
+    },
+    "selection": {
+      "starters": [
+        "p1",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "bench": [
+        "reserve"
+      ]
+    },
+    "roles": {
+      "p0": "Goalkeeper",
+      "p1": "Forward",
+      "p2": "Forward",
+      "p3": "Forward",
+      "p4": "Forward",
+      "reserve": "Forward"
+    },
+    "valid": false
+  },
+  {
+    "sport": "football",
+    "config": {
+      "side": 5,
+      "squad": 12
+    },
+    "selection": {
+      "starters": [
+        "reserve",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "bench": []
+    },
+    "roles": {
+      "p0": "Goalkeeper",
+      "p1": "Forward",
+      "p2": "Forward",
+      "p3": "Forward",
+      "p4": "Forward",
+      "reserve": "Forward"
+    },
+    "valid": false
+  },
+  {
+    "sport": "football",
+    "config": {
+      "side": 7,
+      "squad": 12
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ],
+      "bench": [
+        "reserve"
+      ]
+    },
+    "roles": {
+      "p0": "Goalkeeper",
+      "p1": "Forward",
+      "p2": "Forward",
+      "p3": "Forward",
+      "p4": "Forward",
+      "p5": "Forward",
+      "p6": "Forward",
+      "reserve": "Forward"
+    },
+    "valid": true
+  },
+  {
+    "sport": "football",
+    "config": {
+      "side": 7,
+      "squad": 12
+    },
+    "selection": {
+      "starters": [
+        "p1",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ],
+      "bench": [
+        "reserve"
+      ]
+    },
+    "roles": {
+      "p0": "Goalkeeper",
+      "p1": "Forward",
+      "p2": "Forward",
+      "p3": "Forward",
+      "p4": "Forward",
+      "p5": "Forward",
+      "p6": "Forward",
+      "reserve": "Forward"
+    },
+    "valid": false
+  },
+  {
+    "sport": "football",
+    "config": {
+      "side": 7,
+      "squad": 12
+    },
+    "selection": {
+      "starters": [
+        "reserve",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6"
+      ],
+      "bench": []
+    },
+    "roles": {
+      "p0": "Goalkeeper",
+      "p1": "Forward",
+      "p2": "Forward",
+      "p3": "Forward",
+      "p4": "Forward",
+      "p5": "Forward",
+      "p6": "Forward",
+      "reserve": "Forward"
+    },
+    "valid": false
+  },
+  {
+    "sport": "football",
+    "config": {
+      "side": 9,
+      "squad": 12
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "bench": [
+        "reserve"
+      ]
+    },
+    "roles": {
+      "p0": "Goalkeeper",
+      "p1": "Forward",
+      "p2": "Forward",
+      "p3": "Forward",
+      "p4": "Forward",
+      "p5": "Forward",
+      "p6": "Forward",
+      "p7": "Forward",
+      "p8": "Forward",
+      "reserve": "Forward"
+    },
+    "valid": true
+  },
+  {
+    "sport": "football",
+    "config": {
+      "side": 9,
+      "squad": 12
+    },
+    "selection": {
+      "starters": [
+        "p1",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "bench": [
+        "reserve"
+      ]
+    },
+    "roles": {
+      "p0": "Goalkeeper",
+      "p1": "Forward",
+      "p2": "Forward",
+      "p3": "Forward",
+      "p4": "Forward",
+      "p5": "Forward",
+      "p6": "Forward",
+      "p7": "Forward",
+      "p8": "Forward",
+      "reserve": "Forward"
+    },
+    "valid": false
+  },
+  {
+    "sport": "football",
+    "config": {
+      "side": 9,
+      "squad": 12
+    },
+    "selection": {
+      "starters": [
+        "reserve",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8"
+      ],
+      "bench": []
+    },
+    "roles": {
+      "p0": "Goalkeeper",
+      "p1": "Forward",
+      "p2": "Forward",
+      "p3": "Forward",
+      "p4": "Forward",
+      "p5": "Forward",
+      "p6": "Forward",
+      "p7": "Forward",
+      "p8": "Forward",
+      "reserve": "Forward"
+    },
+    "valid": false
+  },
+  {
+    "sport": "football",
+    "config": {
+      "side": 11,
+      "squad": 12
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "bench": [
+        "reserve"
+      ]
+    },
+    "roles": {
+      "p0": "Goalkeeper",
+      "p1": "Forward",
+      "p2": "Forward",
+      "p3": "Forward",
+      "p4": "Forward",
+      "p5": "Forward",
+      "p6": "Forward",
+      "p7": "Forward",
+      "p8": "Forward",
+      "p9": "Forward",
+      "p10": "Forward",
+      "reserve": "Forward"
+    },
+    "valid": true
+  },
+  {
+    "sport": "football",
+    "config": {
+      "side": 11,
+      "squad": 12
+    },
+    "selection": {
+      "starters": [
+        "p1",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "bench": [
+        "reserve"
+      ]
+    },
+    "roles": {
+      "p0": "Goalkeeper",
+      "p1": "Forward",
+      "p2": "Forward",
+      "p3": "Forward",
+      "p4": "Forward",
+      "p5": "Forward",
+      "p6": "Forward",
+      "p7": "Forward",
+      "p8": "Forward",
+      "p9": "Forward",
+      "p10": "Forward",
+      "reserve": "Forward"
+    },
+    "valid": false
+  },
+  {
+    "sport": "football",
+    "config": {
+      "side": 11,
+      "squad": 12
+    },
+    "selection": {
+      "starters": [
+        "reserve",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "bench": []
+    },
+    "roles": {
+      "p0": "Goalkeeper",
+      "p1": "Forward",
+      "p2": "Forward",
+      "p3": "Forward",
+      "p4": "Forward",
+      "p5": "Forward",
+      "p6": "Forward",
+      "p7": "Forward",
+      "p8": "Forward",
+      "p9": "Forward",
+      "p10": "Forward",
+      "reserve": "Forward"
+    },
+    "valid": false
+  },
+  {
+    "sport": "basketball",
+    "config": {
+      "side": 5
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "bench": [
+        "reserve"
+      ]
+    },
+    "roles": {
+      "p0": "Guard",
+      "p1": "Guard",
+      "p2": "Guard",
+      "p3": "Guard",
+      "p4": "Guard",
+      "reserve": "Guard"
+    },
+    "valid": true
+  },
+  {
+    "sport": "basketball",
+    "config": {
+      "side": 5
+    },
+    "selection": {
+      "starters": [
+        "p1",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "bench": [
+        "reserve"
+      ]
+    },
+    "roles": {
+      "p0": "Guard",
+      "p1": "Guard",
+      "p2": "Guard",
+      "p3": "Guard",
+      "p4": "Guard",
+      "reserve": "Guard"
+    },
+    "valid": false
+  },
+  {
+    "sport": "basketball",
+    "config": {
+      "side": 5
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "bench": [
+        "p1"
+      ]
+    },
+    "roles": {
+      "p0": "Guard",
+      "p1": "Guard",
+      "p2": "Guard",
+      "p3": "Guard",
+      "p4": "Guard",
+      "reserve": "Guard"
+    },
+    "valid": false
+  },
+  {
+    "sport": "volleyball",
+    "config": {
+      "side": 6
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "bench": [
+        "reserve"
+      ],
+      "libero": "reserve"
+    },
+    "roles": {
+      "p0": "Setter",
+      "p1": "Setter",
+      "p2": "Setter",
+      "p3": "Setter",
+      "p4": "Setter",
+      "p5": "Setter",
+      "reserve": "Libero"
+    },
+    "valid": true
+  },
+  {
+    "sport": "volleyball",
+    "config": {
+      "side": 6
+    },
+    "selection": {
+      "starters": [
+        "p1",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "bench": [
+        "reserve"
+      ],
+      "libero": "reserve"
+    },
+    "roles": {
+      "p0": "Setter",
+      "p1": "Setter",
+      "p2": "Setter",
+      "p3": "Setter",
+      "p4": "Setter",
+      "p5": "Setter",
+      "reserve": "Libero"
+    },
+    "valid": false
+  },
+  {
+    "sport": "volleyball",
+    "config": {
+      "side": 6
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "bench": [
+        "reserve"
+      ],
+      "libero": "p1"
+    },
+    "roles": {
+      "p0": "Setter",
+      "p1": "Setter",
+      "p2": "Setter",
+      "p3": "Setter",
+      "p4": "Setter",
+      "p5": "Setter",
+      "reserve": "Libero"
+    },
+    "valid": false
+  },
+  {
+    "sport": "cricket",
+    "config": {
+      "side": 6,
+      "overs": 5,
+      "bowlerOvers": 1
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "bench": [],
+      "captain": "p0",
+      "keeper": "p0",
+      "bowlers": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ]
+    },
+    "roles": {
+      "p0": "Wicketkeeper",
+      "p1": "Bowler",
+      "p2": "Bowler",
+      "p3": "Bowler",
+      "p4": "Bowler",
+      "p5": "Bowler"
+    },
+    "valid": true
+  },
+  {
+    "sport": "cricket",
+    "config": {
+      "side": 6,
+      "overs": 5,
+      "bowlerOvers": 1
+    },
+    "selection": {
+      "starters": [
+        "p1",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "bench": [],
+      "captain": "p0",
+      "keeper": "p0",
+      "bowlers": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ]
+    },
+    "roles": {
+      "p0": "Wicketkeeper",
+      "p1": "Bowler",
+      "p2": "Bowler",
+      "p3": "Bowler",
+      "p4": "Bowler",
+      "p5": "Bowler"
+    },
+    "valid": false
+  },
+  {
+    "sport": "cricket",
+    "config": {
+      "side": 6,
+      "overs": 5,
+      "bowlerOvers": 1
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "bench": [],
+      "captain": "p0",
+      "keeper": "p0",
+      "bowlers": [
+        "p1"
+      ]
+    },
+    "roles": {
+      "p0": "Wicketkeeper",
+      "p1": "Bowler",
+      "p2": "Bowler",
+      "p3": "Bowler",
+      "p4": "Bowler",
+      "p5": "Bowler"
+    },
+    "valid": false
+  },
+  {
+    "sport": "cricket",
+    "config": {
+      "side": 8,
+      "overs": 5,
+      "bowlerOvers": 1
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "bench": [],
+      "captain": "p0",
+      "keeper": "p0",
+      "bowlers": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ]
+    },
+    "roles": {
+      "p0": "Wicketkeeper",
+      "p1": "Bowler",
+      "p2": "Bowler",
+      "p3": "Bowler",
+      "p4": "Bowler",
+      "p5": "Bowler",
+      "p6": "Bowler",
+      "p7": "Bowler"
+    },
+    "valid": true
+  },
+  {
+    "sport": "cricket",
+    "config": {
+      "side": 8,
+      "overs": 5,
+      "bowlerOvers": 1
+    },
+    "selection": {
+      "starters": [
+        "p1",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "bench": [],
+      "captain": "p0",
+      "keeper": "p0",
+      "bowlers": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ]
+    },
+    "roles": {
+      "p0": "Wicketkeeper",
+      "p1": "Bowler",
+      "p2": "Bowler",
+      "p3": "Bowler",
+      "p4": "Bowler",
+      "p5": "Bowler",
+      "p6": "Bowler",
+      "p7": "Bowler"
+    },
+    "valid": false
+  },
+  {
+    "sport": "cricket",
+    "config": {
+      "side": 8,
+      "overs": 5,
+      "bowlerOvers": 1
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7"
+      ],
+      "bench": [],
+      "captain": "p0",
+      "keeper": "p0",
+      "bowlers": [
+        "p1"
+      ]
+    },
+    "roles": {
+      "p0": "Wicketkeeper",
+      "p1": "Bowler",
+      "p2": "Bowler",
+      "p3": "Bowler",
+      "p4": "Bowler",
+      "p5": "Bowler",
+      "p6": "Bowler",
+      "p7": "Bowler"
+    },
+    "valid": false
+  },
+  {
+    "sport": "cricket",
+    "config": {
+      "side": 11,
+      "overs": 5,
+      "bowlerOvers": 1
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "bench": [],
+      "captain": "p0",
+      "keeper": "p0",
+      "bowlers": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ]
+    },
+    "roles": {
+      "p0": "Wicketkeeper",
+      "p1": "Bowler",
+      "p2": "Bowler",
+      "p3": "Bowler",
+      "p4": "Bowler",
+      "p5": "Bowler",
+      "p6": "Bowler",
+      "p7": "Bowler",
+      "p8": "Bowler",
+      "p9": "Bowler",
+      "p10": "Bowler"
+    },
+    "valid": true
+  },
+  {
+    "sport": "cricket",
+    "config": {
+      "side": 11,
+      "overs": 5,
+      "bowlerOvers": 1
+    },
+    "selection": {
+      "starters": [
+        "p1",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "bench": [],
+      "captain": "p0",
+      "keeper": "p0",
+      "bowlers": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ]
+    },
+    "roles": {
+      "p0": "Wicketkeeper",
+      "p1": "Bowler",
+      "p2": "Bowler",
+      "p3": "Bowler",
+      "p4": "Bowler",
+      "p5": "Bowler",
+      "p6": "Bowler",
+      "p7": "Bowler",
+      "p8": "Bowler",
+      "p9": "Bowler",
+      "p10": "Bowler"
+    },
+    "valid": false
+  },
+  {
+    "sport": "cricket",
+    "config": {
+      "side": 11,
+      "overs": 5,
+      "bowlerOvers": 1
+    },
+    "selection": {
+      "starters": [
+        "p0",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10"
+      ],
+      "bench": [],
+      "captain": "p0",
+      "keeper": "p0",
+      "bowlers": [
+        "p1"
+      ]
+    },
+    "roles": {
+      "p0": "Wicketkeeper",
+      "p1": "Bowler",
+      "p2": "Bowler",
+      "p3": "Bowler",
+      "p4": "Bowler",
+      "p5": "Bowler",
+      "p6": "Bowler",
+      "p7": "Bowler",
+      "p8": "Bowler",
+      "p9": "Bowler",
+      "p10": "Bowler"
+    },
+    "valid": false
+  }
+]

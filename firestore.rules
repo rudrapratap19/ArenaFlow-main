@@ -1,9 +1,210 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      // TEMP for development only. Tighten before production.
-      allow read, write: if request.time < timestamp.date(2027, 1, 30);
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
     }
+
+    match /users/{uid} {
+      function validName(name) {
+        return name is string && name.size() <= 80 && name.matches('.*\\S.*');
+      }
+      allow get: if owns(uid);
+      allow create: if owns(uid)
+        && request.resource.data.keys().hasOnly([
+          'displayName','role','accountStatus','schemaVersion','createdAt','updatedAt'
+        ])
+        && validName(request.resource.data.displayName)
+        && request.resource.data.role == 'participant'
+        && request.resource.data.accountStatus == 'active'
+        && request.resource.data.schemaVersion == 2
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if owns(uid)
+        && resource.data.schemaVersion == 2
+        && resource.data.accountStatus == 'active'
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName', 'updatedAt'])
+        && validName(request.resource.data.displayName)
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // Only the trusted backend publishes these minimal directory records.
+    match /organizerProfiles/{uid} {
+      allow get: if resource.data.active == true;
+      allow list: if resource.data.active == true && request.query.limit <= 30;
+    }
+
+    function active() {
+      let profile = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return request.auth.token.email_verified == true
+        && profile.schemaVersion == 2 && profile.accountStatus == 'active';
+    }
+    function hasRole(role) {
+      return request.auth != null && active()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
+    }
+    function text(value, minimum, maximum) {
+      return value is string && value.size() >= minimum && value.size() <= maximum
+        && value.matches('(?s).*\\S.*');
+    }
+    function application(data) {
+      return hasRole('participant')
+        && data.keys().hasOnly(['applicationId','organizationName','organizationType','city',
+          'requestedSports','experience','reason','termsVersion','termsAcceptedAt','status','submittedAt'])
+        && data.applicationId.matches('[a-zA-Z0-9]{20}')
+        && data.status == 'pending' && data.termsVersion == 1
+        && data.termsAcceptedAt == request.time && data.submittedAt == request.time
+        && text(data.organizationName,2,100) && text(data.city,2,80)
+        && data.organizationType in ['College or university','School','Sports academy',
+          'Sports club','Independent organizer','Community group','Other']
+        && data.requestedSports is list && data.requestedSports.size()>0
+        && data.requestedSports.toSet().size()==data.requestedSports.size()
+        && data.requestedSports.hasOnly(["football","cricket","basketball","volleyball"])
+        && text(data.reason,20,500)
+        && data.experience is string && data.experience.size() <= 500;
+    }
+    match /organizerApplications/{uid} {
+      allow get: if owns(uid) && active();
+      allow create: if owns(uid) && application(request.resource.data);
+      allow update: if owns(uid) && (
+        (resource.data.status == 'pending' && hasRole('participant')
+          && request.resource.data.status == 'withdrawn'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']))
+        || (resource.data.status in ['withdrawn','rejected']
+          && request.resource.data.applicationId != resource.data.applicationId
+          && application(request.resource.data)));
+    }
+
+    function verifiedOwner(uid) {
+      return owns(uid) && active();
+    }
+    match /publicEvents/{event} {
+      allow get: if resource.data.visibility == 'public';
+      allow list: if resource.data.visibility == 'public' && request.query.limit <= 30;
+    }
+    match /sports/{sport} {
+      function scoped(data) {
+        return sport in ["football","cricket","basketball","volleyball"] && data.sport == sport && data.schemaVersion == 2;
+      }
+      match /publicFixtures/{id} {
+        function visiblePublicFixture(data) {
+          let listing = get(/databases/$(database)/documents/publicEvents/$(sport + '_' + data.tournamentId)).data;
+          return scoped(data) && data.visibility == 'public'
+            && listing.visibility == 'public' && listing.sport == sport && listing.tournamentId == data.tournamentId
+            && listing.bracketPublished == true
+            && listing.bracketVersion == data.bracketVersion;
+        }
+        allow get: if visiblePublicFixture(resource.data);
+        allow list: if request.query.limit <= 30 && visiblePublicFixture(resource.data);
+        match /timeline/{seq} {
+          function parentVisible() {
+            let fixture = get(/databases/$(database)/documents/sports/$(sport)/publicFixtures/$(id)).data;
+            return visiblePublicFixture(fixture) && scoped(resource.data)
+              && resource.data.tournamentId == fixture.tournamentId
+              && resource.data.bracketVersion == fixture.bracketVersion;
+          }
+          allow get: if parentVisible();
+          allow list: if request.query.limit <= 30 && parentVisible();
+        }
+        match /stats/{entryId} {
+          function parentVisible() {
+            let fixture = get(/databases/$(database)/documents/sports/$(sport)/publicFixtures/$(id)).data;
+            return visiblePublicFixture(fixture) && scoped(resource.data)
+              && resource.data.tournamentId == fixture.tournamentId
+              && resource.data.bracketVersion == fixture.bracketVersion;
+          }
+          allow get: if parentVisible();
+          allow list: if request.query.limit <= 30 && parentVisible();
+        }
+      }
+      match /matches/{id} {
+        // Canonical matches contain private rosters and audit context.
+        allow read, write: if false;
+        match /assignments/{assignee} {
+          function assignmentOrganizer() {
+            let matchDoc = get(/databases/$(database)/documents/sports/$(sport)/matches/$(id)).data;
+            let eventDoc = get(/databases/$(database)/documents/sports/$(sport)/tournaments/$(matchDoc.tournamentId)).data;
+            return hasRole('organizer') && owns(eventDoc.organizerUid) && scoped(eventDoc)
+              && sport in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.approvedSports;
+          }
+          allow get: if (verifiedOwner(assignee) && resource.data.uid == assignee && scoped(resource.data)
+            && resource.data.matchId == id
+            // Deliver the owner's revocation even when the match has a new scorer.
+            && (resource.data.active == false || (resource.data.active == true
+              && get(/databases/$(database)/documents/sports/$(sport)/matches/$(id)).data.scorerUid == assignee))
+            && get(/databases/$(database)/documents/sports/$(sport)/matches/$(id)).data.tournamentId == resource.data.tournamentId)
+            || assignmentOrganizer();
+        }
+      }
+      match /teams/{id} {
+        allow get: if verifiedOwner(resource.data.ownerUid) && scoped(resource.data);
+        allow list: if request.query.limit <= 30 && verifiedOwner(resource.data.ownerUid)
+          && scoped(resource.data);
+        allow create: if verifiedOwner(request.resource.data.ownerUid)
+          && request.resource.data.keys().hasOnly(['ownerUid','name','sport','status',
+            'playerCount','rosterVersion','createdAt','updatedAt','schemaVersion'])
+          && request.resource.data.schemaVersion == 2
+          && scoped(request.resource.data)
+          && request.resource.data.rosterVersion is int && request.resource.data.rosterVersion == 0
+          && request.resource.data.playerCount is int && request.resource.data.playerCount == 0
+          && request.resource.data.status == 'active'
+          && text(request.resource.data.name,2,80)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+        allow update: if verifiedOwner(resource.data.ownerUid) && scoped(resource.data)
+          && resource.data.status == 'active'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','updatedAt'])
+          && text(request.resource.data.name,2,80) && request.resource.data.updatedAt == request.time;
+        match /players/{player} {
+          function rosterOwner() {
+            let team = get(/databases/$(database)/documents/sports/$(sport)/teams/$(id)).data;
+            return scoped(team) && verifiedOwner(team.ownerUid);
+          }
+          allow get: if rosterOwner();
+          allow list: if request.query.limit <= 30 && rosterOwner();
+        }
+      }
+      match /registrations/{registration} {
+        function participant(data) {
+          return scoped(data) && verifiedOwner(data.ownerUid);
+        }
+        allow get: if participant(resource.data);
+        allow list: if request.query.limit <= 30 && participant(resource.data);
+        match /versions/{version} {
+          allow get: if scoped(resource.data) && participant(get(/databases/$(database)/documents/sports/$(sport)/registrations/$(registration)).data);
+        }
+      }
+      match /tournaments/{id} {
+        match /entries/{entry} {
+          allow get, list: if (request.method == 'get' || request.query.limit <= 30)
+            && organizerOwner(get(/databases/$(database)/documents/sports/$(sport)/tournaments/$(id)).data);
+        }
+        match /scorerCandidates/{candidate} {
+          function host() {
+            return organizerOwner(get(/databases/$(database)/documents/sports/$(sport)/tournaments/$(id)).data);
+          }
+          allow get: if verifiedOwner(candidate) || host();
+          allow list: if request.query.limit <= 30 && host();
+          allow create: if verifiedOwner(candidate)
+            && request.resource.data.keys().hasOnly(['uid','displayName'])
+            && request.resource.data.uid == candidate
+            && request.resource.data.displayName == get(/databases/$(database)/documents/users/$(candidate)).data.displayName
+            && get(/databases/$(database)/documents/sports/$(sport)/tournaments/$(id)).data.bracketPublished == true;
+          allow delete: if verifiedOwner(candidate);
+        }
+        match /fixtureSummaries/{fixtureId} {
+          allow get, list: if (request.method == 'get' || request.query.limit <= 30)
+            && organizerOwner(get(/databases/$(database)/documents/sports/$(sport)/tournaments/$(id)).data);
+        }
+        function organizerOwner(data) {
+          return hasRole('organizer') && owns(data.organizerUid) && scoped(data)
+            && sport in get(/databases/$(database)/documents/users/$(request.auth.uid)).data.approvedSports;
+        }
+        allow get: if organizerOwner(resource.data);
+        allow list: if request.query.limit <= 30 && organizerOwner(resource.data);
+      }
+    }
+    // All other paths are denied until their ownership rules are implemented.
   }
 }

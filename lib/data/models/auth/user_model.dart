@@ -1,42 +1,53 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
+
+enum UserRole { participant, organizer }
 
 class UserModel extends Equatable {
   final String uid;
   final String name;
-  final String email;
-  final String role;
-  final DateTime createdAt;
+  final UserRole role;
+  final List<String> approvedSports;
 
   const UserModel({
     required this.uid,
     required this.name,
-    required this.email,
+    this.approvedSports = const [],
     required this.role,
-    required this.createdAt,
   });
 
-  factory UserModel.fromMap(String uid, Map<String, dynamic> map) {
+  factory UserModel.fromMap(String uid, Map<String, dynamic> data) {
+    if (data['schemaVersion'] != 2 || data['accountStatus'] != 'active') {
+      throw const FormatException('Unavailable profile');
+    }
     return UserModel(
       uid: uid,
-      name: map['name'] ?? '',
-      email: map['email'] ?? '',
-      role: map['role'] ?? 'User',
-      createdAt: map['createdAt']?.toDate() ?? DateTime.now(),
+      approvedSports: List<String>.unmodifiable(
+        data['approvedSports'] ??
+            (data['role'] == 'organizer' ? ['football'] : []),
+      ),
+      name: data['displayName'] as String,
+      role: UserRole.values.byName(data['role'] as String),
     );
   }
 
-  Map<String, dynamic> toMap() {
-    return {
-      'name': name,
-      'email': email,
-      'role': role,
-      'createdAt': createdAt,
-    };
-  }
+  static Map<String, dynamic> newParticipant(String name) => {
+    'displayName': name.trim(),
+    'role': UserRole.participant.name,
+    'accountStatus': 'active',
+    'createdAt': FieldValue.serverTimestamp(),
+    'updatedAt': FieldValue.serverTimestamp(),
+    'schemaVersion': 2,
+  };
 
-  bool get isAdmin => role == 'Admin';
-  bool get isUser => role == 'User';
+  bool get isOrganizer => role == UserRole.organizer;
 
   @override
-  List<Object?> get props => [uid, name, email, role, createdAt];
+  List<Object> get props => [uid, name, role, approvedSports];
+}
+
+class OrganizerProfile {
+  final String uid;
+  final String name;
+  const OrganizerProfile(this.uid, this.name);
 }

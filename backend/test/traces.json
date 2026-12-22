@@ -1,0 +1,5888 @@
+[
+  {
+    "sport": "football",
+    "tournamentId": "pilot-football-3",
+    "count": 3,
+    "bracketVersion": 1,
+    "initial": {
+      "competitionStatus": "drawn",
+      "fixtures": [
+        {
+          "id": "pilot-football-3_v1_r1_m2",
+          "sport": "football",
+          "tournamentId": "pilot-football-3",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 3
+          },
+          "next": {
+            "matchId": "pilot-football-3_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-football-3_v1_r2_m1",
+          "sport": "football",
+          "tournamentId": "pilot-football-3",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-football-3_v1_r1_m2"
+          },
+          "next": null,
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 1",
+          "awayName": null,
+          "homeSeed": 1,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "scheduled": {
+      "competitionStatus": "scheduled",
+      "fixtures": [
+        {
+          "id": "pilot-football-3_v1_r1_m2",
+          "sport": "football",
+          "tournamentId": "pilot-football-3",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 3
+          },
+          "next": {
+            "matchId": "pilot-football-3_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-football-3_v1_r2_m1",
+          "sport": "football",
+          "tournamentId": "pilot-football-3",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-football-3_v1_r1_m2"
+          },
+          "next": null,
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": null,
+          "homeSeed": 1,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "afterFirst": {
+      "competitionStatus": "inProgress",
+      "fixtures": [
+        {
+          "id": "pilot-football-3_v1_r1_m2",
+          "sport": "football",
+          "tournamentId": "pilot-football-3",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 3
+          },
+          "next": {
+            "matchId": "pilot-football-3_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": {
+            "homeGoals": 2,
+            "awayGoals": 0,
+            "half": 2,
+            "minutes": 30,
+            "homePenalties": 0,
+            "awayPenalties": 0
+          },
+          "scoreSummary": "2 - 0",
+          "outcome": "Team 2 won 2-0",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-football-3_v1_r2_m1",
+          "sport": "football",
+          "tournamentId": "pilot-football-3",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-football-3_v1_r1_m2"
+          },
+          "next": null,
+          "status": "ready",
+          "version": 3,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 2",
+          "homeSeed": 1,
+          "awaySeed": 2,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "afterSemis": {
+      "competitionStatus": "inProgress",
+      "fixtures": [
+        {
+          "id": "pilot-football-3_v1_r1_m2",
+          "sport": "football",
+          "tournamentId": "pilot-football-3",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 3
+          },
+          "next": {
+            "matchId": "pilot-football-3_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": {
+            "homeGoals": 2,
+            "awayGoals": 0,
+            "half": 2,
+            "minutes": 30,
+            "homePenalties": 0,
+            "awayPenalties": 0
+          },
+          "scoreSummary": "2 - 0",
+          "outcome": "Team 2 won 2-0",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-football-3_v1_r2_m1",
+          "sport": "football",
+          "tournamentId": "pilot-football-3",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-football-3_v1_r1_m2"
+          },
+          "next": null,
+          "status": "ready",
+          "version": 3,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 2",
+          "homeSeed": 1,
+          "awaySeed": 2,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "completed": {
+      "competitionStatus": "completed",
+      "fixtures": [
+        {
+          "id": "pilot-football-3_v1_r1_m2",
+          "sport": "football",
+          "tournamentId": "pilot-football-3",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 3
+          },
+          "next": {
+            "matchId": "pilot-football-3_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": {
+            "homeGoals": 2,
+            "awayGoals": 0,
+            "half": 2,
+            "minutes": 30,
+            "homePenalties": 0,
+            "awayPenalties": 0
+          },
+          "scoreSummary": "2 - 0",
+          "outcome": "Team 2 won 2-0",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-football-3_v1_r2_m1",
+          "sport": "football",
+          "tournamentId": "pilot-football-3",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-football-3_v1_r1_m2"
+          },
+          "next": null,
+          "status": "finalized",
+          "version": 4,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 2",
+          "homeSeed": 1,
+          "awaySeed": 2,
+          "score": {
+            "homeGoals": 2,
+            "awayGoals": 2,
+            "half": 2,
+            "minutes": 30,
+            "homePenalties": 4,
+            "awayPenalties": 3
+          },
+          "scoreSummary": "2 - 2 (4 - 3 on penalties)",
+          "outcome": "Team 1 won 2-2 (4-3 on penalties)",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        }
+      ],
+      "championName": "Team 1",
+      "runnerUpName": "Team 2"
+    }
+  },
+  {
+    "sport": "cricket",
+    "tournamentId": "pilot-cricket-5",
+    "count": 5,
+    "bracketVersion": 1,
+    "initial": {
+      "competitionStatus": "drawn",
+      "fixtures": [
+        {
+          "id": "pilot-cricket-5_v1_r1_m2",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 5
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 4",
+          "awayName": "Team 5",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-cricket-5_v1_r2_m1",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 1",
+          "awayName": null,
+          "homeSeed": 1,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-cricket-5_v1_r2_m2",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 3
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-cricket-5_v1_r3_m1",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r2_m2"
+          },
+          "next": null,
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "scheduled": {
+      "competitionStatus": "scheduled",
+      "fixtures": [
+        {
+          "id": "pilot-cricket-5_v1_r1_m2",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 5
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 5",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-cricket-5_v1_r2_m1",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": null,
+          "homeSeed": 1,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-cricket-5_v1_r2_m2",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 3
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T12:00:00.000Z",
+          "endsAt": "2027-01-10T13:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-cricket-5_v1_r3_m1",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r2_m2"
+          },
+          "next": null,
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T13:00:00.000Z",
+          "endsAt": "2027-01-10T14:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "afterFirst": {
+      "competitionStatus": "inProgress",
+      "fixtures": [
+        {
+          "id": "pilot-cricket-5_v1_r1_m2",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 5
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 5",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "score": {
+            "innings": 2,
+            "runs": 43,
+            "wickets": 3,
+            "legalBalls": 25,
+            "target": 43
+          },
+          "scoreSummary": "42/5 (5.0) vs 43/3 (4.1)",
+          "outcome": "Team 5 won by 7 wickets",
+          "winnerSide": "away",
+          "winnerName": "Team 5",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-cricket-5_v1_r2_m1",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 3,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 5",
+          "homeSeed": 1,
+          "awaySeed": 5,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-cricket-5_v1_r2_m2",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 3
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T12:00:00.000Z",
+          "endsAt": "2027-01-10T13:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-cricket-5_v1_r3_m1",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r2_m2"
+          },
+          "next": null,
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T13:00:00.000Z",
+          "endsAt": "2027-01-10T14:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "afterSemis": {
+      "competitionStatus": "inProgress",
+      "fixtures": [
+        {
+          "id": "pilot-cricket-5_v1_r1_m2",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 5
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 5",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "score": {
+            "innings": 2,
+            "runs": 43,
+            "wickets": 3,
+            "legalBalls": 25,
+            "target": 43
+          },
+          "scoreSummary": "42/5 (5.0) vs 43/3 (4.1)",
+          "outcome": "Team 5 won by 7 wickets",
+          "winnerSide": "away",
+          "winnerName": "Team 5",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-cricket-5_v1_r2_m1",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 4,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 5",
+          "homeSeed": 1,
+          "awaySeed": 5,
+          "score": {
+            "innings": 2,
+            "runs": 43,
+            "wickets": 3,
+            "legalBalls": 25,
+            "target": 43
+          },
+          "scoreSummary": "42/5 (5.0) vs 43/3 (4.1)",
+          "outcome": "Team 5 won by 7 wickets",
+          "winnerSide": "away",
+          "winnerName": "Team 5",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-cricket-5_v1_r2_m2",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 3
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T12:00:00.000Z",
+          "endsAt": "2027-01-10T13:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": {
+            "innings": 2,
+            "runs": 43,
+            "wickets": 3,
+            "legalBalls": 25,
+            "target": 43
+          },
+          "scoreSummary": "42/5 (5.0) vs 43/3 (4.1)",
+          "outcome": "Team 3 won by 7 wickets",
+          "winnerSide": "away",
+          "winnerName": "Team 3",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-cricket-5_v1_r3_m1",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r2_m2"
+          },
+          "next": null,
+          "status": "ready",
+          "version": 4,
+          "scheduledTime": "2027-01-10T13:00:00.000Z",
+          "endsAt": "2027-01-10T14:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 5",
+          "awayName": "Team 3",
+          "homeSeed": 5,
+          "awaySeed": 3,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "completed": {
+      "competitionStatus": "completed",
+      "fixtures": [
+        {
+          "id": "pilot-cricket-5_v1_r1_m2",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 5
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 5",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "score": {
+            "innings": 2,
+            "runs": 43,
+            "wickets": 3,
+            "legalBalls": 25,
+            "target": 43
+          },
+          "scoreSummary": "42/5 (5.0) vs 43/3 (4.1)",
+          "outcome": "Team 5 won by 7 wickets",
+          "winnerSide": "away",
+          "winnerName": "Team 5",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-cricket-5_v1_r2_m1",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 4,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 5",
+          "homeSeed": 1,
+          "awaySeed": 5,
+          "score": {
+            "innings": 2,
+            "runs": 43,
+            "wickets": 3,
+            "legalBalls": 25,
+            "target": 43
+          },
+          "scoreSummary": "42/5 (5.0) vs 43/3 (4.1)",
+          "outcome": "Team 5 won by 7 wickets",
+          "winnerSide": "away",
+          "winnerName": "Team 5",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-cricket-5_v1_r2_m2",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 3
+          },
+          "next": {
+            "matchId": "pilot-cricket-5_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T12:00:00.000Z",
+          "endsAt": "2027-01-10T13:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": {
+            "innings": 2,
+            "runs": 43,
+            "wickets": 3,
+            "legalBalls": 25,
+            "target": 43
+          },
+          "scoreSummary": "42/5 (5.0) vs 43/3 (4.1)",
+          "outcome": "Team 3 won by 7 wickets",
+          "winnerSide": "away",
+          "winnerName": "Team 3",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-cricket-5_v1_r3_m1",
+          "sport": "cricket",
+          "tournamentId": "pilot-cricket-5",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-cricket-5_v1_r2_m2"
+          },
+          "next": null,
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T13:00:00.000Z",
+          "endsAt": "2027-01-10T14:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 5",
+          "awayName": "Team 3",
+          "homeSeed": 5,
+          "awaySeed": 3,
+          "score": {
+            "innings": 2,
+            "runs": 54,
+            "wickets": 6,
+            "legalBalls": 30,
+            "target": 55
+          },
+          "scoreSummary": "54/4 (5.0) vs 54/6 (5.0)",
+          "outcome": "Team 5 won via Super Over (10/1 vs 12/0)",
+          "winnerSide": "home",
+          "winnerName": "Team 5",
+          "resultRevision": 1
+        }
+      ],
+      "championName": "Team 5",
+      "runnerUpName": "Team 3"
+    }
+  },
+  {
+    "sport": "basketball",
+    "tournamentId": "pilot-basketball-8",
+    "count": 8,
+    "bracketVersion": 1,
+    "initial": {
+      "competitionStatus": "drawn",
+      "fixtures": [
+        {
+          "id": "pilot-basketball-8_v1_r1_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "team",
+            "seed": 8
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m1",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 1",
+          "awayName": "Team 8",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m2",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 5
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 4",
+          "awayName": "Team 5",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m3",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 3,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 7
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m2",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 2",
+          "awayName": "Team 7",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m4",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 4,
+          "home": {
+            "kind": "team",
+            "seed": 3
+          },
+          "away": {
+            "kind": "team",
+            "seed": 6
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m2",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 3",
+          "awayName": "Team 6",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r2_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r2_m2",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m4"
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r3_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r2_m2"
+          },
+          "next": null,
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "scheduled": {
+      "competitionStatus": "scheduled",
+      "fixtures": [
+        {
+          "id": "pilot-basketball-8_v1_r1_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "team",
+            "seed": 8
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m1",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 8",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m2",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 5
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 5",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m3",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 3,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 7
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m2",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T12:00:00.000Z",
+          "endsAt": "2027-01-10T13:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 7",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m4",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 4,
+          "home": {
+            "kind": "team",
+            "seed": 3
+          },
+          "away": {
+            "kind": "team",
+            "seed": 6
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m2",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T13:00:00.000Z",
+          "endsAt": "2027-01-10T14:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 3",
+          "awayName": "Team 6",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r2_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T14:00:00.000Z",
+          "endsAt": "2027-01-10T15:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r2_m2",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m4"
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T15:00:00.000Z",
+          "endsAt": "2027-01-10T16:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r3_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r2_m2"
+          },
+          "next": null,
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T16:00:00.000Z",
+          "endsAt": "2027-01-10T17:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "afterFirst": {
+      "competitionStatus": "inProgress",
+      "fixtures": [
+        {
+          "id": "pilot-basketball-8_v1_r1_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "team",
+            "seed": 8
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 8",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 1 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m2",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 5
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 5",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m3",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 3,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 7
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m2",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T12:00:00.000Z",
+          "endsAt": "2027-01-10T13:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 7",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m4",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 4,
+          "home": {
+            "kind": "team",
+            "seed": 3
+          },
+          "away": {
+            "kind": "team",
+            "seed": 6
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m2",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T13:00:00.000Z",
+          "endsAt": "2027-01-10T14:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 3",
+          "awayName": "Team 6",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r2_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 3,
+          "scheduledTime": "2027-01-10T14:00:00.000Z",
+          "endsAt": "2027-01-10T15:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": null,
+          "homeSeed": 1,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r2_m2",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m4"
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T15:00:00.000Z",
+          "endsAt": "2027-01-10T16:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-basketball-8_v1_r3_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r2_m2"
+          },
+          "next": null,
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T16:00:00.000Z",
+          "endsAt": "2027-01-10T17:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "afterSemis": {
+      "competitionStatus": "inProgress",
+      "fixtures": [
+        {
+          "id": "pilot-basketball-8_v1_r1_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "team",
+            "seed": 8
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 8",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 1 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m2",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 5
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 5",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 4 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 4",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m3",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 3,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 7
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m2",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T12:00:00.000Z",
+          "endsAt": "2027-01-10T13:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 7",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 2 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m4",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 4,
+          "home": {
+            "kind": "team",
+            "seed": 3
+          },
+          "away": {
+            "kind": "team",
+            "seed": 6
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m2",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T13:00:00.000Z",
+          "endsAt": "2027-01-10T14:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 3",
+          "awayName": "Team 6",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 3 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 3",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r2_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T14:00:00.000Z",
+          "endsAt": "2027-01-10T15:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 4",
+          "homeSeed": 1,
+          "awaySeed": 4,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 1 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r2_m2",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m4"
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T15:00:00.000Z",
+          "endsAt": "2027-01-10T16:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 2 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r3_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r2_m2"
+          },
+          "next": null,
+          "status": "ready",
+          "version": 4,
+          "scheduledTime": "2027-01-10T16:00:00.000Z",
+          "endsAt": "2027-01-10T17:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 2",
+          "homeSeed": 1,
+          "awaySeed": 2,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "completed": {
+      "competitionStatus": "completed",
+      "fixtures": [
+        {
+          "id": "pilot-basketball-8_v1_r1_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "team",
+            "seed": 8
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 8",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 1 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m2",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 5
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 5",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 4 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 4",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m3",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 3,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 7
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m2",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T12:00:00.000Z",
+          "endsAt": "2027-01-10T13:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 7",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 2 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r1_m4",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 4,
+          "home": {
+            "kind": "team",
+            "seed": 3
+          },
+          "away": {
+            "kind": "team",
+            "seed": 6
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r2_m2",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T13:00:00.000Z",
+          "endsAt": "2027-01-10T14:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 3",
+          "awayName": "Team 6",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 3 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 3",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r2_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T14:00:00.000Z",
+          "endsAt": "2027-01-10T15:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 4",
+          "homeSeed": 1,
+          "awaySeed": 4,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 1 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r2_m2",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r1_m4"
+          },
+          "next": {
+            "matchId": "pilot-basketball-8_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T15:00:00.000Z",
+          "endsAt": "2027-01-10T16:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": {
+            "period": 4,
+            "secondsLeft": 0,
+            "homePoints": 72,
+            "awayPoints": 63,
+            "homeFouls": 10,
+            "awayFouls": 12
+          },
+          "scoreSummary": "72 - 63",
+          "outcome": "Team 2 won 72-63",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-basketball-8_v1_r3_m1",
+          "sport": "basketball",
+          "tournamentId": "pilot-basketball-8",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-basketball-8_v1_r2_m2"
+          },
+          "next": null,
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T16:00:00.000Z",
+          "endsAt": "2027-01-10T17:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 2",
+          "homeSeed": 1,
+          "awaySeed": 2,
+          "score": {
+            "period": 5,
+            "secondsLeft": 0,
+            "homePoints": 86,
+            "awayPoints": 83,
+            "homeFouls": 14,
+            "awayFouls": 16
+          },
+          "scoreSummary": "86 - 83 (1 OT)",
+          "outcome": "Team 1 won 86-83 (1 OT)",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        }
+      ],
+      "championName": "Team 1",
+      "runnerUpName": "Team 2"
+    }
+  },
+  {
+    "sport": "volleyball",
+    "tournamentId": "pilot-volleyball-16",
+    "count": 16,
+    "bracketVersion": 1,
+    "initial": {
+      "competitionStatus": "drawn",
+      "fixtures": [
+        {
+          "id": "pilot-volleyball-16_v1_r1_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "team",
+            "seed": 16
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m1",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 1",
+          "awayName": "Team 16",
+          "homeSeed": 1,
+          "awaySeed": 16,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 8
+          },
+          "away": {
+            "kind": "team",
+            "seed": 9
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 8",
+          "awayName": "Team 9",
+          "homeSeed": 8,
+          "awaySeed": 9,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m3",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 3,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 13
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m2",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 4",
+          "awayName": "Team 13",
+          "homeSeed": 4,
+          "awaySeed": 13,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m4",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 4,
+          "home": {
+            "kind": "team",
+            "seed": 5
+          },
+          "away": {
+            "kind": "team",
+            "seed": 12
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m2",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 5",
+          "awayName": "Team 12",
+          "homeSeed": 5,
+          "awaySeed": 12,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m5",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 5,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 15
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m3",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 2",
+          "awayName": "Team 15",
+          "homeSeed": 2,
+          "awaySeed": 15,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m6",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 6,
+          "home": {
+            "kind": "team",
+            "seed": 7
+          },
+          "away": {
+            "kind": "team",
+            "seed": 10
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m3",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 7",
+          "awayName": "Team 10",
+          "homeSeed": 7,
+          "awaySeed": 10,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m7",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 7,
+          "home": {
+            "kind": "team",
+            "seed": 3
+          },
+          "away": {
+            "kind": "team",
+            "seed": 14
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m4",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 3",
+          "awayName": "Team 14",
+          "homeSeed": 3,
+          "awaySeed": 14,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m8",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 8,
+          "home": {
+            "kind": "team",
+            "seed": 6
+          },
+          "away": {
+            "kind": "team",
+            "seed": 11
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m4",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": "Team 6",
+          "awayName": "Team 11",
+          "homeSeed": 6,
+          "awaySeed": 11,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m4"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m3",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 3,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m5"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m6"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m2",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m4",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 4,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m7"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m8"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m2",
+            "side": "away"
+          },
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r3_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m2"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r4_m1",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r3_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m4"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r4_m1",
+            "side": "away"
+          },
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r4_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 4,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r3_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r3_m2"
+          },
+          "next": null,
+          "status": "waiting",
+          "version": 1,
+          "scheduledTime": null,
+          "endsAt": null,
+          "venue": null,
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "scheduled": {
+      "competitionStatus": "scheduled",
+      "fixtures": [
+        {
+          "id": "pilot-volleyball-16_v1_r1_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "team",
+            "seed": 16
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m1",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 16",
+          "homeSeed": 1,
+          "awaySeed": 16,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 8
+          },
+          "away": {
+            "kind": "team",
+            "seed": 9
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 8",
+          "awayName": "Team 9",
+          "homeSeed": 8,
+          "awaySeed": 9,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m3",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 3,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 13
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m2",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T12:00:00.000Z",
+          "endsAt": "2027-01-10T13:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 13",
+          "homeSeed": 4,
+          "awaySeed": 13,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m4",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 4,
+          "home": {
+            "kind": "team",
+            "seed": 5
+          },
+          "away": {
+            "kind": "team",
+            "seed": 12
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m2",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T13:00:00.000Z",
+          "endsAt": "2027-01-10T14:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 5",
+          "awayName": "Team 12",
+          "homeSeed": 5,
+          "awaySeed": 12,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m5",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 5,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 15
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m3",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T14:00:00.000Z",
+          "endsAt": "2027-01-10T15:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 15",
+          "homeSeed": 2,
+          "awaySeed": 15,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m6",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 6,
+          "home": {
+            "kind": "team",
+            "seed": 7
+          },
+          "away": {
+            "kind": "team",
+            "seed": 10
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m3",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T15:00:00.000Z",
+          "endsAt": "2027-01-10T16:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 7",
+          "awayName": "Team 10",
+          "homeSeed": 7,
+          "awaySeed": 10,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m7",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 7,
+          "home": {
+            "kind": "team",
+            "seed": 3
+          },
+          "away": {
+            "kind": "team",
+            "seed": 14
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m4",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T16:00:00.000Z",
+          "endsAt": "2027-01-10T17:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 3",
+          "awayName": "Team 14",
+          "homeSeed": 3,
+          "awaySeed": 14,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m8",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 8,
+          "home": {
+            "kind": "team",
+            "seed": 6
+          },
+          "away": {
+            "kind": "team",
+            "seed": 11
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m4",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T17:00:00.000Z",
+          "endsAt": "2027-01-10T18:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 6",
+          "awayName": "Team 11",
+          "homeSeed": 6,
+          "awaySeed": 11,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T18:00:00.000Z",
+          "endsAt": "2027-01-10T19:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m4"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T19:00:00.000Z",
+          "endsAt": "2027-01-10T20:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m3",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 3,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m5"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m6"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m2",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T20:00:00.000Z",
+          "endsAt": "2027-01-10T21:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m4",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 4,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m7"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m8"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m2",
+            "side": "away"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T21:00:00.000Z",
+          "endsAt": "2027-01-10T22:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r3_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m2"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r4_m1",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T22:00:00.000Z",
+          "endsAt": "2027-01-10T23:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r3_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m4"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r4_m1",
+            "side": "away"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T23:00:00.000Z",
+          "endsAt": "2027-01-11T00:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r4_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 4,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r3_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r3_m2"
+          },
+          "next": null,
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-11T00:00:00.000Z",
+          "endsAt": "2027-01-11T01:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "afterFirst": {
+      "competitionStatus": "inProgress",
+      "fixtures": [
+        {
+          "id": "pilot-volleyball-16_v1_r1_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "team",
+            "seed": 16
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 16",
+          "homeSeed": 1,
+          "awaySeed": 16,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 1 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 8
+          },
+          "away": {
+            "kind": "team",
+            "seed": 9
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 8",
+          "awayName": "Team 9",
+          "homeSeed": 8,
+          "awaySeed": 9,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m3",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 3,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 13
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m2",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T12:00:00.000Z",
+          "endsAt": "2027-01-10T13:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 13",
+          "homeSeed": 4,
+          "awaySeed": 13,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m4",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 4,
+          "home": {
+            "kind": "team",
+            "seed": 5
+          },
+          "away": {
+            "kind": "team",
+            "seed": 12
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m2",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T13:00:00.000Z",
+          "endsAt": "2027-01-10T14:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 5",
+          "awayName": "Team 12",
+          "homeSeed": 5,
+          "awaySeed": 12,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m5",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 5,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 15
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m3",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T14:00:00.000Z",
+          "endsAt": "2027-01-10T15:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 15",
+          "homeSeed": 2,
+          "awaySeed": 15,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m6",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 6,
+          "home": {
+            "kind": "team",
+            "seed": 7
+          },
+          "away": {
+            "kind": "team",
+            "seed": 10
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m3",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T15:00:00.000Z",
+          "endsAt": "2027-01-10T16:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 7",
+          "awayName": "Team 10",
+          "homeSeed": 7,
+          "awaySeed": 10,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m7",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 7,
+          "home": {
+            "kind": "team",
+            "seed": 3
+          },
+          "away": {
+            "kind": "team",
+            "seed": 14
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m4",
+            "side": "home"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T16:00:00.000Z",
+          "endsAt": "2027-01-10T17:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 3",
+          "awayName": "Team 14",
+          "homeSeed": 3,
+          "awaySeed": 14,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m8",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 8,
+          "home": {
+            "kind": "team",
+            "seed": 6
+          },
+          "away": {
+            "kind": "team",
+            "seed": 11
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m4",
+            "side": "away"
+          },
+          "status": "ready",
+          "version": 2,
+          "scheduledTime": "2027-01-10T17:00:00.000Z",
+          "endsAt": "2027-01-10T18:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 6",
+          "awayName": "Team 11",
+          "homeSeed": 6,
+          "awaySeed": 11,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 3,
+          "scheduledTime": "2027-01-10T18:00:00.000Z",
+          "endsAt": "2027-01-10T19:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": null,
+          "homeSeed": 1,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m4"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T19:00:00.000Z",
+          "endsAt": "2027-01-10T20:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m3",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 3,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m5"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m6"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m2",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T20:00:00.000Z",
+          "endsAt": "2027-01-10T21:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m4",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 4,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m7"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m8"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m2",
+            "side": "away"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T21:00:00.000Z",
+          "endsAt": "2027-01-10T22:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r3_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m2"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r4_m1",
+            "side": "home"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T22:00:00.000Z",
+          "endsAt": "2027-01-10T23:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r3_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m4"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r4_m1",
+            "side": "away"
+          },
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-10T23:00:00.000Z",
+          "endsAt": "2027-01-11T00:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r4_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 4,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r3_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r3_m2"
+          },
+          "next": null,
+          "status": "waiting",
+          "version": 2,
+          "scheduledTime": "2027-01-11T00:00:00.000Z",
+          "endsAt": "2027-01-11T01:00:00.000Z",
+          "venue": "Court A",
+          "homeName": null,
+          "awayName": null,
+          "homeSeed": null,
+          "awaySeed": null,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "afterSemis": {
+      "competitionStatus": "inProgress",
+      "fixtures": [
+        {
+          "id": "pilot-volleyball-16_v1_r1_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "team",
+            "seed": 16
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 16",
+          "homeSeed": 1,
+          "awaySeed": 16,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 1 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 8
+          },
+          "away": {
+            "kind": "team",
+            "seed": 9
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 8",
+          "awayName": "Team 9",
+          "homeSeed": 8,
+          "awaySeed": 9,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 8 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 8",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m3",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 3,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 13
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m2",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T12:00:00.000Z",
+          "endsAt": "2027-01-10T13:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 13",
+          "homeSeed": 4,
+          "awaySeed": 13,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 4 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 4",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m4",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 4,
+          "home": {
+            "kind": "team",
+            "seed": 5
+          },
+          "away": {
+            "kind": "team",
+            "seed": 12
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m2",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T13:00:00.000Z",
+          "endsAt": "2027-01-10T14:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 5",
+          "awayName": "Team 12",
+          "homeSeed": 5,
+          "awaySeed": 12,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 5 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 5",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m5",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 5,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 15
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m3",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T14:00:00.000Z",
+          "endsAt": "2027-01-10T15:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 15",
+          "homeSeed": 2,
+          "awaySeed": 15,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 2 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m6",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 6,
+          "home": {
+            "kind": "team",
+            "seed": 7
+          },
+          "away": {
+            "kind": "team",
+            "seed": 10
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m3",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T15:00:00.000Z",
+          "endsAt": "2027-01-10T16:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 7",
+          "awayName": "Team 10",
+          "homeSeed": 7,
+          "awaySeed": 10,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 7 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 7",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m7",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 7,
+          "home": {
+            "kind": "team",
+            "seed": 3
+          },
+          "away": {
+            "kind": "team",
+            "seed": 14
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m4",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T16:00:00.000Z",
+          "endsAt": "2027-01-10T17:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 3",
+          "awayName": "Team 14",
+          "homeSeed": 3,
+          "awaySeed": 14,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 3 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 3",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m8",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 8,
+          "home": {
+            "kind": "team",
+            "seed": 6
+          },
+          "away": {
+            "kind": "team",
+            "seed": 11
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m4",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T17:00:00.000Z",
+          "endsAt": "2027-01-10T18:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 6",
+          "awayName": "Team 11",
+          "homeSeed": 6,
+          "awaySeed": 11,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 6 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 6",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T18:00:00.000Z",
+          "endsAt": "2027-01-10T19:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 8",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 1 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m4"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T19:00:00.000Z",
+          "endsAt": "2027-01-10T20:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 5",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 4 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 4",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m3",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 3,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m5"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m6"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m2",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T20:00:00.000Z",
+          "endsAt": "2027-01-10T21:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 7",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 2 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m4",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 4,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m7"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m8"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m2",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T21:00:00.000Z",
+          "endsAt": "2027-01-10T22:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 3",
+          "awayName": "Team 6",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 3 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 3",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r3_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m2"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r4_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T22:00:00.000Z",
+          "endsAt": "2027-01-10T23:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 4",
+          "homeSeed": 1,
+          "awaySeed": 4,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 1 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r3_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m4"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r4_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T23:00:00.000Z",
+          "endsAt": "2027-01-11T00:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 2 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r4_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 4,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r3_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r3_m2"
+          },
+          "next": null,
+          "status": "ready",
+          "version": 4,
+          "scheduledTime": "2027-01-11T00:00:00.000Z",
+          "endsAt": "2027-01-11T01:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 2",
+          "homeSeed": 1,
+          "awaySeed": 2,
+          "score": null,
+          "scoreSummary": null,
+          "outcome": null,
+          "winnerSide": null,
+          "winnerName": null,
+          "resultRevision": 0
+        }
+      ]
+    },
+    "completed": {
+      "competitionStatus": "completed",
+      "fixtures": [
+        {
+          "id": "pilot-volleyball-16_v1_r1_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 1,
+          "home": {
+            "kind": "team",
+            "seed": 1
+          },
+          "away": {
+            "kind": "team",
+            "seed": 16
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T10:00:00.000Z",
+          "endsAt": "2027-01-10T11:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 16",
+          "homeSeed": 1,
+          "awaySeed": 16,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 1 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 2,
+          "home": {
+            "kind": "team",
+            "seed": 8
+          },
+          "away": {
+            "kind": "team",
+            "seed": 9
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T11:00:00.000Z",
+          "endsAt": "2027-01-10T12:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 8",
+          "awayName": "Team 9",
+          "homeSeed": 8,
+          "awaySeed": 9,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 8 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 8",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m3",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 3,
+          "home": {
+            "kind": "team",
+            "seed": 4
+          },
+          "away": {
+            "kind": "team",
+            "seed": 13
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m2",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T12:00:00.000Z",
+          "endsAt": "2027-01-10T13:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 13",
+          "homeSeed": 4,
+          "awaySeed": 13,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 4 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 4",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m4",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 4,
+          "home": {
+            "kind": "team",
+            "seed": 5
+          },
+          "away": {
+            "kind": "team",
+            "seed": 12
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m2",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T13:00:00.000Z",
+          "endsAt": "2027-01-10T14:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 5",
+          "awayName": "Team 12",
+          "homeSeed": 5,
+          "awaySeed": 12,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 5 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 5",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m5",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 5,
+          "home": {
+            "kind": "team",
+            "seed": 2
+          },
+          "away": {
+            "kind": "team",
+            "seed": 15
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m3",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T14:00:00.000Z",
+          "endsAt": "2027-01-10T15:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 15",
+          "homeSeed": 2,
+          "awaySeed": 15,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 2 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m6",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 6,
+          "home": {
+            "kind": "team",
+            "seed": 7
+          },
+          "away": {
+            "kind": "team",
+            "seed": 10
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m3",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T15:00:00.000Z",
+          "endsAt": "2027-01-10T16:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 7",
+          "awayName": "Team 10",
+          "homeSeed": 7,
+          "awaySeed": 10,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 7 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 7",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m7",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 7,
+          "home": {
+            "kind": "team",
+            "seed": 3
+          },
+          "away": {
+            "kind": "team",
+            "seed": 14
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m4",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T16:00:00.000Z",
+          "endsAt": "2027-01-10T17:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 3",
+          "awayName": "Team 14",
+          "homeSeed": 3,
+          "awaySeed": 14,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 3 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 3",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r1_m8",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 1,
+          "position": 8,
+          "home": {
+            "kind": "team",
+            "seed": 6
+          },
+          "away": {
+            "kind": "team",
+            "seed": 11
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r2_m4",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 3,
+          "scheduledTime": "2027-01-10T17:00:00.000Z",
+          "endsAt": "2027-01-10T18:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 6",
+          "awayName": "Team 11",
+          "homeSeed": 6,
+          "awaySeed": 11,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 6 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 6",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m2"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T18:00:00.000Z",
+          "endsAt": "2027-01-10T19:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 8",
+          "homeSeed": 1,
+          "awaySeed": 8,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 1 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m4"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T19:00:00.000Z",
+          "endsAt": "2027-01-10T20:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 4",
+          "awayName": "Team 5",
+          "homeSeed": 4,
+          "awaySeed": 5,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 4 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 4",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m3",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 3,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m5"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m6"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m2",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T20:00:00.000Z",
+          "endsAt": "2027-01-10T21:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 7",
+          "homeSeed": 2,
+          "awaySeed": 7,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 2 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r2_m4",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 2,
+          "position": 4,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m7"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r1_m8"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r3_m2",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T21:00:00.000Z",
+          "endsAt": "2027-01-10T22:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 3",
+          "awayName": "Team 6",
+          "homeSeed": 3,
+          "awaySeed": 6,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 3 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 3",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r3_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m2"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r4_m1",
+            "side": "home"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T22:00:00.000Z",
+          "endsAt": "2027-01-10T23:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 4",
+          "homeSeed": 1,
+          "awaySeed": 4,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 1 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r3_m2",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 3,
+          "position": 2,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m3"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r2_m4"
+          },
+          "next": {
+            "matchId": "pilot-volleyball-16_v1_r4_m1",
+            "side": "away"
+          },
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-10T23:00:00.000Z",
+          "endsAt": "2027-01-11T00:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 2",
+          "awayName": "Team 3",
+          "homeSeed": 2,
+          "awaySeed": 3,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 0,
+            "homePoints": 25,
+            "awayPoints": 18,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-0 (25-20, 25-18)",
+          "outcome": "Team 2 won 2-0 in sets (25-20, 25-18)",
+          "winnerSide": "home",
+          "winnerName": "Team 2",
+          "resultRevision": 1
+        },
+        {
+          "id": "pilot-volleyball-16_v1_r4_m1",
+          "sport": "volleyball",
+          "tournamentId": "pilot-volleyball-16",
+          "bracketVersion": 1,
+          "rulesVersion": 1,
+          "projectionVersion": 1,
+          "schemaVersion": 2,
+          "visibility": "public",
+          "round": 4,
+          "position": 1,
+          "home": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r3_m1"
+          },
+          "away": {
+            "kind": "winner",
+            "matchId": "pilot-volleyball-16_v1_r3_m2"
+          },
+          "next": null,
+          "status": "finalized",
+          "version": 5,
+          "scheduledTime": "2027-01-11T00:00:00.000Z",
+          "endsAt": "2027-01-11T01:00:00.000Z",
+          "venue": "Court A",
+          "homeName": "Team 1",
+          "awayName": "Team 2",
+          "homeSeed": 1,
+          "awaySeed": 2,
+          "score": {
+            "homeSets": 2,
+            "awaySets": 1,
+            "homePoints": 16,
+            "awayPoints": 14,
+            "servingSide": 1
+          },
+          "scoreSummary": "Sets 2-1 (25-22, 23-25, 16-14)",
+          "outcome": "Team 1 won 2-1 in sets (25-22, 23-25, 16-14)",
+          "winnerSide": "home",
+          "winnerName": "Team 1",
+          "resultRevision": 1
+        }
+      ],
+      "championName": "Team 1",
+      "runnerUpName": "Team 2"
+    }
+  }
+]

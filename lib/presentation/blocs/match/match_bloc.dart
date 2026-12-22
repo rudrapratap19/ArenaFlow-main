@@ -1,7 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'match_event.dart';
 import 'match_state.dart';
-import '../../../data/models/match/match_model.dart';
 import '../../../data/repositories/match/match_repository.dart';
 
 class MatchBloc extends Bloc<MatchEvent, MatchState> {

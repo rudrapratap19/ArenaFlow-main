@@ -1,0 +1,51 @@
+{
+  "config": {
+    "side": 6,
+    "overs": 5,
+    "bowlerOvers": 2,
+    "tieBreak": "Super Over"
+  },
+  "home": {
+    "teamName": "Kings",
+    "players": [
+      { "playerId": "h1", "displayName": "Kings K", "jerseyNumber": 1, "role": "Wicketkeeper" },
+      { "playerId": "h2", "displayName": "Kings B2", "jerseyNumber": 2, "role": "Batter" },
+      { "playerId": "h3", "displayName": "Kings B3", "jerseyNumber": 3, "role": "Batter" },
+      { "playerId": "h4", "displayName": "Kings P4", "jerseyNumber": 4, "role": "Bowler" },
+      { "playerId": "h5", "displayName": "Kings P5", "jerseyNumber": 5, "role": "Bowler" },
+      { "playerId": "h6", "displayName": "Kings P6", "jerseyNumber": 6, "role": "All-rounder" }
+    ],
+    "starters": ["h1", "h2", "h3", "h4", "h5", "h6"],
+    "bench": [],
+    "extras": { "captain": "h1", "keeper": "h1", "bowlers": ["h4", "h5", "h6"] }
+  },
+  "away": {
+    "teamName": "Titans",
+    "players": [
+      { "playerId": "a1", "displayName": "Titans K", "jerseyNumber": 1, "role": "Wicketkeeper" },
+      { "playerId": "a2", "displayName": "Titans B2", "jerseyNumber": 2, "role": "Batter" },
+      { "playerId": "a3", "displayName": "Titans B3", "jerseyNumber": 3, "role": "Batter" },
+      { "playerId": "a4", "displayName": "Titans P4", "jerseyNumber": 4, "role": "Bowler" },
+      { "playerId": "a5", "displayName": "Titans P5", "jerseyNumber": 5, "role": "Bowler" },
+      { "playerId": "a6", "displayName": "Titans P6", "jerseyNumber": 6, "role": "All-rounder" }
+    ],
+    "starters": ["a1", "a2", "a3", "a4", "a5", "a6"],
+    "bench": [],
+    "extras": { "captain": "a1", "keeper": "a1", "bowlers": ["a4", "a5", "a6"] }
+  },
+  "events": [
+    { "seq": 1, "kind": "action", "targetSeq": null, "actorUid": "s1", "reason": null, "requestKey": "k1", "sport": "cricket", "matchId": "m1", "tournamentId": "t1", "schemaVersion": 2, "action": { "kind": "startMatch", "tossWinnerSide": "home", "decision": "bat", "strikerId": "h1", "nonStrikerId": "h2", "bowlerId": "a4" } },
+    { "seq": 2, "kind": "action", "targetSeq": null, "actorUid": "s1", "reason": null, "requestKey": "k2", "sport": "cricket", "matchId": "m1", "tournamentId": "t1", "schemaVersion": 2, "action": { "kind": "delivery", "extra": "none", "runs": 4, "wicket": null } },
+    { "seq": 3, "kind": "action", "targetSeq": null, "actorUid": "s1", "reason": null, "requestKey": "k3", "sport": "cricket", "matchId": "m1", "tournamentId": "t1", "schemaVersion": 2, "action": { "kind": "delivery", "extra": "noBall", "runs": 2, "wicket": null } },
+    { "seq": 4, "kind": "action", "targetSeq": null, "actorUid": "s1", "reason": null, "requestKey": "k4", "sport": "cricket", "matchId": "m1", "tournamentId": "t1", "schemaVersion": 2, "action": { "kind": "delivery", "extra": "none", "runs": 6, "wicket": null } },
+    { "seq": 5, "kind": "void", "targetSeq": 4, "actorUid": "s1", "reason": "Typo", "requestKey": "k5", "sport": "cricket", "matchId": "m1", "tournamentId": "t1", "schemaVersion": 2, "action": null }
+  ],
+  "expectedScore": {
+    "innings": 1,
+    "runs": 7,
+    "wickets": 0,
+    "legalBalls": 1,
+    "target": 0
+  },
+  "expectedReadyToFinalize": false
+}

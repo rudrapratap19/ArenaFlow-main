@@ -177,14 +177,14 @@ class _TournamentMatchesPageState extends State<TournamentMatchesPage>
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [sportColor, sportColor.withOpacity(0.8)],
+          colors: [sportColor, sportColor.withValues(alpha: 0.8)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: sportColor.withOpacity(0.4),
+            color: sportColor.withValues(alpha: 0.4),
             blurRadius: 15,
             offset: const Offset(0, 8),
           ),
@@ -195,7 +195,7 @@ class _TournamentMatchesPageState extends State<TournamentMatchesPage>
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.25),
+              color: Colors.white.withValues(alpha: 0.25),
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -212,7 +212,7 @@ class _TournamentMatchesPageState extends State<TournamentMatchesPage>
                 Text(
                   widget.tournament.sport.toUpperCase(),
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     letterSpacing: 1.2,
@@ -244,7 +244,7 @@ class _TournamentMatchesPageState extends State<TournamentMatchesPage>
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withValues(alpha: 0.08),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -295,13 +295,13 @@ class _TournamentMatchesPageState extends State<TournamentMatchesPage>
           Container(
             padding: const EdgeInsets.all(28),
             decoration: BoxDecoration(
-              color: sportColor.withOpacity(0.1),
+              color: sportColor.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.sports_soccer_outlined,
               size: 64,
-              color: sportColor.withOpacity(0.6),
+              color: sportColor.withValues(alpha: 0.6),
             ),
           ),
           const SizedBox(height: 20),
@@ -332,8 +332,8 @@ class _TournamentMatchesPageState extends State<TournamentMatchesPage>
           colors: [
             Colors.white,
             isLive
-                ? AppColors.liveGreen.withOpacity(0.03)
-                : sportColor.withOpacity(0.02),
+                ? AppColors.liveGreen.withValues(alpha: 0.03)
+                : sportColor.withValues(alpha: 0.02),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -341,15 +341,15 @@ class _TournamentMatchesPageState extends State<TournamentMatchesPage>
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isLive
-              ? AppColors.liveGreen.withOpacity(0.4)
-              : sportColor.withOpacity(0.2),
+              ? AppColors.liveGreen.withValues(alpha: 0.4)
+              : sportColor.withValues(alpha: 0.2),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
             color: isLive
-                ? AppColors.liveGreen.withOpacity(0.15)
-                : sportColor.withOpacity(0.12),
+                ? AppColors.liveGreen.withValues(alpha: 0.15)
+                : sportColor.withValues(alpha: 0.12),
             blurRadius: 15,
             offset: const Offset(0, 5),
           ),
@@ -409,7 +409,7 @@ class _TournamentMatchesPageState extends State<TournamentMatchesPage>
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [sportColor, sportColor.withOpacity(0.8)],
+                  colors: [sportColor, sportColor.withValues(alpha: 0.8)],
                 ),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -434,7 +434,7 @@ class _TournamentMatchesPageState extends State<TournamentMatchesPage>
                         (isLive
                                 ? AppColors.liveGreen
                                 : AppColors.scheduledOrange)
-                            .withOpacity(0.3),
+                            .withValues(alpha: 0.3),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -604,10 +604,10 @@ class _TournamentMatchesPageState extends State<TournamentMatchesPage>
                   margin: const EdgeInsets.only(bottom: 8),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: sportColor.withOpacity(0.05),
+                    color: sportColor.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: sportColor.withOpacity(0.1),
+                      color: sportColor.withValues(alpha: 0.1),
                       width: 1,
                     ),
                   ),

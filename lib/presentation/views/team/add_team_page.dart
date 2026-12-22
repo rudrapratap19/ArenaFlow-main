@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/utils/helpers.dart';
 import '../../../data/models/team/team_model.dart';
@@ -128,7 +127,7 @@ class _AddTeamPageState extends State<AddTeamPage>
                         boxShadow: [
                           BoxShadow(
                             color: Helpers.getSportColor(_selectedSport)
-                                .withOpacity(0.3),
+                                .withValues(alpha: 0.3),
                             blurRadius: 10,
                             offset: const Offset(0, 5),
                           ),
@@ -176,7 +175,7 @@ class _AddTeamPageState extends State<AddTeamPage>
                                   decoration: BoxDecoration(
                                     color: isSelected
                                         ? Colors.white
-                                        : Colors.white.withOpacity(0.3),
+                                        : Colors.white.withValues(alpha: 0.3),
                                     borderRadius: BorderRadius.circular(25),
                                     border: Border.all(
                                       color: Colors.white,

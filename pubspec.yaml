@@ -42,10 +42,13 @@ dependencies:
   cloud_firestore: ^5.4.4
 
   # Local storage
+  crypto: ^3.0.7
   shared_preferences: ^2.3.2
 
   # Utils
   intl: ^0.19.0
+  firebase_app_check: 0.3.2+10
+  http: ^1.7.0
 
 dev_dependencies:
   flutter_test:

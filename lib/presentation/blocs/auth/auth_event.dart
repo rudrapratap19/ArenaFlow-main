@@ -2,6 +2,8 @@ part of 'auth_bloc.dart';
 
 abstract class AuthEvent extends Equatable {
   const AuthEvent();
+  @override
+  bool get stringify => false;
 
   @override
   List<Object?> get props => [];
@@ -9,36 +11,31 @@ abstract class AuthEvent extends Equatable {
 
 class AuthCheckRequested extends AuthEvent {}
 
+class _ProfileChanged extends AuthCheckRequested {}
+
 class AuthLoginRequested extends AuthEvent {
   final String email;
   final String password;
-  final bool rememberMe;
 
-  const AuthLoginRequested({
-    required this.email,
-    required this.password,
-    this.rememberMe = true,
-  });
+  const AuthLoginRequested({required this.email, required this.password});
 
   @override
-  List<Object?> get props => [email, password, rememberMe];
+  List<Object?> get props => [email, password];
 }
 
 class AuthSignUpRequested extends AuthEvent {
   final String name;
   final String email;
   final String password;
-  final String role;
 
   const AuthSignUpRequested({
     required this.name,
     required this.email,
     required this.password,
-    required this.role,
   });
 
   @override
-  List<Object?> get props => [name, email, password, role];
+  List<Object?> get props => [name, email, password];
 }
 
 class AuthLogoutRequested extends AuthEvent {}
@@ -51,3 +48,5 @@ class AuthPasswordResetRequested extends AuthEvent {
   @override
   List<Object?> get props => [email];
 }
+
+class AuthVerificationRequested extends AuthEvent {}

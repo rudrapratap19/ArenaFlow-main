@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/utils/helpers.dart';
 import '../../../data/models/tournament/tournament_model.dart';
@@ -23,7 +22,7 @@ class _CreateTournamentPageState extends State<CreateTournamentPage>
   String _selectedSport = AppConstants.sportFootball;
   TournamentType _selectedType = TournamentType.singleElimination;
   DateTime _startDate = DateTime.now();
-  List<String> _selectedTeamIds = [];
+  final List<String> _selectedTeamIds = [];
   List<TeamModel> _availableTeams = [];
 
   late AnimationController _controller;
@@ -169,13 +168,11 @@ class _CreateTournamentPageState extends State<CreateTournamentPage>
                           ),
                           decoration: BoxDecoration(
                             gradient: isSelected
-                                ? (Helpers.getSportGradient(sport) != null
-                                    ? LinearGradient(
-                                        colors: Helpers.getSportGradient(sport)!,
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight,
-                                      )
-                                    : null)
+                                ? LinearGradient(
+                                    colors: Helpers.getSportGradient(sport),
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                  )
                                 : null,
                             color: isSelected ? null : Colors.grey[200],
                             borderRadius: BorderRadius.circular(12),
@@ -221,7 +218,7 @@ class _CreateTournamentPageState extends State<CreateTournamentPage>
                   ),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<TournamentType>(
-                    value: _selectedType,
+                    initialValue: _selectedType,
                     decoration: InputDecoration(
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),

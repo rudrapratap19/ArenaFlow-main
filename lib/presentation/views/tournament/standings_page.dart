@@ -106,7 +106,7 @@ class _StandingsPageState extends State<StandingsPage> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
+            color: Colors.black.withValues(alpha: 0.08),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -209,7 +209,7 @@ class _StandingsPageState extends State<StandingsPage> {
             final row = standings[index];
             final isTopThree = index < 3;
             final backgroundColor = isTopThree
-                ? AppColors.primary.withOpacity(0.08)
+                ? AppColors.primary.withValues(alpha: 0.08)
                 : index.isOdd
                     ? Colors.grey[50]
                     : Colors.white;

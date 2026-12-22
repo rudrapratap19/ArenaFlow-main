@@ -16,9 +16,7 @@ class Helpers {
         backgroundColor: isError ? AppColors.error : AppColors.success,
         duration: AppConstants.snackBarDuration,
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     );
   }
@@ -105,30 +103,30 @@ class Helpers {
   // Get Position Color
   static Color getPositionColor(String? position) {
     if (position == null) return AppColors.textSecondary;
-    
-    if (position.toLowerCase().contains('forward') || 
+
+    if (position.toLowerCase().contains('forward') ||
         position.toLowerCase().contains('striker') ||
         position.toLowerCase().contains('batsman') ||
         position.toLowerCase().contains('batter')) {
       return AppColors.positionForward;
     } else if (position.toLowerCase().contains('mid') ||
-               position.toLowerCase().contains('all-rounder')) {
+        position.toLowerCase().contains('all-rounder')) {
       return AppColors.positionMidfielder;
     } else if (position.toLowerCase().contains('defense') ||
-               position.toLowerCase().contains('bowler')) {
+        position.toLowerCase().contains('bowler')) {
       return AppColors.positionDefender;
     } else if (position.toLowerCase().contains('goal') ||
-               position.toLowerCase().contains('keeper') ||
-               position.toLowerCase().contains('wicket')) {
+        position.toLowerCase().contains('keeper') ||
+        position.toLowerCase().contains('wicket')) {
       return AppColors.positionGoalkeeper;
     }
-    
+
     return AppColors.textSecondary;
   }
 
   // Validate Email
   static bool isValidEmail(String email) {
-    return RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email);
+    return RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email.trim());
   }
 
   // Validate Phone
@@ -139,25 +137,26 @@ class Helpers {
   // Get initials from name
   static String getInitials(String name) {
     if (name.isEmpty) return '';
-    
+
     final parts = name.trim().split(' ');
     if (parts.length == 1) {
       return parts[0].substring(0, 1).toUpperCase();
     }
-    
-    return '${parts[0].substring(0, 1)}${parts[1].substring(0, 1)}'.toUpperCase();
+
+    return '${parts[0].substring(0, 1)}${parts[1].substring(0, 1)}'
+        .toUpperCase();
   }
 
   // Generate unique color from string (team name, etc)
   static Color generateUniqueColor(String input) {
     if (input.isEmpty) return AppColors.primary;
-    
+
     // Better hash function using a more distributed approach
     int hash = 5381;
     for (int i = 0; i < input.length; i++) {
       hash = ((hash << 5) + hash) + input.codeUnitAt(i);
     }
-    
+
     final colors = [
       const Color(0xFF6C5CE7), // Vibrant Purple
       const Color(0xFF0984E3), // Bright Blue
@@ -175,7 +174,7 @@ class Helpers {
       const Color(0xFF27AE60), // Green
       const Color(0xFF2E86AB), // Steel Blue
     ];
-    
+
     // Use absolute value and modulo for safe indexing
     final index = (hash.abs() % colors.length);
     return colors[index];
@@ -184,9 +183,6 @@ class Helpers {
   // Generate gradient from team name
   static List<Color> generateUniqueGradient(String input) {
     final baseColor = generateUniqueColor(input);
-    return [
-      baseColor,
-      baseColor.withOpacity(0.7),
-    ];
+    return [baseColor, baseColor.withValues(alpha: 0.7)];
   }
 }

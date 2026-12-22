@@ -4,8 +4,6 @@ import '../../../core/constants/app_colors.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../core/utils/helpers.dart';
 import '../../../core/widgets/custom_app_bar.dart';
-import '../../../core/widgets/modern_card.dart';
-import '../../../core/widgets/status_badge.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../data/models/match/match_model.dart';
 import '../../blocs/match/match_bloc.dart';
@@ -55,7 +53,7 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.08),
+                  color: Colors.black.withValues(alpha: 0.08),
                   blurRadius: 20,
                   offset: const Offset(0, 4),
                   spreadRadius: 2,
@@ -68,7 +66,7 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
               unselectedLabelColor: AppColors.textSecondary,
               indicator: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [AppColors.primary, AppColors.primary.withOpacity(0.8)],
+                  colors: [AppColors.primary, AppColors.primary.withValues(alpha: 0.8)],
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
                 ),
@@ -117,7 +115,7 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
         onPressed: () async {
           final result = await Navigator.pushNamed(context, AppRouter.matchMaking);
           // Reload matches if one was created
-          if (result == true && mounted) {
+          if (result == true && context.mounted) {
             context.read<MatchBloc>().add(MatchLoadAllRequested());
           }
         },
@@ -208,7 +206,7 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
               onActionPressed: () async {
                 final result = await Navigator.pushNamed(context, AppRouter.matchMaking);
                 // Reload matches if one was created
-                if (result == true && mounted) {
+                if (result == true && context.mounted) {
                   context.read<MatchBloc>().add(MatchLoadAllRequested());
                 }
               },
@@ -259,7 +257,7 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
                   Container(
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: AppColors.error.withOpacity(0.1),
+                      color: AppColors.error.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
@@ -330,7 +328,7 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
         gradient: LinearGradient(
           colors: [
             Colors.white,
-            isLive ? AppColors.liveGreen.withOpacity(0.02) : Colors.grey[50]!,
+            isLive ? AppColors.liveGreen.withValues(alpha: 0.02) : Colors.grey[50]!,
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -338,14 +336,14 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
         boxShadow: [
           BoxShadow(
             color: isLive 
-                ? AppColors.liveGreen.withOpacity(0.15)
-                : sportColor.withOpacity(0.12),
+                ? AppColors.liveGreen.withValues(alpha: 0.15)
+                : sportColor.withValues(alpha: 0.12),
             blurRadius: 16,
             offset: const Offset(0, 6),
             spreadRadius: 2,
           ),
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -372,16 +370,16 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
             }
           },
           borderRadius: BorderRadius.circular(20),
-          splashColor: sportColor.withOpacity(0.1),
-          highlightColor: sportColor.withOpacity(0.05),
+          splashColor: sportColor.withValues(alpha: 0.1),
+          highlightColor: sportColor.withValues(alpha: 0.05),
           child: Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: isLive 
-                    ? AppColors.liveGreen.withOpacity(0.3)
-                    : sportColor.withOpacity(0.15),
+                    ? AppColors.liveGreen.withValues(alpha: 0.3)
+                    : sportColor.withValues(alpha: 0.15),
                 width: 1.5,
               ),
             ),
@@ -396,14 +394,14 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [sportColor, sportColor.withOpacity(0.75)],
+                          colors: [sportColor, sportColor.withValues(alpha: 0.75)],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
-                            color: sportColor.withOpacity(0.4),
+                            color: sportColor.withValues(alpha: 0.4),
                             blurRadius: 8,
                             offset: const Offset(0, 3),
                             spreadRadius: 1,
@@ -440,10 +438,10 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               colors: isLive 
-                                  ? [AppColors.liveGreen, AppColors.liveGreen.withOpacity(0.8)]
+                                  ? [AppColors.liveGreen, AppColors.liveGreen.withValues(alpha: 0.8)]
                                   : match.status.toLowerCase() == 'completed'
                                       ? [Colors.grey[600]!, Colors.grey[500]!]
-                                      : [AppColors.scheduledOrange, AppColors.scheduledOrange.withOpacity(0.8)],
+                                      : [AppColors.scheduledOrange, AppColors.scheduledOrange.withValues(alpha: 0.8)],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                             ),
@@ -451,8 +449,8 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
                             boxShadow: [
                               BoxShadow(
                                 color: isLive 
-                                    ? AppColors.liveGreen.withOpacity(0.3)
-                                    : Colors.black.withOpacity(0.1),
+                                    ? AppColors.liveGreen.withValues(alpha: 0.3)
+                                    : Colors.black.withValues(alpha: 0.1),
                                 blurRadius: 6,
                                 offset: const Offset(0, 2),
                               ),
@@ -552,7 +550,7 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
                             decoration: BoxDecoration(
                               gradient: match.winnerId == match.team1Id 
                                   ? LinearGradient(
-                                      colors: [team1Color.withOpacity(0.2), team1Color.withOpacity(0.1)],
+                                      colors: [team1Color.withValues(alpha: 0.2), team1Color.withValues(alpha: 0.1)],
                                       begin: Alignment.topLeft,
                                       end: Alignment.bottomRight,
                                     )
@@ -569,7 +567,7 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
                               boxShadow: match.winnerId == match.team1Id
                                   ? [
                                       BoxShadow(
-                                        color: team1Color.withOpacity(0.3),
+                                        color: team1Color.withValues(alpha: 0.3),
                                         blurRadius: 8,
                                         offset: const Offset(0, 3),
                                       ),
@@ -602,13 +600,13 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
-                                colors: [sportColor.withOpacity(0.15), sportColor.withOpacity(0.08)],
+                                colors: [sportColor.withValues(alpha: 0.15), sportColor.withValues(alpha: 0.08)],
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter,
                               ),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
-                                color: sportColor.withOpacity(0.3),
+                                color: sportColor.withValues(alpha: 0.3),
                                 width: 1.5,
                               ),
                             ),
@@ -648,7 +646,7 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
                             decoration: BoxDecoration(
                               gradient: match.winnerId == match.team2Id 
                                   ? LinearGradient(
-                                      colors: [team2Color.withOpacity(0.2), team2Color.withOpacity(0.1)],
+                                      colors: [team2Color.withValues(alpha: 0.2), team2Color.withValues(alpha: 0.1)],
                                       begin: Alignment.topLeft,
                                       end: Alignment.bottomRight,
                                     )
@@ -665,7 +663,7 @@ class _ScheduledMatchesPageState extends State<ScheduledMatchesPage>
                               boxShadow: match.winnerId == match.team2Id
                                   ? [
                                       BoxShadow(
-                                        color: team2Color.withOpacity(0.3),
+                                        color: team2Color.withValues(alpha: 0.3),
                                         blurRadius: 8,
                                         offset: const Offset(0, 3),
                                       ),

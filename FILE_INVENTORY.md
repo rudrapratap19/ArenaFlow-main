@@ -78,7 +78,7 @@ Match BLoC:
 ```
 Authentication:
 ✅ lib/presentation/views/auth/login_page.dart              - Login with animations
-✅ lib/presentation/views/auth/sign_up_page.dart            - Signup with role selection
+✅ lib/presentation/views/auth/sign_up_page.dart            - Participant signup with password confirmation
 
 Dashboard:
 ✅ lib/presentation/views/dashboard/admin_panel.dart        - Admin dashboard

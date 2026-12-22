@@ -14,8 +14,7 @@ class AdminPanel extends StatefulWidget {
   State<AdminPanel> createState() => _AdminPanelState();
 }
 
-class _AdminPanelState extends State<AdminPanel>
-    with TickerProviderStateMixin {
+class _AdminPanelState extends State<AdminPanel> with TickerProviderStateMixin {
   late AnimationController _fadeController;
   late Animation<double> _fadeAnimation;
 
@@ -31,9 +30,10 @@ class _AdminPanelState extends State<AdminPanel>
       vsync: this,
     );
 
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _fadeController, curve: Curves.easeIn),
-    );
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _fadeController, curve: Curves.easeIn));
 
     _fadeController.forward();
   }
@@ -71,7 +71,7 @@ class _AdminPanelState extends State<AdminPanel>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Arena Flow',
+        title: 'Organizer panel',
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
@@ -80,26 +80,19 @@ class _AdminPanelState extends State<AdminPanel>
           ),
         ],
       ),
-      body: BlocListener<AuthBloc, AuthState>(
-        listener: (context, state) {
-          if (state is AuthUnauthenticated) {
-            Navigator.of(context).pushReplacementNamed(AppRouter.login);
-          }
-        },
-        child: FadeTransition(
-          opacity: _fadeAnimation,
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildHeader(),
-                const SizedBox(height: 32),
-                _buildSportsGrid(),
-                const SizedBox(height: 32),
-                _buildActionButtons(),
-              ],
-            ),
+      body: FadeTransition(
+        opacity: _fadeAnimation,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildHeader(),
+              const SizedBox(height: 32),
+              _buildSportsGrid(),
+              const SizedBox(height: 32),
+              _buildActionButtons(),
+            ],
           ),
         ),
       ),
@@ -124,7 +117,7 @@ class _AdminPanelState extends State<AdminPanel>
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.2),
+                  color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(
@@ -195,9 +188,9 @@ class _AdminPanelState extends State<AdminPanel>
       children: [
         Text(
           'Sports',
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 16),
         GridView.builder(
@@ -225,8 +218,8 @@ class _AdminPanelState extends State<AdminPanel>
 
   Widget _buildSportCard(String name, IconData icon, Color color) {
     return ModernCard(
-      backgroundColor: color.withOpacity(0.1),
-      borderColor: color.withOpacity(0.2),
+      backgroundColor: color.withValues(alpha: 0.1),
+      borderColor: color.withValues(alpha: 0.2),
       onTap: () {
         Navigator.pushNamed(
           context,
@@ -249,14 +242,15 @@ class _AdminPanelState extends State<AdminPanel>
           Text(
             name,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+            ),
           ),
         ],
       ),
     );
   }
+
   Widget _buildActionButtons() {
     final actions = [
       {
@@ -272,7 +266,7 @@ class _AdminPanelState extends State<AdminPanel>
         'icon': Icons.groups,
         'color': AppColors.accent,
         'onTap': () => Navigator.pushNamed(
-          context, 
+          context,
           AppRouter.teamsList,
           arguments: AppConstants.sportFootball,
         ),
@@ -298,9 +292,9 @@ class _AdminPanelState extends State<AdminPanel>
       children: [
         Text(
           'Quick Actions',
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 16),
         ListView.separated(
@@ -338,14 +332,10 @@ class _AdminPanelState extends State<AdminPanel>
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(
-              icon,
-              color: color,
-              size: 28,
-            ),
+            child: Icon(icon, color: color, size: 28),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -355,15 +345,15 @@ class _AdminPanelState extends State<AdminPanel>
                 Text(
                   title,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ],
             ),

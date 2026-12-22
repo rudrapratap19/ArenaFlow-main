@@ -137,7 +137,7 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
         gradient: LinearGradient(
           colors: [
             Colors.white,
-            AppColors.primary.withOpacity(0.02),
+            AppColors.primary.withValues(alpha: 0.02),
           ],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -154,7 +154,7 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 10,
                   offset: const Offset(0, 2),
                 ),
@@ -168,13 +168,13 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
                 gradient: LinearGradient(
                   colors: [
                     AppColors.primary,
-                    AppColors.primary.withOpacity(0.8),
+                    AppColors.primary.withValues(alpha: 0.8),
                   ],
                 ),
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.primary.withOpacity(0.3),
+                    color: AppColors.primary.withValues(alpha: 0.3),
                     blurRadius: 8,
                     offset: const Offset(0, 3),
                   ),
@@ -237,8 +237,8 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      AppColors.primary.withOpacity(0.1),
-                      AppColors.primary.withOpacity(0.05),
+                      AppColors.primary.withValues(alpha: 0.1),
+                      AppColors.primary.withValues(alpha: 0.05),
                     ],
                   ),
                   borderRadius: BorderRadius.circular(12),
@@ -286,7 +286,7 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 10,
                   offset: const Offset(0, 2),
                 ),
@@ -314,7 +314,7 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
                   margin: const EdgeInsets.all(10),
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(0.1),
+                    color: AppColors.primary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Icon(Icons.groups, color: AppColors.primary, size: 20),
@@ -349,7 +349,7 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 10,
                   offset: const Offset(0, 2),
                 ),
@@ -402,7 +402,7 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 10,
                   offset: const Offset(0, 2),
                 ),
@@ -445,13 +445,13 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
               gradient: LinearGradient(
                 colors: [
                   AppColors.primary,
-                  AppColors.primary.withOpacity(0.8),
+                  AppColors.primary.withValues(alpha: 0.8),
                 ],
               ),
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primary.withOpacity(0.4),
+                  color: AppColors.primary.withValues(alpha: 0.4),
                   blurRadius: 12,
                   offset: const Offset(0, 6),
                 ),
@@ -472,7 +472,7 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
                   Container(
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withValues(alpha: 0.2),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.add, size: 18),
@@ -507,7 +507,7 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
                         gradient: LinearGradient(
                           colors: [
                             AppColors.primary,
-                            AppColors.primary.withOpacity(0.6),
+                            AppColors.primary.withValues(alpha: 0.6),
                           ],
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
@@ -538,10 +538,10 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
                         ],
                       ),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.primary.withOpacity(0.1), width: 1.5),
+                      border: Border.all(color: AppColors.primary.withValues(alpha: 0.1), width: 1.5),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.04),
+                          color: Colors.black.withValues(alpha: 0.04),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -562,8 +562,8 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
                                     decoration: BoxDecoration(
                                       gradient: LinearGradient(
                                         colors: [
-                                          AppColors.primary.withOpacity(0.15),
-                                          AppColors.primary.withOpacity(0.08),
+                                          AppColors.primary.withValues(alpha: 0.15),
+                                          AppColors.primary.withValues(alpha: 0.08),
                                         ],
                                       ),
                                       borderRadius: BorderRadius.circular(6),
@@ -617,7 +617,7 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
                       ),
                     ),
                   );
-                }).toList(),
+                }),
               ],
             ),
         ],
@@ -643,7 +643,7 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
 
           // Team Selection
           DropdownButtonFormField<String>(
-            value: _selectedTeamForStats,
+            initialValue: _selectedTeamForStats,
             items: [
               DropdownMenuItem(
                 value: 'Team 1',
@@ -817,7 +817,7 @@ class _LiveMatchPanelState extends State<LiveMatchPanel> with SingleTickerProvid
                       ],
                     ),
                   );
-                }).toList(),
+                }),
               ],
             ),
         ],

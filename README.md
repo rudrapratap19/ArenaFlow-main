@@ -52,8 +52,8 @@
 
 ### 🔐 Authentication & Authorization
 - ✅ Email/Password authentication with Firebase Auth
-- ✅ User registration with role selection (Admin/User)
-- ✅ Secure login with "Remember Me" functionality
+- ✅ Participant signup
+- ✅ Firebase session persistence
 - ✅ Password reset via email
 - ✅ Role-based access control (RBAC)
 - ✅ Persistent authentication state
@@ -128,12 +128,12 @@
     <td align="center" width="33%">
       <img src="screenshots/login.jpeg" alt="Login Screen" width="200"/><br/>
       <b>Login</b><br/>
-      <sub>Secure login with remember me</sub>
+      <sub>Earlier login screen</sub>
     </td>
     <td align="center" width="33%">
       <img src="screenshots/signup.jpeg" alt="Sign Up Screen" width="200"/><br/>
       <b>Sign Up</b><br/>
-      <sub>User registration with role selection</sub>
+      <sub>Earlier registration screen</sub>
     </td>
     <td align="center" width="33%">
       <img src="screenshots/admin dashboard.jpeg" alt="Admin Dashboard" width="200"/><br/>
@@ -422,78 +422,9 @@ This will:
 3. Enable **Email/Password** sign-in method
 4. Save changes
 
-### 4. Create Firestore Database
+### 4. Test access locally
 
-1. In Firebase Console, go to **Firestore Database**
-2. Click "Create Database"
-3. Choose **Production Mode** (or Test Mode for development)
-4. Select a location closest to your users
-5. Click "Enable"
-
-### 5. Set Firestore Security Rules
-
-Replace the default rules with:
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Helper function to check if user is authenticated
-    function isAuthenticated() {
-      return request.auth != null;
-    }
-    
-    // Helper function to check if user is admin
-    function isAdmin() {
-      return isAuthenticated() && 
-             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Admin';
-    }
-    
-    // Users collection
-    match /users/{userId} {
-      allow read: if isAuthenticated();
-      allow create: if isAuthenticated();
-      allow update, delete: if isAdmin() || request.auth.uid == userId;
-    }
-    
-    // Teams collection
-    match /teams/{teamId} {
-      allow read: if isAuthenticated();
-      allow write: if isAdmin();
-    }
-    
-    // Players collection
-    match /players/{playerId} {
-      allow read: if isAuthenticated();
-      allow write: if isAdmin();
-    }
-    
-    // Matches collection
-    match /matches/{matchId} {
-      allow read: if isAuthenticated();
-      allow write: if isAdmin();
-    }
-    
-    // Tournaments collection
-    match /tournaments/{tournamentId} {
-      allow read: if isAuthenticated();
-      allow write: if isAdmin();
-    }
-    
-    // Tournament Matches collection
-    match /tournamentMatches/{matchId} {
-      allow read: if isAuthenticated();
-      allow write: if isAdmin();
-    }
-    
-    // Performances collection
-    match /performances/{performanceId} {
-      allow read: if isAuthenticated();
-      allow write: if isAdmin();
-    }
-  }
-}
-```
+See [Firebase setup](FIREBASE_SETUP.md) for the isolated emulator workflow. The current rules cover authentication and the public directory only.
 
 ### 6. Create Firestore Indexes
 
@@ -536,11 +467,11 @@ Add these indexes for better query performance:
 
 ## 📖 Usage
 
-### For Administrators
+### Legacy organizer screens (pending v2 access rules)
 
 1. **Login as Admin**
    - Use admin credentials to access the admin dashboard
-   - Full access to all features
+   - Organizer approval requires trusted provisioning.
 
 2. **Create Teams**
    - Navigate to Teams section
@@ -597,10 +528,10 @@ Add these indexes for better query performance:
 
 ```dart
 // Sign In
-final user = await authRepository.signIn(email, password, rememberMe);
+final user = await authRepository.signIn(email, password);
 
 // Sign Up
-final user = await authRepository.signUp(name, email, password, role);
+final user = await authRepository.signUp(name, email, password);
 
 // Sign Out
 await authRepository.signOut();

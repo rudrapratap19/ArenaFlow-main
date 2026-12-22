@@ -44,21 +44,21 @@ class _ModernCardState extends State<ModernCard> {
             borderRadius: widget.borderRadius ?? BorderRadius.circular(16),
             border: Border.all(
               color: widget.enableHoverEffect && _isHovered
-                  ? AppColors.primary.withOpacity(0.3)
+                  ? AppColors.primary.withValues(alpha: 0.3)
                   : widget.borderColor ?? const Color(0xFFE2E8F0),
               width: 1.5,
             ),
             boxShadow: widget.enableHoverEffect && _isHovered
                 ? [
                     BoxShadow(
-                      color: AppColors.primary.withOpacity(0.1),
+                      color: AppColors.primary.withValues(alpha: 0.1),
                       blurRadius: 16,
                       offset: const Offset(0, 4),
                     ),
                   ]
                 : [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.03),
+                      color: Colors.black.withValues(alpha: 0.03),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),

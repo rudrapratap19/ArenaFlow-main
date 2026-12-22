@@ -171,7 +171,7 @@ class _TournamentDetailsPageState extends State<TournamentDetailsPage> {
       },
     );
 
-    if (shouldDelete == true && mounted) {
+    if (shouldDelete == true && context.mounted) {
       context
           .read<TournamentBloc>()
           .add(TournamentDeleteRequested(tournamentId: tournament.id));
@@ -194,7 +194,7 @@ class _TournamentDetailsPageState extends State<TournamentDetailsPage> {
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [AppColors.primary, AppColors.primary.withOpacity(0.7)],
+          colors: [AppColors.primary, AppColors.primary.withValues(alpha: 0.7)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -225,7 +225,7 @@ class _TournamentDetailsPageState extends State<TournamentDetailsPage> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.2),
+                        color: Colors.white.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -292,9 +292,9 @@ class _TournamentDetailsPageState extends State<TournamentDetailsPage> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.15),
+        color: Colors.white.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white.withOpacity(0.2)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,7 +307,7 @@ class _TournamentDetailsPageState extends State<TournamentDetailsPage> {
                 label,
                 style: TextStyle(
                   fontSize: 11,
-                  color: Colors.white.withOpacity(0.8),
+                  color: Colors.white.withValues(alpha: 0.8),
                 ),
               ),
             ],
@@ -338,7 +338,7 @@ class _TournamentDetailsPageState extends State<TournamentDetailsPage> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: AppColors.primary.withOpacity(0.12),
+            color: AppColors.primary.withValues(alpha: 0.12),
             width: 1,
           ),
           gradient: LinearGradient(
@@ -471,7 +471,7 @@ class _TournamentDetailsPageState extends State<TournamentDetailsPage> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
-                                color: AppColors.liveGreen.withOpacity(0.2),
+                                color: AppColors.liveGreen.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: const Text(

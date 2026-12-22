@@ -91,8 +91,8 @@ This project follows **MVC (Model-View-Controller)** architecture with **BLoC** 
 
 ### ✅ Authentication
 - Login with email/password
-- Sign up with role selection (Admin/User)
-- Remember me functionality
+- Participant signup with a protected role
+- Firebase session restoration
 - Password reset
 - Auth state persistence
 - Role-based navigation

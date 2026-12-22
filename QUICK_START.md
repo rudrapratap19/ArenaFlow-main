@@ -8,38 +8,11 @@
 - Android Studio / VS Code
 - Git
 
-### Installation
+### Local setup
 
-1. **Clone and Setup:**
-   ```bash
-   cd c:\Users\rudra\Downloads\arenaflow\arenaflow
-   flutter pub get
-   ```
+Follow [Firebase setup](FIREBASE_SETUP.md) for local emulators and development builds. Choose Sign Up, enter a fictional name and email, and confirm the password. New accounts are participants. Open the verification link in the local Auth emulator output, then choose Check verification. Use Organizer access to apply and the [demo review tool](docs/ADMIN_OPERATIONS.md) to test approval. Sign out on shared devices.
 
-2. **Firebase Configuration:**
-   - Follow instructions in `FIREBASE_SETUP.md`
-   - Download `google-services.json` (Android) and `GoogleService-Info.plist` (iOS)
-   - Place files in correct directories
-
-3. **Run the App:**
-   ```bash
-   flutter run
-   ```
-
-## 📱 User Guide
-
-### First Time Setup
-
-#### 1. **Create Admin Account**
-- Open app → Tap "Sign Up"
-- Enter name, email, password
-- Select "Admin" role
-- Tap "Sign Up"
-
-#### 2. **Login**
-- Enter credentials
-- Check "Remember Me" (optional)
-- Tap "Login"
+The following prototype workflows require organizer provisioning and future v2 rules.
 
 ### Admin Workflow
 
@@ -254,7 +227,7 @@ flutter run
 3. **Use descriptive tournament names**
 4. **Select correct sport for teams/tournaments**
 5. **Check team count before creating tournament**
-6. **Use Remember Me for quick access**
+6. **Sign out on shared devices**
 
 ## 🔐 Security
 

@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../models/team/team_model.dart';
 import '../../models/team/player_model.dart';
 import '../../services/firebase/firebase_service.dart';

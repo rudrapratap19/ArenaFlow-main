@@ -1,9 +1,11 @@
+import '../organizer/organizer_page.dart';
+import '../../../data/services/firebase/firebase_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
-import '../../../core/routing/app_router.dart';
+
 import '../../../data/models/auth/user_model.dart';
 import '../../blocs/auth/auth_bloc.dart';
 import 'widgets/admin_card.dart';
@@ -17,8 +19,7 @@ class UserPanel extends StatefulWidget {
   State<UserPanel> createState() => _UserPanelState();
 }
 
-class _UserPanelState extends State<UserPanel>
-    with TickerProviderStateMixin {
+class _UserPanelState extends State<UserPanel> with TickerProviderStateMixin {
   late AnimationController _fadeController;
   late Animation<double> _fadeAnimation;
   late final Stream<QuerySnapshot<Map<String, dynamic>>> _adminsStream;
@@ -27,10 +28,7 @@ class _UserPanelState extends State<UserPanel>
   void initState() {
     super.initState();
     _initAnimations();
-    _adminsStream = FirebaseFirestore.instance
-        .collection(AppConstants.usersCollection)
-        .where('role', isEqualTo: 'Admin')
-        .snapshots();
+    _adminsStream = context.read<FirebaseService>().activeOrganizers;
   }
 
   void _initAnimations() {
@@ -39,9 +37,10 @@ class _UserPanelState extends State<UserPanel>
       vsync: this,
     );
 
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _fadeController, curve: Curves.easeIn),
-    );
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _fadeController, curve: Curves.easeIn));
 
     _fadeController.forward();
   }
@@ -95,46 +94,55 @@ class _UserPanelState extends State<UserPanel>
           ),
         ],
       ),
-      body: BlocListener<AuthBloc, AuthState>(
-        listener: (context, state) {
-          if (state is AuthUnauthenticated) {
-            Navigator.of(context).pushReplacementNamed(AppRouter.login);
-          }
-        },
-        child: FadeTransition(
-          opacity: _fadeAnimation,
-          child: RefreshIndicator(
-            onRefresh: () async {
-              setState(() {});
-              await Future.delayed(const Duration(milliseconds: 500));
-            },
-            color: AppColors.primary,
-            child: CustomScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: BlocBuilder<AuthBloc, AuthState>(
-                      builder: (context, state) {
-                        String userName = 'User';
-                        if (state is AuthAuthenticated) {
-                          userName = state.user.name;
-                        }
-                        return UserPanelHeader(userName: userName);
-                      },
+      body: FadeTransition(
+        opacity: _fadeAnimation,
+        child: RefreshIndicator(
+          onRefresh: () async {
+            setState(() {});
+            await Future.delayed(const Duration(milliseconds: 500));
+          },
+          color: AppColors.primary,
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: BlocBuilder<AuthBloc, AuthState>(
+                    builder: (context, state) {
+                      String userName = 'User';
+                      if (state is AuthAuthenticated) {
+                        userName = state.user.name;
+                      }
+                      return UserPanelHeader(userName: userName);
+                    },
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 4,
+                  ),
+                  child: OutlinedButton.icon(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const OrganizerPage()),
                     ),
+                    icon: const Icon(Icons.stadium_outlined),
+                    label: const Text('Organizer access'),
                   ),
                 ),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                    child: _buildSectionTitle(),
-                  ),
+              ),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                  child: _buildSectionTitle(),
                 ),
-                _buildAdminsList(),
-              ],
-            ),
+              ),
+              _buildAdminsList(),
+            ],
           ),
         ),
       ),
@@ -147,13 +155,11 @@ class _UserPanelState extends State<UserPanel>
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: AppColors.primaryGradient,
-            ),
+            gradient: LinearGradient(colors: AppColors.primaryGradient),
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primary.withOpacity(0.3),
+                color: AppColors.primary.withValues(alpha: 0.3),
                 blurRadius: 8,
                 offset: const Offset(0, 3),
               ),
@@ -167,7 +173,7 @@ class _UserPanelState extends State<UserPanel>
         ),
         const SizedBox(width: 14),
         const Text(
-          'Administrators',
+          'Organizers',
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -193,17 +199,24 @@ class _UserPanelState extends State<UserPanel>
           );
         }
 
-        if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+        if (snapshot.hasError) {
           return const SliverToBoxAdapter(
-            child: EmptyAdminsState(),
+            child: Center(child: Text('Unable to load organizers.')),
           );
+        }
+        if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+          return const SliverToBoxAdapter(child: EmptyAdminsState());
         }
 
         final admins = snapshot.data!.docs
-            .map((doc) => UserModel.fromMap(doc.id, doc.data()))
+            .map(
+              (doc) =>
+                  OrganizerProfile(doc.id, doc.data()['displayName'] as String),
+            )
             .toList();
         admins.sort(
-            (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+          (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+        );
 
         return SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: 20),

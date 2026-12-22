@@ -8,7 +8,7 @@ import '../../../data/repositories/tournament/tournament_repository.dart';
 import 'tournament_matches_page.dart';
 
 class AdminOverviewPage extends StatefulWidget {
-  final UserModel admin;
+  final OrganizerProfile admin;
 
   const AdminOverviewPage({super.key, required this.admin});
 
@@ -54,17 +54,11 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
           children: [
             Text(
               widget.admin.name,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const Text(
               'Tournament Overview',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.normal,
-              ),
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.normal),
             ),
           ],
         ),
@@ -83,9 +77,7 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
           child: CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             slivers: [
-              SliverToBoxAdapter(
-                child: _buildAdminInfoCard(),
-              ),
+              SliverToBoxAdapter(child: _buildAdminInfoCard()),
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
@@ -97,8 +89,9 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
                 ),
               ),
               StreamBuilder<List<TournamentModel>>(
-                stream: tournamentRepository
-                    .getAllTournamentsByAdmin(widget.admin.uid),
+                stream: tournamentRepository.getAllTournamentsByAdmin(
+                  widget.admin.uid,
+                ),
                 builder: (context, snapshot) {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return const SliverToBoxAdapter(
@@ -114,27 +107,22 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
                   final tournaments = snapshot.data ?? [];
 
                   if (tournaments.isEmpty) {
-                    return SliverToBoxAdapter(
-                      child: _buildEmptyState(),
-                    );
+                    return SliverToBoxAdapter(child: _buildEmptyState());
                   }
 
                   return SliverPadding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     sliver: SliverList(
                       delegate: SliverChildBuilderDelegate(
-                        (context, index) => _buildTournamentCard(
-                          tournaments[index],
-                        ),
+                        (context, index) =>
+                            _buildTournamentCard(tournaments[index]),
                         childCount: tournaments.length,
                       ),
                     ),
                   );
                 },
               ),
-              const SliverToBoxAdapter(
-                child: SizedBox(height: 20),
-              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 20)),
             ],
           ),
         ),
@@ -155,7 +143,7 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withOpacity(0.3),
+            color: AppColors.primary.withValues(alpha: 0.3),
             blurRadius: 15,
             offset: const Offset(0, 8),
           ),
@@ -168,14 +156,10 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
             child: Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.25),
+                color: Colors.white.withValues(alpha: 0.25),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
-                Icons.person,
-                size: 36,
-                color: Colors.white,
-              ),
+              child: const Icon(Icons.person, size: 36, color: Colors.white),
             ),
           ),
           const SizedBox(width: 16),
@@ -192,27 +176,6 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
                     letterSpacing: 0.3,
                   ),
                 ),
-                const SizedBox(height: 6),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.email,
-                      size: 14,
-                      color: Colors.white70,
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        widget.admin.email,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 13,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
               ],
             ),
           ),
@@ -227,13 +190,11 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [color, color.withOpacity(0.8)],
-            ),
+            gradient: LinearGradient(colors: [color, color.withValues(alpha: 0.8)]),
             borderRadius: BorderRadius.circular(12),
             boxShadow: [
               BoxShadow(
-                color: color.withOpacity(0.3),
+                color: color.withValues(alpha: 0.3),
                 blurRadius: 8,
                 offset: const Offset(0, 3),
               ),
@@ -261,18 +222,15 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [Colors.white, sportColor.withOpacity(0.03)],
+          colors: [Colors.white, sportColor.withValues(alpha: 0.03)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: sportColor.withOpacity(0.3),
-          width: 1.5,
-        ),
+        border: Border.all(color: sportColor.withValues(alpha: 0.3), width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: sportColor.withOpacity(0.15),
+            color: sportColor.withValues(alpha: 0.15),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -301,14 +259,14 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [sportColor, sportColor.withOpacity(0.8)],
+                      colors: [sportColor, sportColor.withValues(alpha: 0.8)],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
                     borderRadius: BorderRadius.circular(14),
                     boxShadow: [
                       BoxShadow(
-                        color: sportColor.withOpacity(0.3),
+                        color: sportColor.withValues(alpha: 0.3),
                         blurRadius: 8,
                         offset: const Offset(0, 3),
                       ),
@@ -340,7 +298,7 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: sportColor.withOpacity(0.15),
+                          color: sportColor.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -360,7 +318,7 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
                 Container(
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
-                    color: sportColor.withOpacity(0.1),
+                    color: sportColor.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -386,21 +344,21 @@ class _AdminOverviewPageState extends State<AdminOverviewPage>
           Container(
             padding: const EdgeInsets.all(28),
             decoration: BoxDecoration(
-              color: AppColors.primary.withOpacity(0.1),
+              color: AppColors.primary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.emoji_events_outlined,
               size: 64,
-              color: AppColors.primary.withOpacity(0.6),
+              color: AppColors.primary.withValues(alpha: 0.6),
             ),
           ),
           const SizedBox(height: 20),
           Text(
             'No Tournaments Yet',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           Text(

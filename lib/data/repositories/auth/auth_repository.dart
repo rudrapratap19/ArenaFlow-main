@@ -1,160 +1,150 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import '../../../core/constants/app_constants.dart';
 import '../../models/auth/user_model.dart';
 import '../../services/firebase/firebase_service.dart';
-import '../../services/firebase/local_storage_service.dart';
+
+enum Restriction { suspended, deletionPending, disabled }
+
+class AccountRestricted implements Exception {
+  final Restriction reason;
+  const AccountRestricted(this.reason);
+}
+
+class ProfileUnavailable implements Exception {
+  const ProfileUnavailable();
+}
 
 class AuthRepository {
-  final FirebaseService _firebaseService;
-  final LocalStorageService _localStorageService;
+  final FirebaseService _firebase;
+  AuthRepository({required FirebaseService firebaseService})
+    : _firebase = firebaseService;
 
-  AuthRepository({
-    required FirebaseService firebaseService,
-    required LocalStorageService localStorageService,
-  })  : _firebaseService = firebaseService,
-        _localStorageService = localStorageService;
-
-  // Auth State Stream
-  Stream<User?> get authStateChanges => _firebaseService.authStateChanges;
-
-  // Current User
-  User? get currentUser => _firebaseService.currentUser;
-  String? get currentUserId => _firebaseService.currentUserId;
-  bool get isAuthenticated => _firebaseService.isAuthenticated;
-
-  // Sign In
-  Future<UserModel> signIn(String email, String password, bool rememberMe) async {
-    try {
-      final userCredential = await _firebaseService.auth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-
-      final uid = userCredential.user!.uid;
-      final userDoc = await _firebaseService.getUserDoc(uid).get();
-
-      if (!userDoc.exists) {
-        throw Exception('User data not found');
-      }
-
-      final userData = UserModel.fromMap(uid, userDoc.data() as Map<String, dynamic>);
-
-      // Save credentials if remember me is checked
-      if (rememberMe) {
-        await _localStorageService.setRememberMe(true);
-        await _localStorageService.saveCredentials(email, password);
-      } else {
-        await _localStorageService.setRememberMe(false);
-        await _localStorageService.clearCredentials();
-      }
-
-      // Save user session
-      await _localStorageService.saveUserSession(uid, userData.role);
-
-      return userData;
-    } on FirebaseAuthException catch (e) {
-      throw _handleAuthException(e);
-    }
+  String? _pendingName;
+  String? _pendingUid;
+  String? get unverifiedEmail {
+    final user = _firebase.currentUser;
+    return user != null && !user.emailVerified ? user.email ?? '' : null;
   }
 
-  // Sign Up
-  Future<UserModel> signUp(String name, String email, String password, String role) async {
-    try {
-      final userCredential = await _firebaseService.auth.createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-
-      final uid = userCredential.user!.uid;
-      final userData = UserModel(
-        uid: uid,
-        name: name,
-        email: email,
-        role: role,
-        createdAt: DateTime.now(),
-      );
-
-      await _firebaseService.getUserDoc(uid).set(userData.toMap());
-      await _localStorageService.saveUserSession(uid, role);
-
-      return userData;
-    } on FirebaseAuthException catch (e) {
-      throw _handleAuthException(e);
-    }
+  Future<void> sendVerification() async {
+    final user = _firebase.currentUser;
+    if (user == null || user.emailVerified) throw const ProfileUnavailable();
+    await user.sendEmailVerification();
   }
 
-  // Sign Out
+  // The first server snapshot also covers changes between the transaction and subscription.
+  Stream<void> profileChanges(UserModel profile) {
+    // Keep a single subscription across promotions and revocations. Compare
+    // each server snapshot to the last one, not the login-time role.
+    var last = (
+      profile.role.name,
+      'active',
+      2,
+      profile.name,
+      profile.approvedSports.join(','),
+    );
+    return _firebase
+        .getUserDoc(profile.uid)
+        .snapshots(includeMetadataChanges: true)
+        .where(
+          (doc) => !doc.metadata.isFromCache && !doc.metadata.hasPendingWrites,
+        )
+        .where((doc) {
+          final data = doc.data();
+          final next = (
+            data?['role'] as String? ?? '',
+            data?['accountStatus'] as String? ?? '',
+            data?['schemaVersion'] as int? ?? 0,
+            data?['displayName'] as String? ?? '',
+            (data?['approvedSports'] as List?)?.join(',') ??
+                (data?['role'] == 'organizer' ? 'football' : ''),
+          );
+          if (next == last) return false;
+          last = next;
+          return true;
+        })
+        .map((_) {});
+  }
+
+  Stream<User?> get authStateChanges => _firebase.authStateChanges;
+
+  Future<UserModel> signIn(String email, String password) async {
+    final result = await _firebase.auth.signInWithEmailAndPassword(
+      email: email.trim(),
+      password: password,
+    );
+    return _profile(result.user!);
+  }
+
+  Future<UserModel> signUp(String name, String email, String password) async {
+    final result = await _firebase.auth.createUserWithEmailAndPassword(
+      email: email.trim(),
+      password: password,
+    );
+    _pendingName = name.trim();
+    _pendingUid = result.user!.uid;
+    return _profile(result.user!);
+  }
+
   Future<void> signOut() async {
-    await _firebaseService.auth.signOut();
-    await _localStorageService.clearUserSession();
+    _pendingName = null;
+    _pendingUid = null;
+    await _firebase.auth.signOut();
   }
 
-  // Get User Data
-  Future<UserModel> getUserData(String uid) async {
-    try {
-      final userDoc = await _firebaseService.getUserDoc(uid).get();
-
-      if (!userDoc.exists) {
-        throw Exception('User not found');
-      }
-
-      return UserModel.fromMap(uid, userDoc.data() as Map<String, dynamic>);
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  // Reset Password
   Future<void> resetPassword(String email) async {
     try {
-      await _firebaseService.auth.sendPasswordResetEmail(email: email);
+      await _firebase.auth.sendPasswordResetEmail(email: email.trim());
     } on FirebaseAuthException catch (e) {
-      throw _handleAuthException(e);
+      if (e.code != 'user-not-found') rethrow;
     }
   }
 
-  // Check Auth State
-  Future<UserModel?> checkAuthState() async {
+  Future<UserModel?> checkAuthState({bool refreshIdentity = true}) async {
+    final user = _firebase.currentUser;
+    if (user == null) return null;
+    // A Firestore profile event already has a live identity. Forcing an ID
+    // token rotation here would tear down the stream that delivered it.
+    if (!refreshIdentity) return _profile(user);
+    final needsVerification = !user.emailVerified;
+    await user.reload();
+    final fresh = _firebase.currentUser;
+    if (fresh == null || fresh.uid != user.uid) return null;
+    if (needsVerification && fresh.emailVerified) {
+      await fresh.getIdToken(true);
+    }
+    return _profile(fresh);
+  }
+
+  // A retry after interrupted signup must never replace an approved profile.
+  Future<UserModel> _profile(User user) async {
     try {
-      final user = _firebaseService.currentUser;
-      if (user == null) return null;
-
-      return await getUserData(user.uid);
-    } catch (e) {
-      return null;
-    }
-  }
-
-  // Get Saved Credentials
-  Map<String, String?> getSavedCredentials() {
-    return {
-      'email': _localStorageService.getSavedEmail(),
-      'password': _localStorageService.getSavedPassword(),
-    };
-  }
-
-  bool getRememberMe() {
-    return _localStorageService.getRememberMe();
-  }
-
-  String _handleAuthException(FirebaseAuthException e) {
-    switch (e.code) {
-      case 'user-not-found':
-        return 'No user found with this email.';
-      case 'wrong-password':
-        return 'Wrong password provided.';
-      case 'email-already-in-use':
-        return 'An account already exists with this email.';
-      case 'weak-password':
-        return 'Password should be at least 6 characters.';
-      case 'invalid-email':
-        return 'Invalid email address.';
-      case 'user-disabled':
-        return 'This account has been disabled.';
-      case 'too-many-requests':
-        return 'Too many requests. Please try again later.';
-      default:
-        return e.message ?? 'An error occurred. Please try again.';
+      final ref = _firebase.getUserDoc(user.uid);
+      final profile = await _firebase.firestore.runTransaction((tx) async {
+        final existing = (await tx.get(ref)).data();
+        if (existing != null) {
+          for (final reason in Restriction.values) {
+            if (existing['accountStatus'] == reason.name) {
+              throw AccountRestricted(reason);
+            }
+          }
+          return UserModel.fromMap(user.uid, existing);
+        }
+        final displayName =
+            (_pendingUid == user.uid ? _pendingName : null) ?? 'Participant';
+        final data = UserModel.newParticipant(displayName);
+        tx.set(ref, data);
+        return UserModel.fromMap(user.uid, data);
+      });
+      if (_firebase.currentUser?.uid != user.uid) {
+        throw const ProfileUnavailable();
+      }
+      _pendingName = null;
+      _pendingUid = null;
+      return profile;
+    } on AccountRestricted {
+      rethrow;
+    } catch (_) {
+      throw const ProfileUnavailable();
     }
   }
 }

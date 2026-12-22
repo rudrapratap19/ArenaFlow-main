@@ -78,7 +78,7 @@ class _TeamsListPageState extends State<TeamsListPage>
               arguments: {'sport': _selectedSport},
             );
             // Reload teams if a team was added
-            if (result == true && mounted) {
+            if (result == true && context.mounted) {
               context.read<TeamBloc>().add(TeamLoadRequested(sport: _selectedSport));
             }
           },
@@ -121,12 +121,12 @@ class _TeamsListPageState extends State<TeamsListPage>
                         decoration: BoxDecoration(
                           color: isSelected
                               ? sportColor
-                              : sportColor.withOpacity(0.1),
+                              : sportColor.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: isSelected
                                 ? Colors.transparent
-                                : sportColor.withOpacity(0.3),
+                                : sportColor.withValues(alpha: 0.3),
                             width: 1.5,
                           ),
                         ),
@@ -180,7 +180,7 @@ class _TeamsListPageState extends State<TeamsListPage>
                           arguments: {'sport': _selectedSport},
                         );
                         // Reload teams if a team was added
-                        if (result == true && mounted) {
+                        if (result == true && context.mounted) {
                           context.read<TeamBloc>().add(TeamLoadRequested(sport: _selectedSport));
                         }
                       },
@@ -236,9 +236,9 @@ class _TeamsListPageState extends State<TeamsListPage>
             width: 60,
             height: 60,
             decoration: BoxDecoration(
-              color: sportColor.withOpacity(0.1),
+              color: sportColor.withValues(alpha: 0.1),
               border: Border.all(
-                color: sportColor.withOpacity(0.3),
+                color: sportColor.withValues(alpha: 0.3),
                 width: 2,
               ),
               borderRadius: BorderRadius.circular(14),

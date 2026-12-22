@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../core/constants/app_colors.dart';
 import '../../../core/utils/helpers.dart';
 import '../../../core/routing/app_router.dart';
 import '../../../data/models/team/team_model.dart';
@@ -63,7 +62,7 @@ class _TeamRosterPageState extends State<TeamRosterPage> {
               arguments: widget.team.id,
             );
             // Reload players if player was added
-            if (result == true && mounted) {
+            if (result == true && context.mounted) {
               context.read<TeamBloc>().add(PlayerLoadRequested(teamId: widget.team.id));
             }
           },

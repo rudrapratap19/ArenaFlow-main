@@ -1,3 +1,4 @@
+import 'account_pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/constants/app_colors.dart';
@@ -13,8 +14,7 @@ class LoginPage extends StatefulWidget {
   State<LoginPage> createState() => _LoginPageState();
 }
 
-class _LoginPageState extends State<LoginPage>
-    with TickerProviderStateMixin {
+class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
@@ -25,7 +25,6 @@ class _LoginPageState extends State<LoginPage>
   late Animation<Offset> _slideAnimation;
 
   bool _isPasswordVisible = false;
-  bool _rememberMe = true;
 
   @override
   void initState() {
@@ -44,9 +43,10 @@ class _LoginPageState extends State<LoginPage>
       vsync: this,
     );
 
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(parent: _fadeController, curve: Curves.easeIn),
-    );
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _fadeController, curve: Curves.easeIn));
 
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0, 0.3),
@@ -69,24 +69,21 @@ class _LoginPageState extends State<LoginPage>
   void _login() {
     if (_formKey.currentState!.validate()) {
       context.read<AuthBloc>().add(
-            AuthLoginRequested(
-              email: _emailController.text.trim(),
-              password: _passwordController.text,
-              rememberMe: _rememberMe,
-            ),
-          );
+        AuthLoginRequested(
+          email: _emailController.text.trim(),
+          password: _passwordController.text,
+        ),
+      );
     }
   }
 
   void _forgotPassword() {
-    if (_emailController.text.isEmpty) {
-      Helpers.showSnackBar(context, 'Please enter your email', isError: true);
-      return;
-    }
-
-    context.read<AuthBloc>().add(
-          AuthPasswordResetRequested(email: _emailController.text.trim()),
-        );
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ForgotPasswordPage(_emailController.text.trim()),
+      ),
+    );
   }
 
   @override
@@ -94,18 +91,9 @@ class _LoginPageState extends State<LoginPage>
     return Scaffold(
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-          if (state is AuthAuthenticated) {
-            final route = state.user.isAdmin
-                ? AppRouter.adminPanel
-                : AppRouter.userPanel;
-            Navigator.of(context).pushReplacementNamed(route);
-          } else if (state is AuthError) {
+          if (ModalRoute.of(context)?.isCurrent != true) return;
+          if (state is AuthError) {
             Helpers.showSnackBar(context, state.message, isError: true);
-          } else if (state is AuthPasswordResetSent) {
-            Helpers.showSnackBar(
-              context,
-              'Password reset link sent to your email',
-            );
           }
         },
         child: SafeArea(
@@ -115,9 +103,14 @@ class _LoginPageState extends State<LoginPage>
               child: SlideTransition(
                 position: _slideAnimation,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 40,
+                  ),
                   constraints: BoxConstraints(
-                    minHeight: MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top,
+                    minHeight:
+                        MediaQuery.of(context).size.height -
+                        MediaQuery.of(context).padding.top,
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -152,33 +145,29 @@ class _LoginPageState extends State<LoginPage>
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: AppColors.primary.withOpacity(0.25),
+                color: AppColors.primary.withValues(alpha: 0.25),
                 blurRadius: 25,
                 offset: const Offset(0, 8),
               ),
             ],
           ),
-          child: const Icon(
-            Icons.sports_soccer,
-            size: 56,
-            color: Colors.white,
-          ),
+          child: const Icon(Icons.sports_soccer, size: 56, color: Colors.white),
         ),
         const SizedBox(height: 20),
         Text(
           'Welcome Back',
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: Colors.black87,
-              ),
+            fontWeight: FontWeight.w700,
+            color: Colors.black87,
+          ),
         ),
         const SizedBox(height: 8),
         Text(
           'Sign in to manage your tournaments',
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey[600],
-                fontWeight: FontWeight.w500,
-              ),
+            color: Colors.grey[600],
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ],
     );
@@ -198,7 +187,10 @@ class _LoginPageState extends State<LoginPage>
                 enabled: !isLoading,
                 decoration: InputDecoration(
                   labelText: 'Email Address',
-                  prefixIcon: Icon(Icons.email_outlined, color: Colors.grey[600]),
+                  prefixIcon: Icon(
+                    Icons.email_outlined,
+                    color: Colors.grey[600],
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide(color: Colors.grey[300]!),
@@ -209,11 +201,17 @@ class _LoginPageState extends State<LoginPage>
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: AppColors.primary, width: 2),
+                    borderSide: const BorderSide(
+                      color: AppColors.primary,
+                      width: 2,
+                    ),
                   ),
                   filled: true,
                   fillColor: Colors.grey[50],
-                  contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: 14,
+                    horizontal: 12,
+                  ),
                 ),
                 keyboardType: TextInputType.emailAddress,
                 validator: (value) {
@@ -232,10 +230,15 @@ class _LoginPageState extends State<LoginPage>
                 enabled: !isLoading,
                 decoration: InputDecoration(
                   labelText: 'Password',
-                  prefixIcon: Icon(Icons.lock_outlined, color: Colors.grey[600]),
+                  prefixIcon: Icon(
+                    Icons.lock_outlined,
+                    color: Colors.grey[600],
+                  ),
                   suffixIcon: IconButton(
                     icon: Icon(
-                      _isPasswordVisible ? Icons.visibility_off : Icons.visibility,
+                      _isPasswordVisible
+                          ? Icons.visibility_off
+                          : Icons.visibility,
                       color: Colors.grey[600],
                     ),
                     onPressed: () {
@@ -254,11 +257,17 @@ class _LoginPageState extends State<LoginPage>
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(color: AppColors.primary, width: 2),
+                    borderSide: const BorderSide(
+                      color: AppColors.primary,
+                      width: 2,
+                    ),
                   ),
                   filled: true,
                   fillColor: Colors.grey[50],
-                  contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: 14,
+                    horizontal: 12,
+                  ),
                 ),
                 obscureText: !_isPasswordVisible,
                 validator: (value) {
@@ -273,29 +282,8 @@ class _LoginPageState extends State<LoginPage>
               ),
               const SizedBox(height: 12),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Row(
-                    children: [
-                      Checkbox(
-                        value: _rememberMe,
-                        onChanged: isLoading
-                            ? null
-                            : (value) {
-                                setState(() {
-                                  _rememberMe = value ?? true;
-                                });
-                              },
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                      ),
-                      const Text(
-                        'Remember me',
-                        style: TextStyle(fontSize: 14, color: Colors.grey),
-                      ),
-                    ],
-                  ),
                   TextButton(
                     onPressed: isLoading ? null : _forgotPassword,
                     child: const Text(
