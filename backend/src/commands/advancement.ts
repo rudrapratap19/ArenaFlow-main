@@ -1,6 +1,6 @@
 import {validateScheduleChange,type ScheduleInterval} from "../domain/competition.ts";
 import {type Load} from "../authorization/matchAccess.ts";
-import {type RecordData,Failure} from "../local/store.ts";
+import {type RecordData,Failure} from "../core/store.ts";
 
 export async function checkAdvancement(load:Load,root:string,eventPath:string,event:RecordData,dest:RecordData){
  if(dest.scheduledTime==null)return;

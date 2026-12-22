@@ -1,5 +1,5 @@
 import type { Sport } from "./draw.ts";
-import { Failure, type RecordData } from "../local/store.ts";
+import { Failure, type RecordData } from "../core/store.ts";
 const presets: Record<
   Sport,
   { roles: string[]; options: Record<string, (string | number)[]> }

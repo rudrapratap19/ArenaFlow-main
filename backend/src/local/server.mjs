@@ -2,6 +2,10 @@ import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
 import { auth, db } from "../../../tools/admin/review.mjs";
 import { registrations } from "../commands/registration.ts";
+import {
+  expireEvent as expireEventShared,
+  runExpirySweep,
+} from "../jobs/expireTournament.ts";
 import { call, read, create } from "./store.ts";
 import { sports, validId } from "../domain/draw.ts";
 import { getScoringEngine } from "../domain/scoring/index.ts";
@@ -11,6 +15,7 @@ import worker from "./worker.ts";
 
 const env = {
   MODE: "emulator",
+  project: "demo-arenaflow",
   IDENTITY: {
     async fetch(request) {
       try {
@@ -51,74 +56,53 @@ const env = {
   },
 };
 // Internal emulator job. No HTTP parameter grants scheduler access.
-export async function expireEvent(sport, id) {
-  if (!sports.includes(sport) || !validId(id)) throw Error("Invalid event");
-  const path = "sports/" + sport + "/tournaments/" + id;
-  const { transaction } = await call(env, "beginTransaction", {});
-  let done = false;
-  try {
-    const load = (...paths) => read(env, transaction, paths);
-    const [event] = await load(path);
-    if (
-      event?.status !== "open" ||
-      event.sport !== sport ||
-      event.schemaVersion !== 2 ||
-      !(event.registrationDeadline instanceof Date) ||
-      event.registrationDeadline > new Date()
-    )
-      return false;
-    const writes = [];
-    const result = await registrations(
-      load,
-      writes,
-      sport,
-      id,
-      event,
-      "scheduler",
-      "close",
-      id,
-      {},
-      new Date(),
-    );
-    writes.push(
-      create("auditLogs/" + crypto.randomUUID(), {
-        command: "expiry",
-        target: path,
-        revision: result.revision,
-        createdAt: new Date(),
-      }),
-    );
-    await call(env, "commit", { transaction, writes });
-    done = true;
-    return true;
-  } finally {
-    if (!done) await call(env, "rollback", { transaction });
+export async function expireEvent(sport, id, customEnv = env, options = {}) {
+  const outcome = await expireEventShared(customEnv, sport, id, options);
+  if (outcome.status === "quarantined" || outcome.status === "conflict") {
+    throw Error(outcome.reason);
   }
+  return outcome.status === "closed";
 }
-let cursor;
+const schedulerEmulatorEnv = {
+  ...env,
+  STORE: {
+    async fetch(request) {
+      const method = new URL(request.url).pathname.slice(1);
+      if (
+        ![
+          "beginTransaction",
+          "batchGet",
+          "commit",
+          "rollback",
+          "runQuery",
+        ].includes(method)
+      )
+        throw Error("Invalid scheduler method");
+      return fetch(
+        "http://127.0.0.1:8080/v1/projects/demo-arenaflow/databases/(default)/documents:" +
+          method,
+        {
+          method: "POST",
+          headers: {
+            authorization: "Bearer owner",
+            "content-type": "application/json",
+          },
+          body: await request.text(),
+        },
+      );
+    },
+  },
+};
 let running = false;
 export async function expireDue() {
   if (running) return;
   running = true;
   try {
-    let query = db
-      .collectionGroup("tournaments")
-      .where("status", "==", "open")
-      .where("registrationDeadline", "<=", new Date())
-      .orderBy("registrationDeadline")
-      .limit(100);
-    if (cursor) query = query.startAfter(cursor);
-    const due = await query.get();
-    cursor = due.size === 100 ? due.docs.at(-1) : undefined;
-    for (const doc of due.docs) {
-      const [root, sport, , id, ...extra] = doc.ref.path.split("/");
-      if (root === "sports" && !extra.length)
-        try {
-          await expireEvent(sport, id);
-        } catch (error) {
-          console.warn("Expiry deferred", doc.ref.path, error.message);
-        }
-    }
+    return await runExpirySweep({
+      env: schedulerEmulatorEnv,
+      maxClosuresPerTick: 25,
+      pageSize: 100,
+    });
   } finally {
     running = false;
   }
@@ -425,7 +409,22 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  if (process.argv.includes("--check")) {
+  if (process.argv.includes("--expire")) {
+    const idx = process.argv.indexOf("--expire");
+    const sport = process.argv[idx + 1];
+    const id = process.argv[idx + 2];
+    if (!sports.includes(sport) || !validId(id)) {
+      console.error("Usage: node src/local/server.mjs --expire <sport> <tournamentId>");
+      process.exitCode = 1;
+    } else {
+      const outcome = await expireEventShared(env, sport, id);
+      console.log(JSON.stringify(outcome));
+      if (outcome.status === "quarantined" || outcome.status === "conflict") {
+        process.exitCode = 1;
+      }
+    }
+    await db.terminate();
+  } else if (process.argv.includes("--check")) {
     for (const team of (await db.collectionGroup("teams").get()).docs) {
       if (team.ref.path.split("/").length !== 4) continue;
       const errors = await inspectRoster(team);

@@ -1,6 +1,6 @@
 import { type Sport, validId, validFixtureId } from "../domain/draw.ts";
 import { requireValue as check } from "../domain/presets.ts";
-import type { RecordData } from "../local/store.ts";
+import type { RecordData } from "../core/store.ts";
 import {
   type Load,
   isActiveUser,

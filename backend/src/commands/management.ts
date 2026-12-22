@@ -19,7 +19,7 @@ import {
   read,
   type Env,
   type RecordData,
-} from "../local/store.ts";
+} from "../core/store.ts";
 
 import { update, canonical } from "./shared.ts";
 import { registrations } from "./registration.ts";

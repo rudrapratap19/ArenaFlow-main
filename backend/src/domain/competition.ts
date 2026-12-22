@@ -5,7 +5,7 @@ import {
   type Slot,
   type Sport,
 } from "./draw.ts";
-import { Failure, type RecordData } from "../local/store.ts";
+import { Failure, type RecordData } from "../core/store.ts";
 
 export type { Side };
 export type CompetitionStatus =

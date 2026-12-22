@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "compatibility_date": "2025-11-25",
+  "workers_dev": false,
+  "preview_urls": false,
+  "env": {
+    "staging": {
+      "name": "arenaflow-scheduler-staging",
+      "vars": {
+        "ARENA_ENV": "staging",
+        "FIREBASE_PROJECT_ID": "arenaflow-staging",
+        "FIRESTORE_DATABASE_ID": "(default)",
+        "SCHEDULER_ENABLED": "false"
+      },
+      "secrets": {
+        "required": [
+          "FIREBASE_SERVICE_ACCOUNT_JSON"
+        ]
+      }
+    },
+    "production": {
+      "name": "arenaflow-scheduler-production",
+      "vars": {
+        "ARENA_ENV": "production",
+        "FIREBASE_PROJECT_ID": "arenaflow-2db49",
+        "FIRESTORE_DATABASE_ID": "(default)",
+        "SCHEDULER_ENABLED": "false"
+      },
+      "secrets": {
+        "required": [
+          "FIREBASE_SERVICE_ACCOUNT_JSON"
+        ]
+      }
+    }
+  }
+}

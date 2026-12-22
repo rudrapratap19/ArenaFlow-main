@@ -1,4 +1,4 @@
-import { base, encodeFields, type RecordData } from "../local/store.ts";
+import { base, encodeFields, type RecordData } from "../core/store.ts";
 export function update(path: string, data: RecordData) {
   return {
     update: { name: base + "/" + path, fields: encodeFields(data) },

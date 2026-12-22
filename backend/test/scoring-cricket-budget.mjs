@@ -2,14 +2,23 @@ import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import { db, auth } from "../../tools/admin/review.mjs";
+import { createMetrics, snapshotMetrics } from "../src/core/metrics.ts";
 import {
   createEmulatorEnv,
   inspectCompetition,
   localServer,
 } from "../src/local/server.mjs";
 
-// O2: 20-over T20 read/write/payload budget benchmark (240+ balls + extras + void).
-const server = localServer(createEmulatorEnv({ testScoring: false })).listen(
+// O2 + 6E: 20-over T20 read/write/payload budget benchmark (240+ balls + metrics + oversized guard).
+let currentMetrics;
+const baseEnv = createEmulatorEnv({ testScoring: false });
+const measuredEnv = {
+  ...baseEnv,
+  get metrics() {
+    return currentMetrics;
+  },
+};
+const server = localServer(measuredEnv).listen(
   0,
   "127.0.0.1",
 );
@@ -68,7 +77,7 @@ test("O2: 20-over T20 match (240+ balls + void replay) keeps publicFixtures unde
     {
       name: "T20 Budget Cup",
       venue: "Stadium",
-      capacity: 2,
+      capacity: 4,
       timeZone: "Asia/Kolkata",
       config: { side: 11, overs: 20, bowlerOvers: 4, tieBreak: "Super Over" },
       registrationDeadline: Date.now() + 3600000,
@@ -82,7 +91,7 @@ test("O2: 20-over T20 match (240+ balls + void replay) keeps publicFixtures unde
   const eventRef = db.doc(`sports/${path}`);
   const batch = db.batch();
   const ids = [];
-  for (const name of ["Lions", "Tigers"]) {
+  for (const name of ["Lions", "Tigers", "Eagles", "Wolves"]) {
     const rid = crypto.randomUUID();
     const tid = crypto.randomUUID();
     const owner = crypto.randomUUID();
@@ -137,8 +146,8 @@ test("O2: 20-over T20 match (240+ balls + void replay) keeps publicFixtures unde
     batch.set(eventRef.collection("owners").doc(owner), { registrationId: rid });
     batch.set(eventRef.collection("teams").doc(tid), { registrationId: rid });
   }
-  batch.update(eventRef, { confirmedCount: 2 });
-  batch.update(db.doc(`publicEvents/cricket_${created.id}`), { confirmedCount: 2 });
+  batch.update(eventRef, { confirmedCount: 4 });
+  batch.update(db.doc(`publicEvents/cricket_${created.id}`), { confirmedCount: 4 });
   batch.set(eventRef.collection("private").doc("registrationState"), {
     registrationIds: ids,
     revision: 3,
@@ -158,7 +167,10 @@ test("O2: 20-over T20 match (240+ balls + void replay) keeps publicFixtures unde
   await api(`cricket/matches/${fid}/schedule`, { version: m.version, bracketVersion: 1, startsAt: startMs, endsAt: startMs + 14400000, playingArea: "Stadium" }, { method: "PUT", actor: org });
   const a = await api(`cricket/matches/${fid}/scorer`, { version: m.version + 1, scorerUid: scorer.uid, action: "assign" }, { method: "PUT", actor: org });
   const s = await api(`cricket/matches/${fid}/start`, { version: a.version }, { actor: scorer });
+  currentMetrics = createMetrics();
   const st = await api(`cricket/matches/${fid}/scoringState`, undefined, { method: "GET", actor: scorer });
+  const stateMetrics = snapshotMetrics(currentMetrics);
+  currentMetrics = undefined;
   const h = st.home.starters;
   const w = st.away.starters;
   const hBowlers = h.slice(6);
@@ -173,7 +185,13 @@ test("O2: 20-over T20 match (240+ balls + void replay) keeps publicFixtures unde
     }
     for (let b = 0; b < 6; b++) {
       const runs = b === 0 ? 1 : b === 3 ? 2 : 0;
+      const measureOne = ov === 5 && b === 1;
+      if (measureOne) currentMetrics = createMetrics();
       const res = await api(`cricket/matches/${fid}/events`, { version: v, action: { kind: "delivery", extra: "none", runs, wicket: null } }, { actor: scorer });
+      if (measureOne) {
+        globalThis.__deliveryMetrics = snapshotMetrics(currentMetrics);
+        currentMetrics = undefined;
+      }
       v = res.version;
       if (ov === 10 && b === 2) {
         v = (await api(`cricket/matches/${fid}/events/${res.seq}/void`, { version: v, reason: "Replay test" }, { actor: scorer })).version;
@@ -191,9 +209,13 @@ test("O2: 20-over T20 match (240+ balls + void replay) keeps publicFixtures unde
       v = (await api(`cricket/matches/${fid}/events`, { version: v, action: { kind: "delivery", extra: "none", runs: b === 0 ? 1 : 0, wicket: null } }, { actor: scorer })).version;
     }
   }
-  // Paginated GET /history check across 2 pages (zero gaps/duplicates).
+  // Paginated GET /history check across 2 pages (zero gaps/duplicates) + exact lookup assertion.
   const ht0 = Date.now();
+  currentMetrics = createMetrics();
   const hPage1 = await api(`cricket/matches/${fid}/history?limit=20&version=${v}`, undefined, { method: "GET", actor: scorer });
+  const historyMetrics = snapshotMetrics(currentMetrics);
+  currentMetrics = undefined;
+  assert.equal(historyMetrics.requestedDocs, 46, `Expected 46 lookups (6 + 2*20) for history?limit=20, got ${historyMetrics.requestedDocs}`);
   const hPage2 = await api(`cricket/matches/${fid}/history?limit=20&beforeSeq=${hPage1.nextBeforeSeq}&version=${v}`, undefined, { method: "GET", actor: scorer });
   const historyPageMs = Date.now() - ht0;
   assert.equal(hPage1.rows.length, 20);
@@ -204,6 +226,7 @@ test("O2: 20-over T20 match (240+ balls + void replay) keeps publicFixtures unde
 
   // Early-ball amendment after 240+ balls (ball 2: over 0.1, flipping runs 1 -> 0).
   const at0 = Date.now();
+  currentMetrics = createMetrics();
   const amendRes = await api(
     `cricket/matches/${fid}/events/2/amend`,
     {
@@ -211,26 +234,67 @@ test("O2: 20-over T20 match (240+ balls + void replay) keeps publicFixtures unde
       reason: "Overthrow ruled out",
       action: { kind: "delivery", extra: "none", runs: 0, wicket: null },
     },
-    { status: 0, actor: scorer },
+    { actor: scorer },
   );
+  const amendMetrics = snapshotMetrics(currentMetrics);
+  currentMetrics = undefined;
   const amendMs = Date.now() - at0;
-  let amendStatus = "committed";
-  if (amendRes.error === "correction_too_large") {
-    amendStatus = "rejected_409_correction_too_large";
-  } else {
-    assert.ok(amendRes.version === v + 1, `Unexpected amend response: ${JSON.stringify(amendRes)}`);
-    v = amendRes.version;
-  }
+  assert.equal(amendRes.version, v + 1, `Expected early amend commit: ${JSON.stringify(amendRes)}`);
+  v = amendRes.version;
+
+  // Middle-ball amendment (~seq 140) check.
+  const midSeq = 140;
+  const mt0 = Date.now();
+  let midAmendStatus = "skipped";
+  await api(
+    `cricket/matches/${fid}/events/${midSeq}/amend`,
+    {
+      version: v,
+      reason: "Mid-match scorer check",
+      action: { kind: "delivery", extra: "none", runs: 0, wicket: null },
+    },
+    { status: 0, actor: scorer },
+  ).then((r) => {
+    if (r.version === v + 1) {
+      v = r.version;
+      midAmendStatus = "committed";
+    } else {
+      midAmendStatus = r.error ?? "rejected";
+    }
+  });
+  const midAmendMs = Date.now() - mt0;
 
   const t0 = Date.now();
   const fin = await api(`cricket/matches/${fid}/finalize`, { version: v }, { actor: scorer });
   const finalizeMs = Date.now() - t0;
   assert.equal(fin.simulated, false);
+  v = fin.version;
+
+  // Real oversized POST /correct (>100 targets) on an unlocked finalized semifinal MUST reject cleanly without mutating version or publicFixtures.
+  const pubBefore = (await db.doc(`sports/cricket/publicFixtures/${fid}`).get()).data();
+  const overRes = await api(
+    `cricket/matches/${fid}/correct`,
+    {
+      version: v,
+      resultRevision: 1,
+      reason: "Deliberately oversized correction test",
+      correction: {
+        voidSeqs: Array.from({ length: 101 }, (_, i) => i + 1),
+        appendActions: [],
+      },
+    },
+    { status: 409, actor: org },
+  );
+  assert.equal(overRes.error, "invalid_correction");
+  const pubAfter = (await db.doc(`sports/cricket/publicFixtures/${fid}`).get()).data();
+  assert.equal(pubAfter.version, pubBefore.version);
+  assert.equal(pubAfter.resultRevision, pubBefore.resultRevision);
+
   const pubSnap = (await db.doc(`sports/cricket/publicFixtures/${fid}`).get()).data();
   const matchSnap = (await db.doc(`sports/cricket/matches/${fid}`).get()).data();
   const pubBytes = Buffer.byteLength(JSON.stringify(pubSnap), "utf8");
   const matchBytes = Buffer.byteLength(JSON.stringify(matchSnap), "utf8");
-  console.log(`T20 budget: eventSeq=${matchSnap.eventSeq} pubBytes=${pubBytes} matchBytes=${matchBytes} historyPageMs=${historyPageMs} amendStatus=${amendStatus} amendMs=${amendMs} finalizeReplayMs=${finalizeMs}`);
+  console.log(`T20 budget: eventSeq=${matchSnap.eventSeq} pubBytes=${pubBytes} matchBytes=${matchBytes} stateLookups=${stateMetrics.requestedDocs} deliveryLookups=${globalThis.__deliveryMetrics?.requestedDocs} deliveryWrites=${globalThis.__deliveryMetrics?.committedWrites} deliveryCommitBytes=${globalThis.__deliveryMetrics?.commitBytes} historyLookups=${historyMetrics.requestedDocs} historyPageMs=${historyPageMs} amendLookups=${amendMetrics.requestedDocs} amendWrites=${amendMetrics.committedWrites} amendCommitBytes=${amendMetrics.commitBytes} amendStatus=committed amendMs=${amendMs} midAmendStatus=${midAmendStatus} midAmendMs=${midAmendMs} finalizeReplayMs=${finalizeMs}`);
   assert.ok(pubBytes < 4096, `publicFixtures exceeded 4 KB: ${pubBytes}`);
   assert.deepEqual(await inspectCompetition("cricket", created.id), []);
 });

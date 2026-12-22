@@ -1,5 +1,5 @@
 import type { Side, Sport } from "../draw.ts";
-import type { RecordData } from "../../local/store.ts";
+import type { RecordData } from "../../core/store.ts";
 import {
   requireScoring,
   type FrozenLineup,

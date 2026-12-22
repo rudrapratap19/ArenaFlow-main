@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "local": "demo-arenaflow",
+    "staging": "arenaflow-staging",
+    "production": "arenaflow-2db49"
+  }
+}

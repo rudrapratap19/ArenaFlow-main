@@ -1,3 +1,4 @@
+declare const __HOSTED__: boolean;
 import {checkAdvancement} from "./advancement.ts";
 import {
   validFixtureId,
@@ -32,7 +33,7 @@ import {
   read,
   type Env,
   type RecordData,
-} from "../local/store.ts";
+} from "../core/store.ts";
 import { canonical, update } from "./shared.ts";
 
 import {
@@ -487,7 +488,7 @@ export async function competition(
         };
       } else if (action === "start") {
         check(
-          env.TEST_SCORING === "emulator" || hasLiveScoringEngine(sport),
+          (typeof __HOSTED__ === "undefined" && env.TEST_SCORING === "emulator") || hasLiveScoringEngine(sport),
           "scoring_unavailable",
           501,
         );
@@ -621,7 +622,7 @@ export async function competition(
       } else {
         // finalize and correct require an authoritative scoring validator.
         // In non-test mode, explicitly return scoring_unavailable.
-        if (env.TEST_SCORING !== "emulator") {
+        if (typeof __HOSTED__ !== "undefined" || env.TEST_SCORING !== "emulator") {
           throw new Failure(501, "scoring_unavailable");
         }
         const isCorrect = action === "correct";

@@ -36,7 +36,7 @@ import {
   read,
   type Env,
   type RecordData,
-} from "../local/store.ts";
+} from "../core/store.ts";
 import { canonical, update } from "./shared.ts";
 
 import {
@@ -319,15 +319,18 @@ export async function getScoringState(
     );
     check(isOrg || isScorer, "forbidden", 403);
     await requirePublished(load, event, match);
-    const { home, away, homeLineup, awayLineup } = await loadLineups(
-      load,
-      sport,
-      root,
-      match,
-    );
-    const config = event.config as RecordData;
     const eventSeq = typeof match.eventSeq === "number" ? match.eventSeq : 0;
     if(history){
+      const resolved=(match.resolved??{}) as Record<string,ResolvedSide|null>;
+      check(resolved.home&&resolved.away,"not_ready",409);
+      check(
+        validId(resolved.home.registrationId)&&
+        validId(resolved.away.registrationId)&&
+        resolved.home.registrationId!==resolved.away.registrationId&&
+        resolved.home.teamId!==resolved.away.teamId,
+        "inconsistent",
+        409,
+      );
       const number=(key:string,fallback:number)=>{
         const raw=history.get(key);
         if(raw===null)return fallback;
@@ -349,6 +352,13 @@ export async function getScoringState(
           return {seq,kind:e.kind,targetSeq:e.targetSeq,action:e.action,label:t.label,periodLabel:t.periodLabel,voided:t.voided};
         })};
     }
+    const { home, away, homeLineup, awayLineup } = await loadLineups(
+      load,
+      sport,
+      root,
+      match,
+    );
+    const config = event.config as RecordData;
     const startSeq = Math.max(1, eventSeq - 19);
     const recentPaths: string[] = [];
     for (let i = startSeq; i <= eventSeq; i++) {

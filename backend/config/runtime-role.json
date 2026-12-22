@@ -1,0 +1,13 @@
+{
+  "title": "ArenaFlow command API",
+  "description": "Firestore transactions and Firebase Auth account status for hosted sports commands",
+  "stage": "GA",
+  "includedPermissions": [
+    "datastore.databases.get",
+    "datastore.entities.get",
+    "datastore.entities.create",
+    "datastore.entities.update",
+    "datastore.entities.delete",
+    "firebaseauth.users.get"
+  ]
+}

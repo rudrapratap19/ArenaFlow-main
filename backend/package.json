@@ -9,16 +9,26 @@
     "test": "node --test test/*.test.ts",
     "check": "tsc --noEmit",
     "goldens": "node test/goldens.ts",
-    "test:local": "node --test test/local.mjs && node --test test/management.mjs && node --test test/competition.mjs && node --test test/scoring.mjs && node --test test/scoring-volleyball.mjs && node --test test/scoring-basketball.mjs && node --test test/scoring-cricket.mjs && node --test test/scoring-cricket-budget.mjs",
+    "test:local": "node --test test/local.mjs && node --test test/management.mjs && node --test test/competition.mjs && node --test test/scoring.mjs && node --test test/scoring-volleyball.mjs && node --test test/scoring-basketball.mjs && node --test test/scoring-cricket.mjs && node --test test/scoring-cricket-budget.mjs && node --test test/closure-budget.mjs",
     "build:runtime": "node test/build-runtime.mjs",
     "format": "prettier --write src test/*.ts test/*.mjs",
-    "serve:local": "node src/local/server.mjs"
+    "serve:local": "node src/local/server.mjs",
+    "check:env": "node --test test/environment.test.ts",
+    "dry:staging": "wrangler deploy src/hosted/staging.ts --dry-run --env staging --define __HOSTED__:true --minify --outdir .wrangler/build/staging",
+    "dry:production": "wrangler deploy src/hosted/production.ts --dry-run --env production --define __HOSTED__:true --minify --outdir .wrangler/build/production",
+    "dry:scheduler-staging": "wrangler deploy src/hosted/scheduler.ts --config wrangler.scheduler.json --dry-run --env staging --define __HOSTED__:true --minify --outdir .wrangler/build/scheduler-staging",
+    "dry:scheduler-production": "wrangler deploy src/hosted/scheduler-production.ts --config wrangler.scheduler.json --dry-run --env production --define __HOSTED__:true --minify --outdir .wrangler/build/scheduler-production",
+    "check:bundles": "npm run dry:staging && npm run dry:production && npm run dry:scheduler-staging && npm run dry:scheduler-production && node test/check-bundles.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
     "esbuild": "^0.28.2",
     "miniflare": "4.20251125.0",
     "prettier": "^3.10.3",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "4.176.2"
+  },
+  "dependencies": {
+    "jose": "6.3.1"
   }
 }

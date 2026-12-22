@@ -1,0 +1,12 @@
+{
+  "title": "ArenaFlow expiry scheduler",
+  "description": "Least-privilege Firestore permissions for bounded deadline discovery and registration closure",
+  "stage": "GA",
+  "includedPermissions": [
+    "datastore.databases.get",
+    "datastore.entities.get",
+    "datastore.entities.list",
+    "datastore.entities.create",
+    "datastore.entities.update"
+  ]
+}

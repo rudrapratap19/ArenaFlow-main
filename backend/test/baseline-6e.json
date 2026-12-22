@@ -1,0 +1,61 @@
+{
+  "capturedAt": "2026-12-22",
+  "environment": "local-emulator (demo-arenaflow)",
+  "t20Budget": {
+    "eventSeq": 286,
+    "publicFixtureBytes": 1627,
+    "publicFixtureLimitBytes": 4096,
+    "matchBytes": 5510,
+    "scoringStateLookups": 10,
+    "deliveryLookups": 11,
+    "deliveryWrites": 9,
+    "deliveryCommitBytes": 20962,
+    "historyLimit": 20,
+    "historyLookupsBefore": 50,
+    "historyLookupsAfter": 46,
+    "historyTwoPagesMs": 182,
+    "earlyAmendSeq": 2,
+    "earlyAmendLookups": 573,
+    "earlyAmendWrites": 153,
+    "earlyAmendCommitBytes": 89804,
+    "earlyAmendStatus": "committed",
+    "earlyAmendMs": 203,
+    "midAmendSeq": 140,
+    "midAmendStatus": "committed",
+    "midAmendMs": 211,
+    "finalizeReplayMs": 191,
+    "oversizedCorrectTargets": 101,
+    "oversizedCorrectStatus": 409,
+    "oversizedCorrectError": "invalid_correction"
+  },
+  "closureFormula": {
+    "lookups": "3 + 5*N",
+    "writes": "4 + 2*N",
+    "sportsVerified": ["football", "cricket", "basketball", "volleyball"],
+    "entrantCountsVerifiedPerSport": [0, 1, 2, 3, 8, 16]
+  },
+  "footballClosureSamples": [
+    { "n": 0, "rpcCalls": 4, "lookups": 3, "writes": 4, "commitBytes": 1930, "responseBytes": 4727 },
+    { "n": 1, "rpcCalls": 6, "lookups": 8, "writes": 6, "commitBytes": 2746, "responseBytes": 12191 },
+    { "n": 2, "rpcCalls": 6, "lookups": 13, "writes": 8, "commitBytes": 3564, "responseBytes": 19365 },
+    { "n": 3, "rpcCalls": 6, "lookups": 18, "writes": 10, "commitBytes": 4382, "responseBytes": 26539 },
+    { "n": 8, "rpcCalls": 6, "lookups": 43, "writes": 20, "commitBytes": 8472, "responseBytes": 62409 },
+    { "n": 16, "rpcCalls": 6, "lookups": 83, "writes": 36, "commitBytes": 15018, "responseBytes": 119851 }
+  ],
+  "schedulerIdleTickModel": {
+    "ticksPerDay": 1440,
+    "jobStateReadsPerTick": 1,
+    "runQueriesPerTick": 2,
+    "writesPerIdleTick": 0,
+    "dailyJobStateReads": 1440,
+    "dailyRunQueries": 2880,
+    "dailyMinimumBillableQueryReads": 2880,
+    "dailyIdleWrites": 0
+  },
+  "workerBundles": {
+    "arenaflowApiStagingBytes": 148690,
+    "arenaflowApiProductionBytes": 148690,
+    "arenaflowSchedulerStagingBytes": 50070,
+    "arenaflowSchedulerProductionBytes": 50090
+  }
+}

@@ -1,6 +1,6 @@
 import { validId, type Sport } from "./draw.ts";
 import { keys, requireValue as check } from "./presets.ts";
-import type { RecordData } from "../local/store.ts";
+import type { RecordData } from "../core/store.ts";
 
 function ids(value: unknown): string[] {
   check(

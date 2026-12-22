@@ -1,5 +1,5 @@
 import type { Side, Sport } from "../draw.ts";
-import { Failure, type RecordData } from "../../local/store.ts";
+import { Failure, type RecordData } from "../../core/store.ts";
 
 export type RosterPlayer = {
   playerId: string;

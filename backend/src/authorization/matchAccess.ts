@@ -1,6 +1,6 @@
 import { validId, validFixtureId, type Sport } from "../domain/draw.ts";
 import { requireValue as check } from "../domain/presets.ts";
-import type { RecordData } from "../local/store.ts";
+import type { RecordData } from "../core/store.ts";
 
 export type Load = (...paths: string[]) => Promise<(RecordData | undefined)[]>;
 

@@ -5,7 +5,7 @@ import {
   type ScoringEvent,
   type TimelineEntry,
 } from "./shared.ts";
-import type { RecordData } from "../../local/store.ts";
+import type { RecordData } from "../../core/store.ts";
 
 // Rebuild the corrected state in play order. Publish only the new rows, never
 // the private event payload, audit reason, request key or actor identity.

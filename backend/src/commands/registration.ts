@@ -8,7 +8,7 @@ import {
   requireValue as check,
 } from "../domain/presets.ts";
 import { selection } from "../domain/squad.ts";
-import { base, create, type RecordData } from "../local/store.ts";
+import { base, create, type RecordData } from "../core/store.ts";
 import { update, canonical } from "./shared.ts";
 
 type Load = (...paths: string[]) => Promise<(RecordData | undefined)[]>;

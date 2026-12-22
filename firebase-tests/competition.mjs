@@ -198,3 +198,16 @@ test("only verified volunteers and the organizer can see scorer applications", a
   await req(other, ref, 403);
   await req(null, ref, 403);
 });
+
+test("systemJobs scheduler state and retry queue deny all client reads and writes", async () => {
+  const jobPath = "systemJobs/registrationExpiry";
+  const retryPath = "systemJobs/registrationExpiry/retries/football_cup1_1";
+  await db.doc(jobPath).set({ generation: 1, cursorDeadline: "2026-12-22T00:00:00.000Z" });
+  await db.doc(retryPath).set({ sport: "football", kind: "retry", attempts: 1 });
+  for (const actor of [null, other, scorer, org]) {
+    await req(actor, jobPath, 403);
+    await req(actor, jobPath, 403, { generation: { integerValue: "99" } });
+    await req(actor, retryPath, 403);
+    await req(actor, retryPath, 403, { kind: { stringValue: "resolved" } });
+  }
+});

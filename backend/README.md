@@ -1,6 +1,12 @@
-# ArenaFlow knockout domain and local backend experiment
+# ArenaFlow backend
+
+Read [Stage 6D security requirements](../docs/STAGE_6D_BACKEND_SECURITY.md) before connecting a client. Protected hosted requests require App Check, a current Firebase session and rate limit bindings.
+
+See [Stage 6C](../docs/STAGE_6C_HOSTED_API.md) for the hosted API contract and build checks. The following local harness uses emulator bindings.
 
 The TypeScript generator is authoritative for the initial single-elimination draw. The Dart reader in lib/sports/bracket.dart checks both the initial draw (`Bracket`) and live/published projections (`LiveBracket` / `LiveFixture`). See [4E–4F plan](../docs/DAY_4E_4F_IMPLEMENTATION_PLAN.md).
+
+See [Stage 6B environment setup](../docs/STAGE_6B_ENVIRONMENTS.md) for project selection and disabled Worker dry runs. Hosted provisioning is pending.
 
 ## Local verification
 
@@ -31,7 +37,7 @@ The smoke test exercises all draw sizes and rejects a missing profile using test
 
 The local harness sends POST /sports/{sport}/tournaments/{id}/draw with a Firebase bearer token, an Idempotency-Key and no request body. The caller cannot submit entrants, select the seed order or override the winner. Identifiers in this experiment use 1–80 ASCII letters, digits, underscores or hyphens. The operation key is scoped by sport and authenticated actor. A retry with the same event and key returns the committed result after current authorization checks. A new key cannot regenerate a committed draw. Reuse the original key after a timeout or 503.
 
-The emulator-only identity binding checks the Auth emulator through the Admin SDK. The Firestore binding is confined to the local demo database and four REST transaction methods. No hosted credentials, deployment entry point or production token adapter are configured. Do not deploy these bindings.
+The emulator-only identity binding checks the Auth emulator through the Admin SDK. The Firestore binding is confined to the local demo database and four REST transaction methods. Hosted code lives separately in src/hosted. No hosted credentials are configured. Do not deploy these bindings.
 
 ## Private input and atomic output
 

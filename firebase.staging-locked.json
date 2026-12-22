@@ -1,0 +1,5 @@
+{
+  "firestore": {
+    "rules": "backend/config/firestore.locked.rules"
+  }
+}

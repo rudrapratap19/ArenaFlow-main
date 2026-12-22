@@ -1,0 +1,88 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "compatibility_date": "2025-11-25",
+  "workers_dev": false,
+  "preview_urls": false,
+  "env": {
+    "staging": {
+      "name": "arenaflow-api-staging",
+      "vars": {
+        "ARENA_ENV": "staging",
+        "FIREBASE_PROJECT_ID": "arenaflow-staging",
+        "FIRESTORE_DATABASE_ID": "(default)",
+        "FIREBASE_ANDROID_APP_ID": ""
+      },
+      "secrets": {
+        "required": [
+          "FIREBASE_SERVICE_ACCOUNT_JSON"
+        ]
+      },
+      "ratelimits": [
+        {
+          "name": "EDGE_LIMIT",
+          "namespace_id": "62000",
+          "simple": {
+            "limit": 600,
+            "period": 60
+          }
+        },
+        {
+          "name": "ACTOR_LIMIT",
+          "namespace_id": "62001",
+          "simple": {
+            "limit": 120,
+            "period": 60
+          }
+        },
+        {
+          "name": "REPLAY_LIMIT",
+          "namespace_id": "62002",
+          "simple": {
+            "limit": 12,
+            "period": 60
+          }
+        }
+      ]
+    },
+    "production": {
+      "name": "arenaflow-api-production",
+      "vars": {
+        "ARENA_ENV": "production",
+        "FIREBASE_PROJECT_ID": "arenaflow-2db49",
+        "FIRESTORE_DATABASE_ID": "(default)",
+        "FIREBASE_ANDROID_APP_ID": "1:811838786938:android:68adfbbc2920d3734f9ac3"
+      },
+      "secrets": {
+        "required": [
+          "FIREBASE_SERVICE_ACCOUNT_JSON"
+        ]
+      },
+      "ratelimits": [
+        {
+          "name": "EDGE_LIMIT",
+          "namespace_id": "62010",
+          "simple": {
+            "limit": 600,
+            "period": 60
+          }
+        },
+        {
+          "name": "ACTOR_LIMIT",
+          "namespace_id": "62011",
+          "simple": {
+            "limit": 120,
+            "period": 60
+          }
+        },
+        {
+          "name": "REPLAY_LIMIT",
+          "namespace_id": "62012",
+          "simple": {
+            "limit": 12,
+            "period": 60
+          }
+        }
+      ]
+    }
+  }
+}
