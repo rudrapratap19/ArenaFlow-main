@@ -15,10 +15,10 @@
 
 ### Execution checklist
 
-- [ ] G1–G2 Define safe logs, metrics and dashboards for the API and scheduler.
-- [ ] G3–G4 Test alerts, incident ownership and read-only consistency checks.
-- [ ] G5–G6 Implement maintenance controls, recovery artifacts and isolated restore drills.
-- [ ] G7–G8 Rehearse rollback locally and prepare the staging evidence package.
+- [x] G1–G2 Define safe logs, metrics and dashboards for the API and scheduler *(verified locally 2026-12-22; see [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md))*.
+- [x] G3–G4 Test alerts, incident ownership and read-only consistency checks *(verified locally 2026-12-22; `stage6g.test.ts` + `competition.mjs`)*.
+- [x] G5–G6 Implement maintenance controls, recovery artifacts and isolated restore drills *(verified locally 2026-12-22; `recovery-drill.mjs` + [RECOVERY_DRILL.md](RECOVERY_DRILL.md))*.
+- [x] G7–G8 Rehearse rollback locally and prepare the staging evidence package *(local deliverables ready; hosted rollback timing remains H7)*.
 - [ ] H1–H2 Revalidate target accounts, establish test identities and prepare staging access.
 - [ ] H3–H4 Publish a restricted candidate, then verify its dependencies and access boundaries.
 - [ ] H5–H6 Run four sport lifecycles and scheduled closure on fictional fixtures.

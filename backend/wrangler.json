@@ -10,7 +10,9 @@
         "ARENA_ENV": "staging",
         "FIREBASE_PROJECT_ID": "arenaflow-staging",
         "FIRESTORE_DATABASE_ID": "(default)",
-        "FIREBASE_ANDROID_APP_ID": ""
+        "FIREBASE_ANDROID_APP_ID": "",
+        "MAINTENANCE_MODE": "false",
+        "MAINTENANCE_CHECK_DOC": "false"
       },
       "secrets": {
         "required": [
@@ -50,7 +52,9 @@
         "ARENA_ENV": "production",
         "FIREBASE_PROJECT_ID": "arenaflow-2db49",
         "FIRESTORE_DATABASE_ID": "(default)",
-        "FIREBASE_ANDROID_APP_ID": "1:811838786938:android:68adfbbc2920d3734f9ac3"
+        "FIREBASE_ANDROID_APP_ID": "1:811838786938:android:68adfbbc2920d3734f9ac3",
+        "MAINTENANCE_MODE": "false",
+        "MAINTENANCE_CHECK_DOC": "false"
       },
       "secrets": {
         "required": [

@@ -252,3 +252,23 @@ Implemented [STAGE_6E_6F_IMPLEMENTATION_PLAN.md](STAGE_6E_6F_IMPLEMENTATION_PLAN
 - Wired `metrics.authCalls` & `metrics.tokenExchanges` into `hosted/google.ts`, `security.ts`, `api.ts`, and `scheduler.ts`; tightened `validateSchedulerQuery` to allowlist query keys, `where.compositeFilter`, `orderBy`, and `select` fields.
 - Added [scheduler-role.json](../backend/config/scheduler-role.json) (incl. `datastore.databases.get`, no `delete` / `firebaseauth`), `--expire <sport> <id>` local operator CLI in `local/server.mjs`, [baseline-6e.json](../backend/test/baseline-6e.json), `1,440` ticks/day idle cost model, and reconnect + rules `get()` spectator overhead in [STAGE_6E_6F_REPORT.md](STAGE_6E_6F_REPORT.md).
 - Re-verified: `tsc --noEmit` **0 errors**, backend unit **209 / 209** (incl. custom lease clock, retry fairness, superseded retry, 260-event pagination + mid-sweep earlier event + malformed first page, `checkAccount` metrics), `closure-budget.mjs` **2 / 2** (**24 closures**: all 4 sports × `N=0,1,2,3,8,16` matching `3+5N` / `4+2N`), `management.mjs` **36 / 36**, and `check:bundles` **4 / 4** (`api` **148.69 KiB** / **45.37 KiB** gzip, `scheduler` **50.07 / 50.09 KiB** / **17.91 / 17.92 KiB** gzip). Remaining emulator suites (`local` 10, `competition` 3, `scoring*` 5) and `firebase-tests` (`95 / 95`) were unchanged and passed immediately prior (**360 / 360** total backend & rules).
+
+## Stage 6G — Monitoring, alerts, maintenance, inspector & recovery drill — 2026-12-22
+
+Implemented G1–G8 locally (zero hosted deployments or billing changes; `SCHEDULER_ENABLED: "false"`, `MAINTENANCE_MODE: "false"`, `MAINTENANCE_CHECK_DOC: "false"`). Deliverables: [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md) and [RECOVERY_DRILL.md](RECOVERY_DRILL.md).
+
+- **Monitoring (`backend/src/monitoring/`):** `redact.ts` (strict allowlist, low-cardinality route templates, safe error categories), `events.ts` (one terminal event per API request/scheduler run; sink failures swallowed), `alerts.ts` (6 alert categories, deduplication, recovery transitions, memory sink), `maintenance.ts` (env-var edge pause + opt-in `systemControls/maintenance` doc failing closed with `503 maintenance_paused`), and `inspector.ts` (pure Admin-SDK-free read-only inspector with `N-1` fixture check and live-match `inconclusive` guard).
+- **Wiring:** Integrated into `hosted/api.ts`, `hosted/scheduler.ts`, `wrangler.json` (`MAINTENANCE_MODE` & `MAINTENANCE_CHECK_DOC`), and delegated `local/server.mjs` `inspectRoster`/`inspectCompetition` to `inspector.ts`. Added `backend/config/firestore.maintenance.rules` for pausing direct SDK writes.
+- **Verification:**
+  - `npm.cmd run check --prefix backend` (`tsc --noEmit`): **0 errors**
+  - `npm.cmd test --prefix backend`: **214 / 214 passed** (incl. 5 new `stage6g.test.ts` suites; updated `environment.test.ts` for maintenance vars)
+  - `npm.cmd run check:bundles --prefix backend`: **4 / 4 passed** (`arenaflow-api-staging` **156.01 KiB** / **47.75 KiB** gzip, `arenaflow-api-production` **156.01 KiB** / **47.75 KiB** gzip, `arenaflow-scheduler-staging` **53.70 KiB** / **19.07 KiB** gzip, `arenaflow-scheduler-production` **53.72 KiB** / **19.07 KiB** gzip)
+  - Emulator tests re-run this pass: `recovery-drill.mjs` **1 / 1 passed** (`RECOVERY_DRILL: docs=30 sha256=4cac98f1f3d2 elapsedMs=3252 status=clean`), `firebase-tests` **95 / 95 passed** (incl. `systemControls/maintenance` denial), `competition.mjs` **3 / 3 passed** (4 full sport pilots via extracted `inspector.ts`).
+  - Unchanged emulator suites from prior Stage 6E–6F runs: `local.mjs` (**10**), `management.mjs` (**36**), `scoring*.mjs` (**5**), `closure-budget.mjs` (**2**). Combined total: **366 / 366** backend & rules tests.
+
+## Stage 6H (H1 preflight & runbooks) — 2026-12-22
+
+Built read-only staging preflight tooling and H8 documentation templates (zero live deployments, zero billing changes, zero cloud secret/IAM mutations; production `arenaflow-2db49` excluded).
+
+- Added `backend/src/config/preflight.ts`, `backend/test/stage6h-preflight.mjs` (`npm.cmd run preflight:staging --prefix backend`), `backend/test/stage6h.test.ts`, [STAGING_RUNBOOK.md](STAGING_RUNBOOK.md), and [STAGING_VERIFICATION.md](STAGING_VERIFICATION.md).
+- Verification: `tsc --noEmit` **0 errors**, backend unit **217 / 217 passed**, `preflight:staging` reported `errors: []`, `readiness: "blocked"` with exact SHA-256 digests and 4 external blockers: `missing_staging_android_app_id`, `missing_api_controlled_route`, `staging_api_secret_not_provisioned`, `staging_scheduler_secret_not_provisioned` (plus warning `api_initial_maintenance_mode_is_false`).

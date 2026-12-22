@@ -14,6 +14,7 @@
     "format": "prettier --write src test/*.ts test/*.mjs",
     "serve:local": "node src/local/server.mjs",
     "check:env": "node --test test/environment.test.ts",
+    "preflight:staging": "node test/stage6h-preflight.mjs --report",
     "dry:staging": "wrangler deploy src/hosted/staging.ts --dry-run --env staging --define __HOSTED__:true --minify --outdir .wrangler/build/staging",
     "dry:production": "wrangler deploy src/hosted/production.ts --dry-run --env production --define __HOSTED__:true --minify --outdir .wrangler/build/production",
     "dry:scheduler-staging": "wrangler deploy src/hosted/scheduler.ts --config wrangler.scheduler.json --dry-run --env staging --define __HOSTED__:true --minify --outdir .wrangler/build/scheduler-staging",

@@ -62,6 +62,8 @@ for (const stage of ["staging", "production"] as const) {
         ARENA_ENV: stage,
         FIREBASE_PROJECT_ID: projects[stage],
         FIRESTORE_DATABASE_ID: "(default)",
+        MAINTENANCE_MODE: "false",
+        MAINTENANCE_CHECK_DOC: "false",
       });
       assert.equal(hostedTarget(stage, vars).projectId, projects[stage]);
       for (const overrides of [

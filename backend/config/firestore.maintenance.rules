@@ -1,0 +1,101 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Stage 6G maintenance rules artifact: pauses ALL direct client SDK writes
+    // (teams, organizer applications, scorer candidacy, profile updates) while
+    // keeping read-only public projections and owner reads available.
+    // Restore firestore.rules after maintenance completes.
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function active() {
+      let profile = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return request.auth.token.email_verified == true
+        && profile.schemaVersion == 2 && profile.accountStatus == 'active';
+    }
+    function verifiedOwner(uid) {
+      return owns(uid) && active();
+    }
+
+    match /users/{uid} {
+      allow get: if owns(uid);
+      allow write: if false;
+    }
+    match /organizerProfiles/{uid} {
+      allow get: if resource.data.active == true;
+      allow list: if resource.data.active == true && request.query.limit <= 30;
+      allow write: if false;
+    }
+    match /organizerApplications/{uid} {
+      allow get: if owns(uid) && active();
+      allow write: if false;
+    }
+    match /publicEvents/{event} {
+      allow get: if resource.data.visibility == 'public';
+      allow list: if resource.data.visibility == 'public' && request.query.limit <= 30;
+      allow write: if false;
+    }
+    match /sports/{sport} {
+      function scoped(data) {
+        return sport in ["football","cricket","basketball","volleyball"] && data.sport == sport && data.schemaVersion == 2;
+      }
+      match /publicFixtures/{id} {
+        function visiblePublicFixture(data) {
+          let listing = get(/databases/$(database)/documents/publicEvents/$(sport + '_' + data.tournamentId)).data;
+          return scoped(data) && data.visibility == 'public'
+            && listing.visibility == 'public' && listing.sport == sport && listing.tournamentId == data.tournamentId
+            && listing.bracketPublished == true
+            && listing.bracketVersion == data.bracketVersion;
+        }
+        allow get: if visiblePublicFixture(resource.data);
+        allow list: if request.query.limit <= 30 && visiblePublicFixture(resource.data);
+        allow write: if false;
+        match /timeline/{seq} {
+          function parentVisible() {
+            let fixture = get(/databases/$(database)/documents/sports/$(sport)/publicFixtures/$(id)).data;
+            return visiblePublicFixture(fixture) && scoped(resource.data)
+              && resource.data.tournamentId == fixture.tournamentId
+              && resource.data.bracketVersion == fixture.bracketVersion;
+          }
+          allow get: if parentVisible();
+          allow list: if request.query.limit <= 30 && parentVisible();
+          allow write: if false;
+        }
+        match /stats/{entryId} {
+          function parentVisible() {
+            let fixture = get(/databases/$(database)/documents/sports/$(sport)/publicFixtures/$(id)).data;
+            return visiblePublicFixture(fixture) && scoped(resource.data)
+              && resource.data.tournamentId == fixture.tournamentId
+              && resource.data.bracketVersion == fixture.bracketVersion;
+          }
+          allow get: if parentVisible();
+          allow list: if request.query.limit <= 30 && parentVisible();
+          allow write: if false;
+        }
+      }
+      match /teams/{id} {
+        allow get: if verifiedOwner(resource.data.ownerUid) && scoped(resource.data);
+        allow list: if request.query.limit <= 30 && verifiedOwner(resource.data.ownerUid) && scoped(resource.data);
+        allow write: if false;
+        match /players/{player} {
+          function rosterOwner() {
+            let team = get(/databases/$(database)/documents/sports/$(sport)/teams/$(id)).data;
+            return scoped(team) && verifiedOwner(team.ownerUid);
+          }
+          allow get: if rosterOwner();
+          allow list: if request.query.limit <= 30 && rosterOwner();
+          allow write: if false;
+        }
+      }
+      match /tournaments/{id} {
+        match /scorerCandidates/{candidate} {
+          allow get: if verifiedOwner(candidate);
+          allow write: if false;
+        }
+      }
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
