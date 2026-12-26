@@ -368,8 +368,14 @@ class _SquadState extends State<SquadEditor> {
                 Text(
                   '${bowlers.length * settings.bowlerOvers} of ${settings.overs} overs covered',
                 ),
+              const ArenaHeading("Select players"),
               for (final p in widget.players)
                 Card(
+                  color: starters.contains(p.id)
+                      ? Theme.of(
+                          context,
+                        ).colorScheme.primaryContainer.withValues(alpha: .35)
+                      : null,
                   child: Padding(
                     padding: const EdgeInsets.all(10),
                     child: Column(
@@ -454,7 +460,8 @@ class _SquadState extends State<SquadEditor> {
                     ),
                   ),
                 ),
-              if (warning != null) Text(warning),
+              if (warning != null)
+                ArenaNotice(warning, icon: Icons.warning_amber_rounded),
               if (error != null) Text(error!),
               if (busy) const LinearProgressIndicator(),
               FilledButton(

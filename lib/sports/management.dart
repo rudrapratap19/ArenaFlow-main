@@ -13,12 +13,14 @@ class _ManagedState extends State<ManagedEvents> {
   Widget build(BuildContext c) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      const SizedBox(height: 14),
       heading(c, 'My tournaments'),
       Wrap(
         spacing: 6,
         children: [
           for (final s in ['draft', 'published', 'open', 'closed', 'cancelled'])
             ChoiceChip(
+              showCheckmark: false,
               label: Text(caption(s)),
               selected: s == status,
               onSelected: (_) => setState(() => status = s),
@@ -145,11 +147,21 @@ class _EventControlsState extends State<EventControls> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(d['name'], style: Theme.of(c).textTheme.titleMedium),
+            Row(
+              children: [
+                ArenaBadge(widget.repo.sport.icon),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    d['name'],
+                    style: Theme.of(c).textTheme.titleLarge,
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 10),
             DeadlineView(d, (_) => EventFacts(d)),
             if (status == 'open' || status == 'closed') ...[
-              Text("${d['confirmedCount']} confirmed of ${d['capacity']}"),
               if (status == 'closed' && d['confirmedCount'] < 2)
                 const Text('Draw unavailable. Fewer than two teams confirmed.'),
               ExpansionTile(
@@ -177,7 +189,7 @@ class _EventControlsState extends State<EventControls> {
               Wrap(
                 spacing: 6,
                 children: [
-                  if (status == 'draft' && localCommands)
+                  if (status == 'draft' && commandsEnabled)
                     TextButton(
                       onPressed: () => open(
                         c,
@@ -212,12 +224,12 @@ class _EventControlsState extends State<EventControls> {
                       ),
                       child: const Text('Manage bracket'),
                     ),
-                  if (next != null && localCommands)
+                  if (next != null && commandsEnabled)
                     FilledButton(
                       onPressed: () => confirm(next.$1, next.$2),
                       child: Text(next.$2),
                     ),
-                  if (localCommands &&
+                  if (commandsEnabled &&
                       status != 'cancelled' &&
                       d['confirmedCount'] == 0 &&
                       d['reservedCount'] == 0 &&
@@ -321,7 +333,7 @@ class _PlayerListState extends State<PlayerList> {
               leading: ArenaBadge(Icons.person_outline, number: player.jersey),
               title: Text(player.name),
               subtitle: Text(player.role),
-              onTap: archived || busy || !localCommands
+              onTap: archived || busy || !commandsEnabled
                   ? null
                   : () => open(
                       c,
@@ -332,7 +344,7 @@ class _PlayerListState extends State<PlayerList> {
                         record: EditRecord.fromRow(r),
                       ),
                     ),
-              trailing: archived || !localCommands
+              trailing: archived || !commandsEnabled
                   ? null
                   : IconButton(
                       tooltip: 'Archive ${player.name}',

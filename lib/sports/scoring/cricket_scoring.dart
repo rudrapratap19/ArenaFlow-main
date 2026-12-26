@@ -647,7 +647,10 @@ class _CricketLiveScorerPageState extends State<CricketLiveScorerPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Cricket live scorer'),
+        title: const FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text('Cricket live scorer'),
+        ),
         actions: [
           historyControl(context, controller),
           reviewControl(context, controller),
@@ -684,8 +687,9 @@ class _CricketLiveScorerPageState extends State<CricketLiveScorerPage> {
               )
             : AbsorbPointer(
                 absorbing: controller.busy || controller.loading,
-                child: ListView(
-                  padding: const EdgeInsets.all(16),
+                child: ScoreWorkspace(
+                  summary: '$scoreSummary  ·  $periodLabel',
+                  accent: AppColors.cricketColor,
                   children: [
                     ArenaScoreboard(
                       accent: AppColors.cricketColor,
@@ -714,9 +718,16 @@ class _CricketLiveScorerPageState extends State<CricketLiveScorerPage> {
                               ),
                               if (inn['freeHitNext'] == true) ...[
                                 const SizedBox(height: 6),
-                                const Chip(
-                                  avatar: Icon(Icons.bolt, size: 16),
-                                  label: Text('FREE HIT'),
+                                Chip(
+                                  color: const WidgetStatePropertyAll(
+                                    Color(0xff8a351b),
+                                  ),
+                                  avatar: const Icon(
+                                    Icons.bolt,
+                                    color: Colors.white,
+                                    size: 16,
+                                  ),
+                                  label: const Text('FREE HIT'),
                                 ),
                               ],
                               const SizedBox(height: 6),
@@ -728,7 +739,29 @@ class _CricketLiveScorerPageState extends State<CricketLiveScorerPage> {
                                   for (final b
                                       in ((inn['thisOver'] as List?) ??
                                           const []))
-                                    Chip(label: Text('$b')),
+                                    DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        color: ['4', '6'].contains('$b')
+                                            ? const Color(0xfff6c18e)
+                                            : Colors.white12,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                          vertical: 7,
+                                        ),
+                                        child: Text(
+                                          '$b',
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.w800,
+                                            color: ['4', '6'].contains('$b')
+                                                ? Colors.black
+                                                : Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                 ],
                               ),
                             ] else
@@ -887,13 +920,13 @@ class _CricketLiveScorerPageState extends State<CricketLiveScorerPage> {
                             runSpacing: 8,
                             children: [
                               for (final r in [0, 1, 2, 3, 4, 6])
-                                FilledButton(
+                                SportAction(
+                                  '$r',
                                   onPressed: () => _sendDelivery(
                                     extra: 'none',
                                     runs: r,
                                     label: '$r run${r == 1 ? '' : 's'}',
                                   ),
-                                  child: Text('$r'),
                                 ),
                               OutlinedButton(
                                 onPressed: () => _recordExtra('wide', 'Wide'),

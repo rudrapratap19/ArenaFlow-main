@@ -6,6 +6,36 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('A full event stays accessible without advertising open places', (
+    t,
+  ) async {
+    final later = Timestamp.fromDate(
+      DateTime.now().add(const Duration(days: 1)),
+    );
+    var tapped = false;
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: HomeEventTile(Sport.cricket, {
+            'name': 'Cup',
+            'venue': 'Ground',
+            'startsAt': later,
+            'registrationDeadline': later,
+            'status': 'open',
+            'capacity': 8,
+            'confirmedCount': 8,
+            'timeZone': 'UTC',
+          }, () => tapped = true),
+        ),
+      ),
+    );
+    expect(find.text('FULL'), findsOneWidget);
+    expect(find.text('Registration open'), findsNothing);
+    await t.tap(find.text('Cup'));
+    expect(tapped, isTrue);
+    await t.pumpWidget(const SizedBox.shrink());
+  });
+
   for (final dark in [false, true]) {
     testWidgets(
       'Home controls remain reachable in ${dark ? 'dark' : 'light'} mode with large type',

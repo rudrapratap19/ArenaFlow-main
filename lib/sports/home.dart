@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../core/widgets/arena_ui.dart';
 import '../core/widgets/arena_track.dart';
 import 'commands.dart';
@@ -22,6 +23,7 @@ import 'scoring/basketball_scoring.dart';
 import 'scoring/cricket_scoring.dart';
 import 'scoring/scoring_shell.dart';
 part 'home_components.dart';
+part 'dashboard.dart';
 part 'registration.dart';
 part 'management.dart';
 part 'competition.dart';
@@ -54,6 +56,26 @@ class SportsHome extends StatefulWidget {
 
 class _HomeState extends State<SportsHome> {
   Sport? selected;
+  Sport teamSport = Sport.football;
+  int section = 0;
+  void navigate(int value) => setState(() {
+    section = value;
+    if (value == 2 && selected != null) teamSport = selected!;
+  });
+  void organize() {
+    if (!user.isOrganizer) {
+      open(context, const OrganizerPage());
+      return;
+    }
+    final approved = Sport.values
+        .where((s) => user.approvedSports.contains(s.name))
+        .toList();
+    open(
+      context,
+      _OrganizerHub(approved, repo, section == 2 ? teamSport : selected),
+    );
+  }
+
   late final user = (context.read<AuthBloc>().state as AuthAuthenticated).user;
   late final db = context.read<FirebaseService>().firestore;
   late final commands = LocalCommands(
@@ -63,139 +85,163 @@ class _HomeState extends State<SportsHome> {
   SportsRepository repo(Sport s) => SportsRepository(db, user.uid, s, commands);
   @override
   Widget build(BuildContext context) {
-    final sport = selected;
+    final sport = section == 2 ? teamSport : selected;
     final palette = Theme.of(context).colorScheme;
     final dark = palette.brightness == Brightness.dark;
-    return Scaffold(
-      backgroundColor: dark
-          ? palette.surfaceContainerLowest
-          : Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
-        centerTitle: false,
-        automaticallyImplyLeading: false,
-        toolbarHeight: 70,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        surfaceTintColor: Colors.transparent,
-        backgroundColor: palette.surface,
-        foregroundColor: palette.onSurface,
-        shape: Border(bottom: BorderSide(color: palette.outline)),
-        title: Row(
-          children: [
-            const ArenaLogo(),
-            const SizedBox(width: 10),
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  'ArenaFlow',
-                  style: TextStyle(
-                    fontSize: 23,
-                    color: palette.onSurface,
-                    letterSpacing: -.8,
-                    fontWeight: FontWeight.w900,
+    return PopScope(
+      canPop: section == 0 && sport == null,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          setState(() {
+            section = 0;
+            selected = null;
+          });
+        }
+      },
+      child: Scaffold(
+        bottomNavigationBar: ArenaNavigation(section, navigate),
+        backgroundColor: dark
+            ? palette.surfaceContainerLowest
+            : Theme.of(context).scaffoldBackgroundColor,
+        appBar: AppBar(
+          centerTitle: false,
+          automaticallyImplyLeading: false,
+          toolbarHeight: 62,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          surfaceTintColor: Colors.transparent,
+          backgroundColor: palette.surface,
+          foregroundColor: palette.onSurface,
+          shape: Border(bottom: BorderSide(color: palette.outline)),
+          title: Row(
+            children: [
+              const ArenaLogo(),
+              const SizedBox(width: 10),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'ArenaFlow',
+                    style: TextStyle(
+                      fontSize: 23,
+                      color: palette.onSurface,
+                      letterSpacing: -.8,
+                      fontWeight: FontWeight.w900,
+                    ),
                   ),
                 ),
               ),
+            ],
+          ),
+          actions: [
+            if (user.isOrganizer)
+              IconButton(
+                tooltip: 'Manage tournaments',
+                onPressed: organize,
+                icon: const Icon(Icons.emoji_events_outlined),
+              ),
+            IconButton(
+              tooltip: 'Change theme',
+              onPressed: () => context.read<ThemeCubit>().toggle(),
+              icon: Icon(
+                dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+              ),
             ),
+            IconButton(
+              tooltip: 'My profile',
+              onPressed: () => navigate(3),
+              icon: const Icon(Icons.account_circle_outlined),
+            ),
+            const SizedBox(width: 6),
           ],
         ),
-        actions: [
-          IconButton(
-            tooltip: 'Change theme',
-            onPressed: () => context.read<ThemeCubit>().toggle(),
-            icon: Icon(
-              dark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-            ),
-          ),
-          IconButton(
-            tooltip: 'Sign out',
-            onPressed: () =>
-                context.read<AuthBloc>().add(AuthLogoutRequested()),
-            icon: const Icon(Icons.logout_rounded),
-          ),
-          const SizedBox(width: 6),
-        ],
-      ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 840),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(18, 18, 18, 30),
-              children: [
-                HomeHeader(
-                  name: user.name,
-                  approval: user.isOrganizer
-                      ? user.approvedSports
-                            .map((s) => Sport.values.byName(s).label)
-                            .join(', ')
-                      : null,
-                  onAccess: () => open(context, const OrganizerPage()),
-                ),
-                _homeSection(
-                  'Sports',
-                  trailing: sport == null
-                      ? null
-                      : TextButton.icon(
-                          icon: const Icon(Icons.apps, size: 18),
-                          label: const Text('All sports'),
-                          onPressed: () => setState(() => selected = null),
-                        ),
-                ),
-                SportTiles(
-                  selected: sport,
-                  onSelect: (s) =>
-                      setState(() => selected = s == sport ? null : s),
-                ),
-                if (sport == null)
-                  Column(
-                    key: const ValueKey('all-sports'),
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _homeSection('All events'),
-                      Pages(
-                        db
-                            .collection('publicEvents')
-                            .where('visibility', isEqualTo: 'public')
-                            .orderBy('startsAt'),
-                        (r) => eventCard(
-                          context,
-                          repo(Sport.values.byName(r['sport'])),
-                          r,
-                        ),
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 840),
+
+              child: ListView(
+                key: PageStorageKey((section, sport)),
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+                children: [
+                  if (section == 3)
+                    _Profile(user, organize)
+                  else ...[
+                    if (section == 0)
+                      HomeHeader(
+                        name: user.name,
+                        approval: user.isOrganizer
+                            ? user.approvedSports
+                                  .map((s) => Sport.values.byName(s).label)
+                                  .join(' · ')
+                            : null,
+                        onAccess: organize,
                       ),
-                      _homeSection('Organizers'),
-                      Pages(
-                        db
-                            .collection('organizerProfiles')
-                            .where('active', isEqualTo: true),
-                        (r) => Card(
-                          shape: _panelShape(context),
-                          elevation: 0,
-                          child: ListTile(
-                            leading: const ArenaBadge(Icons.badge_outlined),
-                            title: Text(r['displayName']),
-                            subtitle: Text(
-                              (r.data()['approvedSports'] as List? ??
-                                      [r.data()['sport']])
-                                  .join(' • '),
+                    _homeSection(
+                      ['Sports', 'Explore', 'My teams'][section],
+                      trailing: sport != null && section != 2
+                          ? TextButton(
+                              onPressed: () => setState(() => selected = null),
+                              child: const Text('All sports'),
+                            )
+                          : null,
+                    ),
+                    SportTiles(
+                      selected: sport,
+                      onSelect: (s) => setState(() {
+                        if (section == 2) {
+                          teamSport = s;
+                        } else {
+                          selected = s == sport ? null : s;
+                        }
+                      }),
+                    ),
+                    if (section == 0) ...[
+                      const SizedBox(height: 14),
+                      ArenaQuickActions(navigate),
+                    ],
+                    if (section == 2 && sport != null) ...[
+                      const SizedBox(height: 18),
+                      SportPanel(repo(sport), user, key: ValueKey(sport)),
+                    ] else ...[
+                      _Discovery(
+                        sport == null
+                            ? db
+                                  .collection('publicEvents')
+                                  .where('visibility', isEqualTo: 'public')
+                                  .orderBy('startsAt')
+                            : repo(sport).events,
+                        repo,
+                        section == 1,
+                        key: ValueKey((section, sport)),
+                      ),
+                      if (section == 1 && sport == null) ...[
+                        _homeSection('Organizers'),
+                        Pages(
+                          db
+                              .collection('organizerProfiles')
+                              .where('active', isEqualTo: true),
+                          (r) => Card(
+                            shape: _panelShape(context),
+                            elevation: 0,
+                            child: ListTile(
+                              leading: const ArenaBadge(Icons.badge_outlined),
+                              title: Text(r['displayName']),
+                              subtitle: Text(
+                                (r.data()['approvedSports'] as List? ??
+                                        [r.data()['sport']])
+                                    .join(' • '),
+                              ),
                             ),
                           ),
                         ),
-                      ),
+                      ],
                     ],
-                  )
-                else
-                  Column(
-                    key: ValueKey(sport),
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SizedBox(height: 18),
-                      SportPanel(repo(sport), user),
-                    ],
-                  ),
-              ],
+                  ],
+                ],
+              ),
             ),
           ),
         ),
@@ -225,14 +271,14 @@ class SportPanel extends StatelessWidget {
               icon: const Icon(Icons.group_add),
               label: const Text('Create team'),
             ),
-            if (manage && localCommands)
+            if (manage && commandsEnabled)
               OutlinedButton(
                 onPressed: () => open(c, EntryPage(repo, EntryKind.draft)),
                 child: const Text('New tournament'),
               ),
           ],
         ),
-        heading(c, 'My ${sport.name} teams'),
+        heading(c, 'My ${sport.label} teams'),
         Pages(
           repo.teams,
           (r) => Card(
@@ -246,8 +292,6 @@ class SportPanel extends StatelessWidget {
           ),
         ),
         if (manage) ManagedEvents(repo),
-        heading(c, '${sport.label} events'),
-        Pages(repo.events, (r) => eventCard(c, repo, r)),
       ],
     );
   }
@@ -296,7 +340,7 @@ class Roster extends StatelessWidget {
               ),
             ),
           ),
-          if (localCommands)
+          if (commandsEnabled)
             FilledButton(
               onPressed: () =>
                   open(c, EntryPage(repo, EntryKind.player, team: team.id)),
@@ -323,6 +367,7 @@ class _EventState extends State<EventPage> {
       ? widget.repo.event(widget.id)
       : Stream<Fields>.value(widget.preview!);
   int tab = 0;
+  final registration = GlobalKey();
 
   @override
   Widget build(BuildContext c) {
@@ -347,97 +392,149 @@ class _EventState extends State<EventPage> {
             final hasBracket = d['bracketPublished'] == true;
             return DeadlineView(
               d,
-              (_) => ListView(
-                padding: const EdgeInsets.all(16),
+              (_) => Column(
                 children: [
-                  if (widget.preview != null)
-                    const Text('Participant preview • Unpublished'),
-                  if (d['cached'] == true)
-                    const Text('Cached event • Waiting for server'),
-                  ArenaBanner(
-                    label: '${sport.label} tournament',
-                    title: d['name'],
-                    icon: sport.icon,
-                    detail: d['venue'],
-                  ),
-                  championBanner(c, d),
-                  if (widget.preview == null && hasBracket) ...[
-                    const SizedBox(height: 12),
-                    SegmentedButton<int>(
-                      style: SegmentedButton.styleFrom(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      segments: const [
-                        ButtonSegment(value: 0, label: Text('Overview')),
-                        ButtonSegment(value: 1, label: Text('Bracket')),
-                        ButtonSegment(value: 2, label: Text('Schedule')),
-                      ],
-                      selected: {tab},
-                      onSelectionChanged: (s) => setState(() => tab = s.first),
-                    ),
-                    const SizedBox(height: 12),
-                  ],
-                  if (tab == 0 || !hasBracket || widget.preview != null) ...[
-                    const SizedBox(height: 4),
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(
-                        color: Theme.of(c).colorScheme.surface,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(
-                          color: Theme.of(c).colorScheme.outline,
-                        ),
-                      ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(16),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const ArenaHeading('Event details'),
-                          EventFacts(d),
-                          const Divider(height: 28),
-                          const Text(
-                            'Single elimination',
-                            style: TextStyle(fontWeight: FontWeight.w700),
+                          if (widget.preview != null)
+                            const Text('Participant preview • Unpublished'),
+                          if (d['cached'] == true)
+                            const Text('Cached event • Waiting for server'),
+                          ArenaBanner(
+                            label: '${sport.label} tournament',
+                            title: d['name'],
+                            icon: sport.icon,
+                            detail: d['venue'],
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            details(settings),
-                            style: Theme.of(c).textTheme.bodyMedium,
-                          ),
-                          if (widget.preview == null && !hasBracket) ...[
-                            const SizedBox(height: 8),
-                            const Text('Bracket not published yet'),
+                          championBanner(c, d),
+                          if (widget.preview == null && hasBracket) ...[
+                            const SizedBox(height: 12),
+                            SegmentedButton<int>(
+                              style: SegmentedButton.styleFrom(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                              ),
+                              showSelectedIcon: false,
+                              segments: const [
+                                ButtonSegment(
+                                  value: 0,
+                                  label: Text('Overview'),
+                                ),
+                                ButtonSegment(value: 1, label: Text('Bracket')),
+                                ButtonSegment(
+                                  value: 2,
+                                  label: Text('Schedule'),
+                                ),
+                              ],
+                              selected: {tab},
+                              onSelectionChanged: (s) =>
+                                  setState(() => tab = s.first),
+                            ),
+                            const SizedBox(height: 12),
                           ],
+                          if (tab == 0 ||
+                              !hasBracket ||
+                              widget.preview != null) ...[
+                            const SizedBox(height: 4),
+                            Container(
+                              padding: const EdgeInsets.all(14),
+                              decoration: BoxDecoration(
+                                color: Theme.of(c).colorScheme.surface,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(
+                                  color: Theme.of(c).colorScheme.outline,
+                                ),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const ArenaHeading('Event details'),
+                                  EventFacts(d),
+                                  const Divider(height: 28),
+                                  const Text(
+                                    'Single elimination',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    details(settings),
+                                    style: Theme.of(c).textTheme.bodyMedium,
+                                  ),
+                                  if (widget.preview == null &&
+                                      !hasBracket) ...[
+                                    const SizedBox(height: 8),
+                                    const Text('Bracket not published yet'),
+                                  ],
+                                ],
+                              ),
+                            ),
+                            if (widget.preview == null && commandsEnabled) ...[
+                              const SizedBox(height: 12),
+                              Container(
+                                padding: const EdgeInsets.all(14),
+                                decoration: BoxDecoration(
+                                  color: Theme.of(c).colorScheme.surface,
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                    color: Theme.of(c).colorScheme.outline,
+                                  ),
+                                ),
+                                key: registration,
+                                child: RegistrationPanel(repo, widget.id, d),
+                              ),
+                            ],
+                          ] else if (tab == 1)
+                            LiveBracketLoader(
+                              repo: repo,
+                              tournamentId: widget.id,
+                              event: d,
+                            )
+                          else
+                            LiveBracketLoader(
+                              repo: repo,
+                              tournamentId: widget.id,
+                              event: d,
+                              scheduleTab: true,
+                            ),
                         ],
                       ),
                     ),
-                    if (widget.preview == null && localCommands) ...[
-                      const SizedBox(height: 12),
-                      Container(
-                        padding: const EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: Theme.of(c).colorScheme.surface,
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: Theme.of(c).colorScheme.outline,
+                  ),
+                  if (widget.preview == null &&
+                      commandsEnabled &&
+                      tab == 0 &&
+                      d['cached'] != true &&
+                      registrationStatus(d) == 'open')
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          icon: const Icon(Icons.groups_outlined),
+                          label: Text(
+                            d['confirmedCount'] >= d['capacity']
+                                ? 'View registrations'
+                                : 'Team registration',
                           ),
+                          onPressed: () {
+                            final target = registration.currentContext;
+                            if (target != null) {
+                              Scrollable.ensureVisible(
+                                target,
+                                duration: const Duration(milliseconds: 300),
+                                curve: Curves.easeOut,
+                              );
+                            }
+                          },
                         ),
-                        child: RegistrationPanel(repo, widget.id, d),
                       ),
-                    ],
-                  ] else if (tab == 1)
-                    LiveBracketLoader(
-                      repo: repo,
-                      tournamentId: widget.id,
-                      event: d,
-                    )
-                  else
-                    LiveBracketLoader(
-                      repo: repo,
-                      tournamentId: widget.id,
-                      event: d,
-                      scheduleTab: true,
                     ),
                 ],
               ),
@@ -452,13 +549,15 @@ class _EventState extends State<EventPage> {
 class Pages extends StatefulWidget {
   final Listing query;
   final Widget Function(SportRow) render;
-  const Pages(this.query, this.render, {super.key});
+  final Widget Function(List<SportRow>, Widget Function(SportRow))? page;
+  const Pages(this.query, this.render, {super.key, this.page});
   @override
   State<Pages> createState() => _PagesState();
 }
 
 class _PagesState extends State<Pages> {
   final cursors = <SportRow>[];
+  bool pendingScroll = false;
   late Stream<QuerySnapshot<Fields>> stream = watch();
   Stream<QuerySnapshot<Fields>> watch() =>
       (cursors.isEmpty
@@ -471,6 +570,7 @@ class _PagesState extends State<Pages> {
     super.didUpdateWidget(old);
     if (old.query != widget.query) {
       cursors.clear();
+      pendingScroll = false;
       stream = watch();
     }
   }
@@ -494,8 +594,23 @@ class _PagesState extends State<Pages> {
           child: const Text('Unable to load. Retry'),
         );
       }
-      if (!s.hasData) return const LinearProgressIndicator();
+      if (!s.hasData) return const ArenaLoading();
       final rows = s.requireData.docs;
+      if (pendingScroll) {
+        pendingScroll = false;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && c.mounted) {
+            Scrollable.ensureVisible(
+              c,
+              alignment: 0,
+              duration: MediaQuery.disableAnimationsOf(c)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 220),
+              curve: Curves.easeOut,
+            );
+          }
+        });
+      }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -503,29 +618,43 @@ class _PagesState extends State<Pages> {
             const Text('Cached data • Waiting for server'),
           if (s.requireData.metadata.hasPendingWrites)
             const Text('Saving changes…'),
-          if (rows.isEmpty)
+
+          if (rows.isEmpty && widget.page == null)
             const ArenaNotice('Nothing here yet', icon: Icons.inbox_outlined),
-          for (final r in rows.take(10)) row(r),
-          Wrap(
-            children: [
-              if (cursors.isNotEmpty)
-                TextButton(
-                  onPressed: () => setState(() {
-                    cursors.removeLast();
-                    stream = watch();
-                  }),
-                  child: const Text('Previous'),
+          if (widget.page != null)
+            widget.page!(rows.take(10).toList(), row)
+          else
+            for (final r in rows.take(10)) row(r),
+          if (cursors.isNotEmpty || rows.length > 10)
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 10,
+              children: [
+                if (cursors.isNotEmpty)
+                  TextButton(
+                    onPressed: () => setState(() {
+                      pendingScroll = true;
+                      cursors.removeLast();
+                      stream = watch();
+                    }),
+                    child: const Text('Previous'),
+                  ),
+                Text(
+                  'Page ${cursors.length + 1}',
+                  style: Theme.of(c).textTheme.labelLarge,
                 ),
-              if (rows.length > 10)
-                TextButton(
-                  onPressed: () => setState(() {
-                    cursors.add(rows[9]);
-                    stream = watch();
-                  }),
-                  child: const Text('Next'),
-                ),
-            ],
-          ),
+                if (rows.length > 10)
+                  TextButton(
+                    onPressed: () => setState(() {
+                      pendingScroll = true;
+                      cursors.add(rows[9]);
+                      stream = watch();
+                    }),
+                    child: const Text('Next'),
+                  ),
+              ],
+            ),
         ],
       );
     },

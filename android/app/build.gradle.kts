@@ -33,6 +33,19 @@ android {
         versionName = flutter.versionName
     }
 
+    flavorDimensions += "env"
+    productFlavors {
+        create("staging") {
+            dimension = "env"
+            applicationId = "com.rudrapratap.arenaflow.staging"
+            versionNameSuffix = "-staging"
+        }
+        create("prod") {
+            dimension = "env"
+            applicationId = "com.example.arenaflow"
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

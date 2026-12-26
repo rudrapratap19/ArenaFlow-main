@@ -327,18 +327,9 @@ class _BasketballLiveScorerPageState extends State<BasketballLiveScorerPage> {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  FilledButton(
-                    onPressed: () => _recordShot(side, 1),
-                    child: const Text('+1 FT'),
-                  ),
-                  FilledButton(
-                    onPressed: () => _recordShot(side, 2),
-                    child: const Text('+2'),
-                  ),
-                  FilledButton(
-                    onPressed: () => _recordShot(side, 3),
-                    child: const Text('+3'),
-                  ),
+                  SportAction('+1 FT', onPressed: () => _recordShot(side, 1)),
+                  SportAction('+2', onPressed: () => _recordShot(side, 2)),
+                  SportAction('+3', onPressed: () => _recordShot(side, 3)),
                   OutlinedButton(
                     onPressed: () => _recordStat(side, 'rebound'),
                     child: const Text('Rebound'),
@@ -372,7 +363,10 @@ class _BasketballLiveScorerPageState extends State<BasketballLiveScorerPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Basketball live scorer'),
+        title: const FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text('Basketball live scorer'),
+        ),
         actions: [
           historyControl(context, controller),
           reviewControl(context, controller),
@@ -409,8 +403,9 @@ class _BasketballLiveScorerPageState extends State<BasketballLiveScorerPage> {
               )
             : AbsorbPointer(
                 absorbing: controller.busy || controller.loading,
-                child: ListView(
-                  padding: const EdgeInsets.all(16),
+                child: ScoreWorkspace(
+                  summary: '$scoreSummary  ·  $periodLabel',
+                  accent: AppColors.basketballColor,
                   children: [
                     ArenaScoreboard(
                       accent: AppColors.basketballColor,
@@ -540,8 +535,31 @@ class _BasketballLiveScorerPageState extends State<BasketballLiveScorerPage> {
                           ],
                         ),
                         const SizedBox(height: 8),
-                        teamControls('home', homeName, homeToLeft),
-                        teamControls('away', awayName, awayToLeft),
+                        LayoutBuilder(
+                          builder: (_, box) {
+                            final home = teamControls(
+                                  'home',
+                                  homeName,
+                                  homeToLeft,
+                                ),
+                                away = teamControls(
+                                  'away',
+                                  awayName,
+                                  awayToLeft,
+                                );
+                            return box.maxWidth >= 580
+                                ? Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Expanded(child: home),
+                                      const SizedBox(width: 10),
+                                      Expanded(child: away),
+                                    ],
+                                  )
+                                : Column(children: [home, away]);
+                          },
+                        ),
                         onCourtCard('home', homeName),
                         onCourtCard('away', awayName),
                         const SizedBox(height: 8),

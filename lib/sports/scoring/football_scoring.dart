@@ -268,7 +268,10 @@ class _FootballLiveScorerState extends State<FootballLiveScorerPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Football live scorer'),
+        title: const FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text('Football live scorer'),
+        ),
         actions: [
           historyControl(context, controller),
           reviewControl(context, controller),
@@ -305,8 +308,9 @@ class _FootballLiveScorerState extends State<FootballLiveScorerPage> {
               )
             : AbsorbPointer(
                 absorbing: controller.busy || controller.loading,
-                child: ListView(
-                  padding: const EdgeInsets.all(16),
+                child: ScoreWorkspace(
+                  summary: '$scoreSummary  ·  $periodLabel',
+                  accent: AppColors.footballColor,
                   children: [
                     ArenaScoreboard(
                       accent: AppColors.footballColor,
@@ -363,6 +367,7 @@ class _FootballLiveScorerState extends State<FootballLiveScorerPage> {
                     if (!controller.permissionLost &&
                         controller.matchStatus == 'inProgress') ...[
                       if (isPlaying || canSub) ...[
+                        const ArenaHeading('Match actions'),
                         const SizedBox(height: 8),
                         Wrap(
                           spacing: 12,
@@ -436,21 +441,41 @@ class _FootballLiveScorerState extends State<FootballLiveScorerPage> {
                                   _recordGoal('away', ownGoal: true),
                               child: Text('Own goal ($awayName)'),
                             ),
-                            OutlinedButton(
+                            OutlinedButton.icon(
                               onPressed: () => _recordCard('home', 'yellow'),
-                              child: Text('YC $homeName'),
+                              icon: Icon(
+                                Icons.style,
+                                size: 17,
+                                color: Colors.amber,
+                              ),
+                              label: Text('YC $homeName'),
                             ),
-                            OutlinedButton(
+                            OutlinedButton.icon(
                               onPressed: () => _recordCard('away', 'yellow'),
-                              child: Text('YC $awayName'),
+                              icon: Icon(
+                                Icons.style,
+                                size: 17,
+                                color: Colors.amber,
+                              ),
+                              label: Text('YC $awayName'),
                             ),
-                            OutlinedButton(
+                            OutlinedButton.icon(
                               onPressed: () => _recordCard('home', 'red'),
-                              child: Text('RC $homeName'),
+                              icon: Icon(
+                                Icons.style,
+                                size: 17,
+                                color: Colors.red,
+                              ),
+                              label: Text('RC $homeName'),
                             ),
-                            OutlinedButton(
+                            OutlinedButton.icon(
                               onPressed: () => _recordCard('away', 'red'),
-                              child: Text('RC $awayName'),
+                              icon: Icon(
+                                Icons.style,
+                                size: 17,
+                                color: Colors.red,
+                              ),
+                              label: Text('RC $awayName'),
                             ),
                           ],
                         ),

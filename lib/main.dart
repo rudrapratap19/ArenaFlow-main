@@ -47,6 +47,7 @@ void main() {
 Future<FirebaseService> _initialize() async {
   await clearLegacySession();
   const local = kDebugMode && bool.fromEnvironment('USE_EMULATORS');
+  const useStaging = bool.fromEnvironment('USE_STAGING');
   final app = local
       ? await Firebase.initializeApp(
           name: 'demo-arenaflow',
@@ -57,13 +58,17 @@ Future<FirebaseService> _initialize() async {
             apiKey: 'demo-api-key',
           ),
         )
+      : useStaging
+      // Let Android's google-services plugin load src/staging/google-services.json
+      // (arenaflow-staging) instead of DefaultFirebaseOptions (arenaflow-2db49).
+      ? await Firebase.initializeApp()
       : await Firebase.initializeApp(
           options: DefaultFirebaseOptions.currentPlatform,
         );
   if (!local &&
       !kIsWeb &&
       defaultTargetPlatform == TargetPlatform.android &&
-      const bool.fromEnvironment('ENABLE_APP_CHECK')) {
+      (useStaging || const bool.fromEnvironment('ENABLE_APP_CHECK'))) {
     await FirebaseAppCheck.instanceFor(app: app).activate(
       androidProvider: kDebugMode
           ? AndroidProvider.debug

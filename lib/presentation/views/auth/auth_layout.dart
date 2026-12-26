@@ -37,120 +37,122 @@ class AuthLayout extends StatelessWidget {
           top: false,
           child: SingleChildScrollView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            child: Stack(
-              children: [
-                Positioned(
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: inset + 190,
-                  child: const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          Color(0xff231c24),
-                          Color(0xff652b30),
-                          Color(0xffcb4e32),
-                        ],
+            child: ArenaEntrance(
+              child: Stack(
+                children: [
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: inset + 190,
+                    child: const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            Color(0xff231c24),
+                            Color(0xff652b30),
+                            Color(0xffcb4e32),
+                          ],
+                        ),
                       ),
+                      child: CustomPaint(painter: ArenaTrack()),
                     ),
-                    child: CustomPaint(painter: ArenaTrack()),
                   ),
-                ),
-                Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 500),
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        gutter,
-                        inset + 40,
-                        gutter,
-                        24,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Row(
-                            children: [
-                              const ArenaLogo(size: 46),
-                              const SizedBox(width: 12),
-                              const Flexible(
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    'ArenaFlow',
-                                    style: TextStyle(
-                                      fontSize: 28,
-                                      fontWeight: FontWeight.w900,
-                                      letterSpacing: -1,
-                                      color: Colors.white,
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 500),
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          gutter,
+                          inset + 40,
+                          gutter,
+                          24,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Row(
+                              children: [
+                                const ArenaLogo(size: 46),
+                                const SizedBox(width: 12),
+                                const Flexible(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      'ArenaFlow',
+                                      style: TextStyle(
+                                        fontSize: 28,
+                                        fontWeight: FontWeight.w900,
+                                        letterSpacing: -1,
+                                        color: Colors.white,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 36),
-                          DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: colors.surface,
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: colors.outline),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: Color(0x0e471b14),
-                                  offset: Offset(0, 8),
-                                  blurRadius: 24,
-                                ),
                               ],
                             ),
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: gutter,
-                                vertical: 26,
+                            const SizedBox(height: 36),
+                            DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: colors.surface,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(color: colors.outline),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Color(0x0e471b14),
+                                    offset: Offset(0, 8),
+                                    blurRadius: 24,
+                                  ),
+                                ],
                               ),
-                              child: AutofillGroup(
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    Semantics(
-                                      header: true,
-                                      child: Text(
-                                        title,
-                                        style: TextStyle(
-                                          color: colors.onSurface,
-                                          fontSize: 28,
-                                          fontWeight: FontWeight.w800,
-                                          height: 1.15,
-                                          letterSpacing: -.8,
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: gutter,
+                                  vertical: 26,
+                                ),
+                                child: AutofillGroup(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      Semantics(
+                                        header: true,
+                                        child: Text(
+                                          title,
+                                          style: TextStyle(
+                                            color: colors.onSurface,
+                                            fontSize: 28,
+                                            fontWeight: FontWeight.w800,
+                                            height: 1.15,
+                                            letterSpacing: -.8,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      subtitle,
-                                      style: theme.textTheme.bodyMedium
-                                          ?.copyWith(
-                                            height: 1.45,
-                                            color: colors.onSurfaceVariant,
-                                          ),
-                                    ),
-                                    const SizedBox(height: 24),
-                                    ...children,
-                                  ],
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        subtitle,
+                                        style: theme.textTheme.bodyMedium
+                                            ?.copyWith(
+                                              height: 1.45,
+                                              color: colors.onSurfaceVariant,
+                                            ),
+                                      ),
+                                      const SizedBox(height: 24),
+                                      ...children,
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                          const SizedBox(height: 14),
-                          footer,
-                        ],
+                            const SizedBox(height: 14),
+                            footer,
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

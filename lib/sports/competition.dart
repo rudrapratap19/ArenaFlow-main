@@ -161,6 +161,7 @@ class _BracketViewState extends State<BracketView> {
     final scoreText = f.scoreSummary ?? f.score?.summary;
     final homeWon = f.winnerSide == 'home';
     final awayWon = f.winnerSide == 'away';
+    final next = f.next == null ? null : bracket.byId[f.next!.matchId];
     final timeLine = f.isScheduled
         ? '${formatEventTime(f.scheduledTime!, widget.zone)} • ${f.venue ?? 'TBD'}'
         : 'Unscheduled';
@@ -181,7 +182,10 @@ class _BracketViewState extends State<BracketView> {
             children: [
               Text(
                 '$roundName ${f.position} • $statusText',
-                style: Theme.of(context).textTheme.labelMedium,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.primary,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const SizedBox(height: 6),
               Row(
@@ -198,7 +202,7 @@ class _BracketViewState extends State<BracketView> {
                   ),
                 ],
               ),
-              const Text('vs'),
+              const Divider(height: 18),
               Row(
                 children: [
                   Expanded(
@@ -223,6 +227,26 @@ class _BracketViewState extends State<BracketView> {
                 const Text('Score pending'),
               ],
               if (f.outcome != null) Text(f.outcome!),
+              if (next != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.subdirectory_arrow_right,
+                        size: 18,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          'Winner to ${roundLabel(next.round, bracket.totalRounds)} ${next.position}',
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               if (widget.trailingBuilder != null) widget.trailingBuilder!(f),
             ],
           ),
@@ -237,7 +261,7 @@ class _BracketViewState extends State<BracketView> {
     final byes = bracket.byeNotes;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final wide = constraints.maxWidth >= 600;
+        final wide = constraints.maxWidth >= 270;
         final useHorizontal = wide && horizontal;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -826,14 +850,14 @@ class _OrganizerBracketState extends State<OrganizerBracketPage> {
                         ),
                       ),
                     )
-                  else if (localCommands)
+                  else if (commandsEnabled)
                     FilledButton.icon(
                       onPressed: busy ? null : () => confirmGenerateDraw(event),
                       icon: const Icon(Icons.account_tree),
                       label: const Text('Generate draw'),
                     ),
                 ] else ...[
-                  if (!published && localCommands)
+                  if (!published && commandsEnabled)
                     FilledButton.icon(
                       onPressed: busy ? null : () => confirmPublish(event),
                       icon: const Icon(Icons.publish),
@@ -877,7 +901,7 @@ class _OrganizerBracketState extends State<OrganizerBracketPage> {
                                     : 'No scorer assigned',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
-                              if (localCommands && f.status == 'finalized')
+                              if (commandsEnabled && f.status == 'finalized')
                                 TextButton(
                                   onPressed: busy
                                       ? null
@@ -920,7 +944,7 @@ class _OrganizerBracketState extends State<OrganizerBracketPage> {
                                     "Previous review · ${past['reason']} → ${past['resolution']}",
                                   ),
                               ],
-                              if (localCommands && f.status != 'finalized')
+                              if (commandsEnabled && f.status != 'finalized')
                                 Wrap(
                                   spacing: 8,
                                   children: [
@@ -1070,7 +1094,7 @@ class _PublicFixtureState extends State<PublicFixturePage> {
                 padding: const EdgeInsets.all(16),
                 children: [
                   if (snapshot.requireData.metadata.isFromCache)
-                    const Text('Cached match • Waiting for server'),
+                    const ArenaNotice('Cached match • Waiting for server'),
                   ArenaScoreboard(
                     accent: widget.sport.accent,
                     builder: (context) => Padding(
@@ -1078,6 +1102,12 @@ class _PublicFixtureState extends State<PublicFixturePage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          if (f.status == 'inProgress' &&
+                              !snapshot.requireData.metadata.isFromCache)
+                            const Align(
+                              alignment: Alignment.centerLeft,
+                              child: Chip(label: Text('●  LIVE')),
+                            ),
                           Text(
                             f.periodLabel != null
                                 ? '${matchStatusLabel(f.status)} • ${f.periodLabel}'
@@ -1110,7 +1140,7 @@ class _PublicFixtureState extends State<PublicFixturePage> {
                           if (scoreText != null)
                             Text(
                               scoreText,
-                              style: Theme.of(context).textTheme.headlineSmall,
+                              style: Theme.of(context).textTheme.headlineMedium,
                             )
                           else
                             const Text('Score pending'),
@@ -1289,6 +1319,7 @@ class _PublicFixtureState extends State<PublicFixturePage> {
                       (f.eventSeq > 0 || f.status == 'finalized')) ...[
                     const SizedBox(height: 8),
                     SegmentedButton<int>(
+                      showSelectedIcon: false,
                       segments: const [
                         ButtonSegment(value: 0, label: Text('Summary')),
                         ButtonSegment(value: 1, label: Text('Timeline')),
@@ -1325,7 +1356,7 @@ class _PublicFixtureState extends State<PublicFixturePage> {
                       ),
                     if (busy) const LinearProgressIndicator(),
                     if (repo != null &&
-                        localCommands &&
+                        commandsEnabled &&
                         (f.status == 'ready' || f.status == 'inProgress'))
                       StreamBuilder<Fields?>(
                         stream: repo.myAssignment(f.id),
@@ -1413,7 +1444,7 @@ class _PublicFixtureState extends State<PublicFixturePage> {
                         },
                       ),
                     if (repo != null &&
-                        localCommands &&
+                        commandsEnabled &&
                         user is AuthAuthenticated &&
                         f.status != 'finalized')
                       StreamBuilder<DocumentSnapshot<Fields>>(

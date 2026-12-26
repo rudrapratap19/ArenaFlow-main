@@ -28,6 +28,34 @@ class EntryPage extends StatefulWidget {
 }
 
 class _EntryState extends State<EntryPage> {
+  int step = 0;
+  final scroll = ScrollController();
+  @override
+  void dispose() {
+    scroll.dispose();
+    super.dispose();
+  }
+
+  bool get guided => draft && widget.record == null;
+  void go(int target) {
+    if (target > step && step == 0 && !form.currentState!.validate()) return;
+    if (target > step &&
+        step == 1 &&
+        (!deadline.isBefore(start) ||
+            !instant(deadline, zone).isAfter(DateTime.now()))) {
+      setState(
+        () => error = 'Choose a future deadline before the tournament starts.',
+      );
+      return;
+    }
+    FocusScope.of(context).unfocus();
+    if (scroll.hasClients) scroll.jumpTo(0);
+    setState(() {
+      step = target;
+      error = null;
+    });
+  }
+
   final form = GlobalKey<FormState>();
   Sport get sport => widget.repo.sport;
   late final Fields config = draft && existing != null
@@ -160,6 +188,7 @@ class _EntryState extends State<EntryPage> {
     padding: const EdgeInsets.symmetric(vertical: 10),
     child: TextFormField(
       initialValue: value,
+      textInputAction: TextInputAction.next,
       decoration: InputDecoration(
         labelText: label,
         border: const OutlineInputBorder(),
@@ -187,6 +216,7 @@ class _EntryState extends State<EntryPage> {
   ) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),
     child: DropdownButtonFormField<Object>(
+      key: ValueKey(label),
       initialValue: selected,
       isExpanded: true,
       decoration: InputDecoration(
@@ -201,9 +231,13 @@ class _EntryState extends State<EntryPage> {
   );
   @override
   Widget build(BuildContext context) => PopScope(
-    canPop: !dirty && !busy,
+    canPop: !dirty && !busy && step == 0,
     onPopInvokedWithResult: (done, _) async {
       if (done || busy) return;
+      if (guided && step > 0) {
+        go(step - 1);
+        return;
+      }
       final discard = await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
@@ -223,7 +257,15 @@ class _EntryState extends State<EntryPage> {
       if (discard == true && context.mounted) Navigator.pop(context);
     },
     child: Scaffold(
-      appBar: AppBar(title: Text('${sport.label} ${widget.kind.name}')),
+      appBar: AppBar(
+        title: Text(
+          draft
+              ? 'Tournament setup'
+              : player
+              ? 'Player details'
+              : 'Team details',
+        ),
+      ),
       body: SafeArea(
         child: AbsorbPointer(
           absorbing: busy,
@@ -233,6 +275,8 @@ class _EntryState extends State<EntryPage> {
               if (!dirty) setState(() => dirty = true);
             },
             child: SingleChildScrollView(
+              controller: scroll,
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -252,61 +296,89 @@ class _EntryState extends State<EntryPage> {
                               : 'Edit tournament')
                         : (existing == null ? 'Create team' : 'Rename team'),
                   ),
-                  field(
-                    player
-                        ? 'Player name'
-                        : draft
-                        ? 'Tournament name'
-                        : 'Team name',
-                    (v) => name = v,
-                    value: existing?[player ? 'displayName' : 'name'],
-                  ),
-                  if (player) ...[
-                    field(
-                      'Jersey number',
-                      (v) => number = v,
-                      max: 99,
-                      value: existing?['jerseyNumber']?.toString(),
+                  if (guided) ...[
+                    Text(
+                      "Step ${step + 1} of 3   ·   ${['Event details', 'Schedule', 'Competition rules'][step]}",
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
-                    choice(
-                      'Playing role',
-                      sport.roles,
-                      role,
-                      (v) => role = v as String,
-                    ),
+                    const SizedBox(height: 10),
+                    LinearProgressIndicator(value: (step + 1) / 3),
+                    const SizedBox(height: 14),
                   ],
+                  Visibility(
+                    maintainState: true,
+                    visible: !guided || step == 0,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        field(
+                          player
+                              ? 'Player name'
+                              : draft
+                              ? 'Tournament name'
+                              : 'Team name',
+                          (v) => name = v,
+                          value: existing?[player ? 'displayName' : 'name'],
+                        ),
+                        if (player) ...[
+                          field(
+                            'Jersey number',
+                            (v) => number = v,
+                            max: 99,
+                            value: existing?['jerseyNumber']?.toString(),
+                          ),
+                          choice(
+                            'Playing role',
+                            sport.roles,
+                            role,
+                            (v) => role = v as String,
+                          ),
+                        ],
+                        if (draft) ...[
+                          field(
+                            'Venue',
+                            (v) => venue = v,
+                            value: existing?['venue'],
+                          ),
+                          field(
+                            'Teams (2 to 16)',
+                            (v) => number = v,
+                            max: 16,
+                            value: existing?['capacity']?.toString() ?? '8',
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
                   if (draft) ...[
-                    field('Venue', (v) => venue = v, value: existing?['venue']),
-                    field(
-                      'Teams (2 to 16)',
-                      (v) => number = v,
-                      max: 16,
-                      value: existing?['capacity']?.toString() ?? '8',
-                    ),
-                    choice(
-                      'Event time zone',
-                      zones.keys.toList(),
-                      zone,
-                      (v) => setState(() => zone = v as String),
-                    ),
-                    const ArenaHeading('Schedule'),
-                    dateTile(false),
-                    dateTile(true),
-                    if (sport == Sport.cricket)
-                      Text(
-                        'Minimum bowlers: ${(config['overs'] / config['bowlerOvers']).ceil()}',
-                      ),
-                    if (sport == Sport.volleyball)
-                      Text('Sets to win: ${config['bestOf'] ~/ 2 + 1}'),
-                    const ArenaHeading('Competition rules'),
-                    const Text('Free entry • Single elimination'),
-                    for (final e in sport.options.entries)
+                    if (!guided || step == 1) ...[
                       choice(
-                        caption(e.key),
-                        e.value,
-                        config[e.key],
-                        (v) => setState(() => config[e.key] = v),
+                        'Event time zone',
+                        zones.keys.toList(),
+                        zone,
+                        (v) => setState(() => zone = v as String),
                       ),
+                      const ArenaHeading('Schedule'),
+                      dateTile(false),
+                      dateTile(true),
+                    ],
+                    if (!guided || step == 2) ...[
+                      if (sport == Sport.cricket)
+                        Text(
+                          'Minimum bowlers: ${(config['overs'] / config['bowlerOvers']).ceil()}',
+                        ),
+                      if (sport == Sport.volleyball)
+                        Text('Sets to win: ${config['bestOf'] ~/ 2 + 1}'),
+                      const ArenaHeading('Competition rules'),
+                      const Text('Free entry • Single elimination'),
+                      for (final e in sport.options.entries)
+                        choice(
+                          caption(e.key),
+                          e.value,
+                          config[e.key],
+                          (v) => setState(() => config[e.key] = v),
+                        ),
+                    ],
                   ],
                   if (error != null)
                     Text(
@@ -316,16 +388,29 @@ class _EntryState extends State<EntryPage> {
                       ),
                     ),
                   if (busy) const LinearProgressIndicator(),
-                  FilledButton(
-                    onPressed: busy ? null : save,
-                    child: Text(
-                      busy
-                          ? 'Saving…'
-                          : draft && widget.record == null
-                          ? 'Save private draft'
-                          : 'Save',
+                  if (guided && step > 0)
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.arrow_back),
+                      label: const Text('Back'),
+                      onPressed: () => go(step - 1),
                     ),
-                  ),
+                  if (guided && step < 2)
+                    FilledButton.icon(
+                      onPressed: () => go(step + 1),
+                      icon: const Icon(Icons.arrow_forward),
+                      label: const Text('Continue'),
+                    )
+                  else
+                    FilledButton(
+                      onPressed: busy ? null : save,
+                      child: Text(
+                        busy
+                            ? 'Saving…'
+                            : draft && widget.record == null
+                            ? 'Save private draft'
+                            : 'Save',
+                      ),
+                    ),
                 ],
               ),
             ),

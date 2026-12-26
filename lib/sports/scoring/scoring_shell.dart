@@ -198,10 +198,7 @@ class _MatchTimelineTabState extends State<MatchTimelineTab> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'Match timeline',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            const Expanded(child: ArenaHeading('Match timeline')),
             IconButton(
               tooltip: 'Refresh timeline',
               onPressed: loading ? null : () => fetch(reset: true),
@@ -317,10 +314,7 @@ class _MatchStatsTabState extends State<MatchStatsTab> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'Player stats',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            const Expanded(child: ArenaHeading('Player stats')),
             IconButton(
               tooltip: 'Refresh stats',
               onPressed: loading ? null : fetch,
@@ -331,7 +325,7 @@ class _MatchStatsTabState extends State<MatchStatsTab> {
         if (loading) const LinearProgressIndicator(),
         if (error != null) Text(error!),
         if (!loading && rows.isEmpty && error == null)
-          const Text('No player stats recorded yet.'),
+          const ArenaNotice('No player stats recorded yet.'),
         if (widget.repo.sport == Sport.cricket && rows.isNotEmpty) ...[
           Text('Batting', style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 4),

@@ -334,7 +334,10 @@ class _VolleyballLiveScorerState extends State<VolleyballLiveScorerPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Volleyball live scorer'),
+        title: const FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text('Volleyball live scorer'),
+        ),
         actions: [
           historyControl(context, controller),
           reviewControl(context, controller),
@@ -371,8 +374,9 @@ class _VolleyballLiveScorerState extends State<VolleyballLiveScorerPage> {
               )
             : AbsorbPointer(
                 absorbing: controller.busy || controller.loading,
-                child: ListView(
-                  padding: const EdgeInsets.all(16),
+                child: ScoreWorkspace(
+                  summary: '$scoreSummary  ·  $periodLabel',
+                  accent: AppColors.volleyballColor,
                   children: [
                     ArenaScoreboard(
                       accent: AppColors.volleyballColor,
@@ -518,13 +522,13 @@ class _VolleyballLiveScorerState extends State<VolleyballLiveScorerPage> {
                           spacing: 8,
                           runSpacing: 8,
                           children: [
-                            FilledButton(
+                            SportAction(
+                              '+1 $homeName',
                               onPressed: () => _recordRally('home'),
-                              child: Text('+1 $homeName'),
                             ),
-                            FilledButton(
+                            SportAction(
+                              '+1 $awayName',
                               onPressed: () => _recordRally('away'),
-                              child: Text('+1 $awayName'),
                             ),
                             OutlinedButton(
                               onPressed: homeToLeft > 0

@@ -1,3 +1,4 @@
+import 'arena_ui.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../constants/app_constants.dart';
@@ -64,16 +65,7 @@ class ArenaSplash extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (!compact) const SizedBox(height: 100),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(side * .22),
-                              child: Image.asset(
-                                'assets/app icon.png',
-                                width: side,
-                                height: side,
-                                cacheWidth: 384,
-                                excludeFromSemantics: true,
-                              ),
-                            ),
+                            ArenaEntrance(child: ArenaLogo(size: side)),
                             const SizedBox(height: 18),
                             const Text(
                               AppConstants.appName,

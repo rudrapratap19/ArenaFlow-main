@@ -31,6 +31,37 @@ class FakeRepo extends Fake implements SportsRepository {
 }
 
 void main() {
+  testWidgets(
+    'System Back returns through tournament steps with entered details intact',
+    (t) async {
+      await t.binding.setSurfaceSize(const Size(320, 560));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = FakeRepo(Sport.volleyball);
+      await t.pumpWidget(MaterialApp(home: EntryPage(repo, EntryKind.draft)));
+      await t.enterText(find.byType(TextFormField).first, 'Coastal Cup');
+      await t.enterText(find.byType(TextFormField).at(1), 'North Hall');
+      for (int i = 0; i < 2; i++) {
+        await t.ensureVisible(find.text('Continue'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('Continue'));
+        await t.pumpAndSettle();
+      }
+      expect(find.text('Competition rules'), findsOneWidget);
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.text('Schedule'), findsOneWidget);
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.text('Coastal Cup'), findsOneWidget);
+      expect(find.text('North Hall'), findsOneWidget);
+      expect(find.text('Discard changes?'), findsNothing);
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.text('Discard changes?'), findsOneWidget);
+      expect(repo.saved, isNull);
+    },
+  );
+
   for (final sport in Sport.values) {
     testWidgets('$sport private draft uses only this sport preset', (
       tester,
@@ -48,9 +79,16 @@ void main() {
       );
       await tester.enterText(find.byType(TextFormField).at(1), 'Main court');
       await tester.pumpAndSettle();
+      for (final title in ['Schedule', 'Competition rules']) {
+        await tester.ensureVisible(find.text('Continue'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle();
+        expect(find.text(title), findsOneWidget);
+      }
       await tester.ensureVisible(find.text('Save private draft'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Save private draft'),warnIfMissed:true);
+      await tester.tap(find.text('Save private draft'), warnIfMissed: true);
       await tester.pump();
       expect(repo.saved?.sport, sport);
       expect(repo.saved?.toMap(), sport.defaults);

@@ -4,10 +4,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'domain.dart';
 
 const localCommands = kDebugMode && bool.fromEnvironment('USE_EMULATORS');
+const apiBaseUrl = String.fromEnvironment('API_BASE_URL');
+const hostedCommandsEnabled = apiBaseUrl != '';
+const commandsEnabled = localCommands || hostedCommandsEnabled;
 
 abstract interface class CommandClient {
   Future<Fields> send(
@@ -45,31 +49,72 @@ class LocalCommands implements CommandClient {
     }
   }
 
+  Uri _buildUri(String path) {
+    if (localCommands) {
+      final host = defaultTargetPlatform == TargetPlatform.android && !kIsWeb
+          ? '10.0.2.2'
+          : '127.0.0.1';
+      final target = Uri.parse('/$path');
+      return Uri.http(
+        '$host:8787',
+        target.path,
+        target.hasQuery ? target.queryParameters : null,
+      );
+    }
+    final base = apiBaseUrl.endsWith('/')
+        ? apiBaseUrl.substring(0, apiBaseUrl.length - 1)
+        : apiBaseUrl;
+    final parsed = Uri.parse('$base/$path');
+    if (parsed.scheme != 'https') {
+      throw const FormatException('Hosted API requires HTTPS.');
+    }
+    return parsed;
+  }
+
+  void _requireEndpoint() {
+    if (localCommands) {
+      if (auth.app.options.projectId != 'demo-arenaflow') {
+        throw const FormatException(
+          'Live scoring requires the local demo server.',
+        );
+      }
+      return;
+    }
+    if (!hostedCommandsEnabled || auth.app.options.projectId == 'demo-arenaflow') {
+      throw const FormatException(
+        'Live commands require a configured hosted API.',
+      );
+    }
+  }
+
+  Future<Map<String, String>> _authHeaders(String idToken) async {
+    final headers = <String, String>{'Authorization': 'Bearer $idToken'};
+    if (!localCommands) {
+      final appCheckToken = await FirebaseAppCheck.instance
+          .getToken()
+          .timeout(const Duration(seconds: 10));
+      if (appCheckToken != null && appCheckToken.isNotEmpty) {
+        headers['X-Firebase-AppCheck'] = appCheckToken;
+      }
+    }
+    return headers;
+  }
+
   final _pending = <String, String>{};
   final _random = Random.secure();
   @override
   Future<Fields> get(String path) async {
-    if (!localCommands || auth.app.options.projectId != 'demo-arenaflow') {
-      throw const FormatException(
-        'Live scoring requires the local demo server.',
-      );
-    }
+    _requireEndpoint();
     final user = auth.currentUser;
     if (user == null || user.uid != uid) {
       throw CommandFailure('session_changed');
     }
     final token = await user.getIdToken().timeout(const Duration(seconds: 10));
-    final host = defaultTargetPlatform == TargetPlatform.android && !kIsWeb
-        ? '10.0.2.2'
-        : '127.0.0.1';
-    final target = Uri.parse('/$path');
-    final uri = Uri.http(
-      '$host:8787',
-      target.path,
-      target.hasQuery ? target.queryParameters : null,
-    );
+    if (token == null || token.isEmpty) throw CommandFailure('unauthenticated');
+    final uri = _buildUri(path);
+    final headers = await _authHeaders(token);
     final response = await http
-        .get(uri, headers: {'Authorization': 'Bearer $token'})
+        .get(uri, headers: headers)
         .timeout(const Duration(seconds: 15));
     _checkSession();
     final data = jsonDecode(response.body) as Fields;
@@ -97,18 +142,15 @@ class LocalCommands implements CommandClient {
     bool put = false,
     bool emptyBody = false,
   }) async {
-    if (!localCommands || auth.app.options.projectId != 'demo-arenaflow') {
-      throw const FormatException('Management requires the local demo server.');
-    }
+    _requireEndpoint();
     final user = auth.currentUser;
     if (user == null || user.uid != uid) {
       throw CommandFailure('session_changed');
     }
     final token = await user.getIdToken().timeout(const Duration(seconds: 10));
-    final host = defaultTargetPlatform == TargetPlatform.android && !kIsWeb
-        ? '10.0.2.2'
-        : '127.0.0.1';
-    final uri = Uri.http('$host:8787', '/$path');
+    if (token == null || token.isEmpty) throw CommandFailure('unauthenticated');
+    final uri = _buildUri(path);
+    final authHeaders = await _authHeaders(token);
     final payload = emptyBody ? '' : jsonEncode(body);
     final store = await SharedPreferences.getInstance();
     final signature =
@@ -127,7 +169,7 @@ class LocalCommands implements CommandClient {
       throw const FormatException('Could not save retry key.');
     }
     final headers = <String, String>{
-      'Authorization': 'Bearer $token',
+      ...authHeaders,
       'Idempotency-Key': key,
       if (!emptyBody) 'Content-Type': 'application/json',
     };
@@ -250,6 +292,10 @@ String commandMessage(Object? code) => switch (code) {
   'commentary_invalid' =>
     'Choose an active event and enter a note of 2–240 characters.',
   'roster_inconsistent' => 'Roster data needs review before editing.',
+  'maintenance_paused' =>
+    'Changes are temporarily paused for maintenance. Please try again shortly.',
+  'tournament_paused' =>
+    'This tournament is temporarily paused for organizer review.',
   'invalid_fields' ||
   'invalid_settings' => 'Check your fields and sport settings.',
   _ => 'Could not confirm this change. Check your connection and retry.',

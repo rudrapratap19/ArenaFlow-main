@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'arena_track.dart';
 
@@ -277,9 +278,10 @@ class ArenaScoreboard extends StatelessWidget {
                 ),
               ),
               chipTheme: base.chipTheme.copyWith(
-                backgroundColor: Colors.white12,
+                color: const WidgetStatePropertyAll(Color(0xff493841)),
+                backgroundColor: const Color(0xff493841),
                 side: const BorderSide(color: Colors.white30),
-                labelStyle: const TextStyle(
+                labelStyle: text.labelLarge?.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
@@ -288,14 +290,17 @@ class ArenaScoreboard extends StatelessWidget {
               ),
             ),
             child: DefaultTextStyle(
-              style: const TextStyle(
+              style: text.bodyMedium!.copyWith(
                 fontSize: 14,
                 color: Colors.white,
                 height: 1.35,
               ),
               child: IconTheme(
                 data: IconThemeData(color: tint),
-                child: Builder(builder: builder),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Builder(builder: builder),
+                ),
               ),
             ),
           ),
@@ -338,5 +343,204 @@ class ArenaStatePage extends StatelessWidget {
         ),
       ),
     ),
+  );
+}
+
+class ArenaLoading extends StatelessWidget {
+  const ArenaLoading({super.key});
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Loading',
+    child: Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final fraction in [.56, .85])
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: FractionallySizedBox(
+                  widthFactor: fraction,
+                  child: Container(
+                    height: 12,
+                    decoration: BoxDecoration(
+                      color: Theme.of(
+                        context,
+                      ).colorScheme.surfaceContainerHighest,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                ),
+              ),
+            const LinearProgressIndicator(minHeight: 2),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class ScoreWorkspace extends StatefulWidget {
+  const ScoreWorkspace({
+    super.key,
+    required this.summary,
+    required this.accent,
+    required this.children,
+  });
+  final String summary;
+  final Color accent;
+  final List<Widget> children;
+  @override
+  State<ScoreWorkspace> createState() => _ScoreWorkspaceState();
+}
+
+class _ScoreWorkspaceState extends State<ScoreWorkspace> {
+  final scroll = ScrollController();
+  bool pinned = false;
+  @override
+  void initState() {
+    super.initState();
+    scroll.addListener(sync);
+  }
+
+  void sync() {
+    final show = scroll.offset > (pinned ? 70 : 145);
+    if (show != pinned) setState(() => pinned = show);
+  }
+
+  @override
+  void dispose() {
+    scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    final color = Color.lerp(widget.accent, Colors.black, .32)!;
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 820),
+        child: Column(
+          children: [
+            if (pinned && MediaQuery.sizeOf(context).height > 410)
+              Material(
+                color: color,
+                child: InkWell(
+                  onTap: () => scroll.animateTo(
+                    0,
+                    duration: const Duration(milliseconds: 240),
+                    curve: Curves.easeOut,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            widget.summary,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                        const Icon(
+                          Icons.keyboard_arrow_up,
+                          color: Colors.white,
+                          semanticLabel: 'Back to scoreboard',
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            Expanded(
+              child: Theme(
+                data: t.copyWith(
+                  filledButtonTheme: FilledButtonThemeData(
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(58, 50),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      textStyle: t.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
+                  colorScheme: t.colorScheme.copyWith(
+                    primary: t.brightness == Brightness.dark
+                        ? Color.lerp(widget.accent, Colors.white, .58)
+                        : color,
+                    onPrimary: t.brightness == Brightness.dark
+                        ? Colors.black
+                        : Colors.white,
+                  ),
+                ),
+                child: ListView(
+                  controller: scroll,
+                  padding: const EdgeInsets.all(16),
+                  children: widget.children,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class ArenaEntrance extends StatelessWidget {
+  final Widget child;
+  const ArenaEntrance({super.key, required this.child});
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(
+      begin: MediaQuery.disableAnimationsOf(context) ? 1.0 : 0.0,
+      end: 1.0,
+    ),
+    duration: const Duration(milliseconds: 280),
+    curve: Curves.easeOutCubic,
+    child: child,
+    builder: (context, t, child) => Opacity(
+      opacity: t,
+      child: Transform.translate(offset: Offset(0, 10 * (1 - t)), child: child),
+    ),
+  );
+}
+
+class SportAction extends StatelessWidget {
+  final String label;
+  final VoidCallback? onPressed;
+  const SportAction(this.label, {super.key, required this.onPressed});
+  @override
+  Widget build(BuildContext context) => FilledButton(
+    style: FilledButton.styleFrom(
+      minimumSize: const Size(68, 54),
+      textStyle: Theme.of(context).textTheme.titleLarge?.copyWith(
+        fontSize: 21,
+        fontWeight: FontWeight.w900,
+      ),
+    ),
+    onPressed: onPressed == null
+        ? null
+        : () {
+            HapticFeedback.selectionClick();
+            onPressed!();
+          },
+    child: Text(label),
   );
 }

@@ -45,7 +45,7 @@ class HomeHeader extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -64,12 +64,12 @@ class HomeHeader extends StatelessWidget {
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w800,
-                  fontSize: 26,
+                  fontSize: 23,
                   letterSpacing: -.6,
                   height: 1.2,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 6),
               if (approval != null)
                 Text(
                   'Organizer · $approval',
@@ -114,7 +114,7 @@ class SportTiles extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (c, b) {
       final scale = MediaQuery.textScalerOf(c).scale(13) / 13;
-      final n = b.maxWidth >= 370 * scale
+      final n = b.maxWidth >= 318 * scale
           ? 4
           : b.maxWidth >= 206 * scale
           ? 2
@@ -131,7 +131,7 @@ class SportTiles extends StatelessWidget {
                 button: true,
                 selected: selected == s,
                 child: Material(
-                  shape: _panelShape(c, s == selected ? scheme.primary : null),
+                  shape: _panelShape(c, s == selected ? s.accent : null),
                   clipBehavior: Clip.antiAlias,
                   color: s == selected
                       ? scheme.primaryContainer
@@ -140,14 +140,14 @@ class SportTiles extends StatelessWidget {
                     onTap: () => onSelect(s),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                        vertical: 14,
+                        vertical: 11,
                         horizontal: 3,
                       ),
                       child: Column(
                         children: [
                           Icon(
                             s == selected ? Icons.check_circle_rounded : s.icon,
-                            size: 32,
+                            size: 27,
                             color: s == selected
                                 ? scheme.onPrimaryContainer
                                 : Color.lerp(
@@ -165,7 +165,7 @@ class SportTiles extends StatelessWidget {
                             s.label,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: s == selected
                                   ? scheme.onPrimaryContainer
@@ -203,6 +203,14 @@ Widget _homeSection(String title, {Widget? trailing}) => Padding(
     ],
   ),
 );
+
+String _availability(Fields data) {
+  final status = registrationStatus(data);
+  if (status == 'open' && data['confirmedCount'] >= data['capacity']) {
+    return 'full';
+  }
+  return status;
+}
 
 class HomeEventTile extends StatelessWidget {
   final Sport sport;
@@ -267,7 +275,7 @@ class HomeEventTile extends StatelessWidget {
                             ),
                           ),
                           DeadlineView(data, (_) {
-                            final status = registrationStatus(data);
+                            final status = _availability(data);
                             final tint = status == 'open'
                                 ? (dark
                                       ? const Color(0xff85f4d5)
@@ -327,7 +335,22 @@ class HomeEventTile extends StatelessWidget {
                   Icons.schedule_rounded,
                   "Deadline · ${when(data, 'registrationDeadline')} · ${data['timeZone']}",
                 ),
-                Divider(height: 24, color: scheme.outline),
+                const SizedBox(height: 14),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    minHeight: 4,
+                    color: accent,
+                    backgroundColor: scheme.surfaceContainerHighest,
+                    value: data['capacity'] > 0
+                        ? (data['confirmedCount'] / data['capacity']).clamp(
+                            0.0,
+                            1.0,
+                          )
+                        : 0,
+                  ),
+                ),
+                const SizedBox(height: 10),
                 Wrap(
                   spacing: 18,
                   runSpacing: 6,
@@ -376,7 +399,7 @@ class EventFacts extends StatelessWidget {
         ),
         line(
           Icons.groups_outlined,
-          '${registrationStatus(data)} • $count/$total teams • Free',
+          '${caption(_availability(data))} • $count/$total teams • Free',
         ),
         LinearProgressIndicator(
           value: total > 0 ? (count / total).clamp(0.0, 1.0) : 0,

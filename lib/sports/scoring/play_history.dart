@@ -404,7 +404,8 @@ class _PlayHistoryState extends State<PlayHistory> {
                 ),
               ),
             ),
-            if (rows.isEmpty && !busy) const Text('No matching plays.'),
+            if (rows.isEmpty && !busy)
+              const ArenaNotice('No matching plays.', icon: Icons.search_off),
             for (final row in rows)
               Card(
                 child: Column(
