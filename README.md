@@ -2,9 +2,11 @@
 
 # ArenaFlow
 
-**[Download Android APK](https://github.com/rudrapratap19/ArenaFlow-main/releases/download/v2.0.0-preview.1/ArenaFlow-staging.apk)** &nbsp; · &nbsp; **[60-second demo video (MP4)](https://github.com/rudrapratap19/ArenaFlow-main/releases/download/v2.0.0-preview.1/ArenaFlow_60s_FINAL_Ad.mp4)** &nbsp; · &nbsp; [Release notes and checksum](https://github.com/rudrapratap19/ArenaFlow-main/releases/tag/v2.0.0-preview.1)
+**[90-second app demo](https://github.com/rudrapratap19/ArenaFlow-main/releases/download/v2.0.0-preview.1/ArenaFlow-Recruiter-90s.mp4)** · **[3-minute walkthrough](https://github.com/rudrapratap19/ArenaFlow-main/releases/download/v2.0.0-preview.1/ArenaFlow-Walkthrough-3min.mp4)** · [Video chapters](Demo/Chapters.md) · [60-second trailer](https://github.com/rudrapratap19/ArenaFlow-main/releases/download/v2.0.0-preview.1/ArenaFlow_60s_FINAL_Ad.mp4)
 
-> **Staging preview** · The universal APK uses a debug signing key. Use test data only. App Check may restrict protected actions on sideloaded installs. The video shows the app without requiring an account.
+**[Download Android APK](https://github.com/rudrapratap19/ArenaFlow-main/releases/download/v2.0.0-preview.1/ArenaFlow-staging.apk)** · [Release notes and checksum](https://github.com/rudrapratap19/ArenaFlow-main/releases/tag/v2.0.0-preview.1)
+
+> **Staging preview** · The universal APK uses a debug signing key. Use test data only. App Check may restrict protected actions on sideloaded installs. The demo and walkthrough show Android emulator recordings with sample data.
 
 **Tournament management and live scoring for Android** · [Screen gallery](docs/SCREENSHOTS.md) · [Engineering notes](docs/ENGINEERING_CHALLENGES.md) · [Run locally](docs/GETTING_STARTED.md)
 
