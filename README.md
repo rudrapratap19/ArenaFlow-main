@@ -2,6 +2,10 @@
 
 # ArenaFlow
 
+**[Download Android APK](https://github.com/rudrapratap19/ArenaFlow-main/releases/download/v2.0.0-preview.1/ArenaFlow-staging.apk)** &nbsp; · &nbsp; **[60-second demo video (MP4)](https://github.com/rudrapratap19/ArenaFlow-main/releases/download/v2.0.0-preview.1/ArenaFlow_60s_FINAL_Ad.mp4)** &nbsp; · &nbsp; [Release notes and checksum](https://github.com/rudrapratap19/ArenaFlow-main/releases/tag/v2.0.0-preview.1)
+
+> **Staging preview** · The universal APK uses a debug signing key. Use test data only. App Check may restrict protected actions on sideloaded installs. The video shows the app without requiring an account.
+
 **Tournament management and live scoring for Android** · [Screen gallery](docs/SCREENSHOTS.md) · [Engineering notes](docs/ENGINEERING_CHALLENGES.md) · [Run locally](docs/GETTING_STARTED.md)
 
 An organizer can open registration, accept squads, generate a knockout bracket and assign scorers. Players follow the published draw and results in the same Flutter app. Four TypeScript scoring engines handle the rules that change from one sport to the next.
