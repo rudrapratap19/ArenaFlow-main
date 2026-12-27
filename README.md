@@ -1,717 +1,100 @@
-# 🏆 ArenaFlow - Tournament Management System
+![ArenaFlow — From sign-up to the final score. Football, home and cricket screens](assets/readme/hero.png)
 
-<div align="center">
+# ArenaFlow
 
-![Flutter](https://img.shields.io/badge/Flutter-3.9.0-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+**Tournament management and live scoring for Android** · [Screen gallery](docs/SCREENSHOTS.md) · [Engineering notes](docs/ENGINEERING_CHALLENGES.md) · [Run locally](docs/GETTING_STARTED.md)
 
-**A comprehensive Flutter application for managing sports tournaments, teams, players, and live matches with real-time updates.**
+An organizer can open registration, accept squads, generate a knockout bracket and assign scorers. Players follow the published draw and results in the same Flutter app. Four TypeScript scoring engines handle the rules that change from one sport to the next.
 
-[Features](#-features) • [Screenshots](#-screenshots) • [Installation](#-installation) • [Usage](#-usage)
+**Release status** · [Staging verification](docs/STAGING_VERIFICATION.md) is in progress. The screenshots use sample data.
 
-</div>
+## One tournament, from both sides
 
----
+| Organizer dashboard | Choose a squad | Published bracket | Match result |
+| :---: | :---: | :---: | :---: |
+| [<img width="192" alt="Organizer dashboard" src="screenshots/ArenaFlow_UI/03-Organizer/03-Hub.png">](screenshots/ArenaFlow_UI/03-Organizer/03-Hub.png) | [<img width="192" alt="Choose a squad" src="screenshots/ArenaFlow_UI/04-Football/09-Squad.png">](screenshots/ArenaFlow_UI/04-Football/09-Squad.png) | [<img width="192" alt="Published bracket" src="screenshots/ArenaFlow_UI/04-Football/11-Bracket.png">](screenshots/ArenaFlow_UI/04-Football/11-Bracket.png) | [<img width="192" alt="Match result" src="screenshots/ArenaFlow_UI/04-Football/13-Match.png">](screenshots/ArenaFlow_UI/04-Football/13-Match.png) |
 
-[Download Apk](https://github.com/rudrapratap19/ArenaFlow-main/releases/download/v1.1.1/Arenaflow.apk)
+A three-team football cup needs just two matches. One team receives a bye into the final. Once the semifinal ends, the winner fills the other slot. The [shared competition fixtures](backend/test/traces.json) let the backend and Flutter tests check the same progression.
 
-[Demo Video](https://drive.google.com/file/d/1GeMb2HCN0hkSdPhskY6YRqBVq9HJMIPl/view?usp=drive_link)
+## Four sports, four scoring engines
 
+| Football | Cricket | Basketball | Volleyball |
+| :---: | :---: | :---: | :---: |
+| [<img width="192" alt="Football" src="screenshots/ArenaFlow_UI/04-Football/10-Live-scoring.png">](screenshots/ArenaFlow_UI/04-Football/10-Live-scoring.png) | [<img width="192" alt="Cricket" src="screenshots/ArenaFlow_UI/05-Cricket/10-Live-scoring.png">](screenshots/ArenaFlow_UI/05-Cricket/10-Live-scoring.png) | [<img width="192" alt="Basketball" src="screenshots/ArenaFlow_UI/06-Basketball/10-Live-scoring.png">](screenshots/ArenaFlow_UI/06-Basketball/10-Live-scoring.png) | [<img width="192" alt="Volleyball" src="screenshots/ArenaFlow_UI/07-Volleyball/10-Live-scoring.png">](screenshots/ArenaFlow_UI/07-Volleyball/10-Live-scoring.png) |
 
-## 📋 Table of Contents
+| Engine | What the scorer tracks | Rule worth exploring |
+| --- | --- | --- |
+| [Football](backend/src/domain/scoring/football.ts) | Goals, cards and substitutions | [Penalty shootouts](backend/test/football-scoring.test.ts) |
+| [Cricket](backend/src/domain/scoring/cricket.ts) | Deliveries, extras and wickets | [Free hits and repeated Super Overs](backend/test/cricket-scoring.test.ts) |
+| [Basketball](backend/src/domain/scoring/basketball.ts) | Shots, fouls and timeouts | [Foul limits and overtime](backend/test/basketball-scoring.test.ts) |
+| [Volleyball](backend/src/domain/scoring/volleyball.ts) | Rallies, rotation and sets | [Deuce and deciding sets](backend/test/volleyball-scoring.test.ts) |
 
-- [Overview](#-overview)
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [Installation](#-installation)
-- [Firebase Setup](#-firebase-setup)
-- [Usage](#-usage)
-- [API Reference](#-api-reference)
+## What happens when a scorer records a goal twice?
 
+The scorer can select the duplicate, enter a reason and preview the corrected result before confirming. The backend replays the action history so later events can be checked against the revised match state.
 
----
+| Review history | Edit an action | Mark for removal | Preview the result |
+| :---: | :---: | :---: | :---: |
+| [<img width="192" alt="Review history" src="screenshots/ArenaFlow_UI/04-Football/17-History.png">](screenshots/ArenaFlow_UI/04-Football/17-History.png) | [<img width="192" alt="Edit an action" src="screenshots/ArenaFlow_UI/04-Football/18-Amend.png">](screenshots/ArenaFlow_UI/04-Football/18-Amend.png) | [<img width="192" alt="Mark for removal" src="screenshots/ArenaFlow_UI/04-Football/19-Remove.png">](screenshots/ArenaFlow_UI/04-Football/19-Remove.png) | [<img width="192" alt="Preview the result" src="screenshots/ArenaFlow_UI/04-Football/20-Correction-preview.png">](screenshots/ArenaFlow_UI/04-Football/20-Correction-preview.png) |
 
-## 🌟 Overview
+[Flutter review screen](lib/sports/scoring/play_history.dart) · [Replay logic](backend/src/domain/scoring/projection.ts) · [Correction tests](test/stage_5h_test.dart)
 
-**ArenaFlow** is a modern, feature-rich tournament management system built with Flutter and Firebase. It provides a complete solution for organizing sports events, managing teams and players, scheduling matches, and tracking live scores in real-time. Whether you're organizing a small local tournament or managing multiple sporting events, ArenaFlow streamlines the entire process with an intuitive interface and powerful features.
+<details>
+<summary>Explore dark mode and the full gallery</summary>
 
-### Why ArenaFlow?
+| Home | Explore | Cricket | Volleyball |
+| :---: | :---: | :---: | :---: |
+| [<img width="192" alt="Home" src="screenshots/ArenaFlow_UI/08-Dark/02-Home.png">](screenshots/ArenaFlow_UI/08-Dark/02-Home.png) | [<img width="192" alt="Explore" src="screenshots/ArenaFlow_UI/08-Dark/03-Explore.png">](screenshots/ArenaFlow_UI/08-Dark/03-Explore.png) | [<img width="192" alt="Cricket" src="screenshots/ArenaFlow_UI/08-Dark/07-Cricket-scoring.png">](screenshots/ArenaFlow_UI/08-Dark/07-Cricket-scoring.png) | [<img width="192" alt="Volleyball" src="screenshots/ArenaFlow_UI/08-Dark/09-Volleyball-scoring.png">](screenshots/ArenaFlow_UI/08-Dark/09-Volleyball-scoring.png) |
 
-- 🎯 **All-in-One Solution**: Manage tournaments, teams, players, and matches from a single platform
-- ⚡ **Real-Time Updates**: Live score updates and match status changes synchronized across all devices
-- 🏗️ **Scalable Architecture**: Built with BLoC pattern and clean architecture principles
-- 🎨 **Modern UI/UX**: Beautiful, responsive design with smooth animations
-- 🔐 **Role-Based Access**: Separate interfaces for admins and users with proper authentication
-- 📊 **Comprehensive Analytics**: Track player statistics, team performance, and tournament progress
+[Browse all 141 screen previews](docs/SCREENSHOTS.md)
 
----
+</details>
 
-## ✨ Features
+## How the app works
 
-### 🔐 Authentication & Authorization
-- ✅ Email/Password authentication with Firebase Auth
-- ✅ Participant signup
-- ✅ Firebase session persistence
-- ✅ Password reset via email
-- ✅ Role-based access control (RBAC)
-- ✅ Persistent authentication state
-
-### 👥 User Management
-- ✅ User profile management
-- ✅ Admin dashboard with full control
-- ✅ User dashboard with personalized view
-- ✅ Role-based navigation
-
-### ⚽ Team Management
-- ✅ Create and manage multiple teams
-- ✅ Sport-specific team organization (Football, Cricket, Basketball, Volleyball)
-- ✅ Team roster management
-- ✅ Player count tracking
-- ✅ Team search and filtering
-
-### 👤 Player Management
-- ✅ Add players with detailed profiles
-- ✅ Jersey number and position assignment
-- ✅ Player statistics tracking
-- ✅ Contact information management
-- ✅ Physical attributes (height, weight)
-- ✅ Experience level tracking
-
-### 🏆 Tournament System
-- ✅ Create tournaments with multiple formats:
-  - Single Elimination
-  - Double Elimination
-  - Round Robin
-- ✅ Tournament registration phase
-- ✅ Bracket generation and visualization
-- ✅ Standings and leaderboards
-- ✅ Tournament progress tracking
-- ✅ Team registration management
-
-### 🎮 Match Management
-- ✅ Schedule matches with venue and time
-- ✅ Live match tracking with real-time updates
-- ✅ Score updates for both teams
-- ✅ Match status management (Scheduled/Live/Completed/Cancelled)
-- ✅ Match details and history
-- ✅ Commentary system for live matches
-- ✅ Match filtering (All/Live/Scheduled)
-
-### 📊 Statistics & Analytics
-- ✅ Player performance tracking
-- ✅ Team statistics
-- ✅ Match history
-- ✅ Tournament standings
-- ✅ Real-time score updates
-
-### 🎨 UI/UX Features
-- ✅ Modern, clean interface with Material Design
-- ✅ Smooth animations and transitions
-- ✅ Dark/Light theme support
-- ✅ Responsive layouts for different screen sizes
-- ✅ Loading states with shimmer effects
-- ✅ Empty state illustrations
-- ✅ Error handling with user-friendly messages
-- ✅ Status badges with color coding
-- ✅ Gradient backgrounds and cards
-
----
-
-## 📱 Screenshots
-
-<div align="center">
-
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <img src="screenshots/login.jpeg" alt="Login Screen" width="200"/><br/>
-      <b>Login</b><br/>
-      <sub>Earlier login screen</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="screenshots/signup.jpeg" alt="Sign Up Screen" width="200"/><br/>
-      <b>Sign Up</b><br/>
-      <sub>Earlier registration screen</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="screenshots/admin dashboard.jpeg" alt="Admin Dashboard" width="200"/><br/>
-      <b>Admin Dashboard</b><br/>
-      <sub>Comprehensive admin panel</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="screenshots/team managenment.jpeg" alt="Team Management" width="200"/><br/>
-      <b>Team Management</b><br/>
-      <sub>Manage teams across sports</sub>
-    </td>
-    <td align="center">
-      <img src="screenshots/adding new player.jpeg" alt="Adding New Player" width="200"/><br/>
-      <b>Adding New Player</b><br/>
-      <sub>Add players with details</sub>
-    </td>
-    <td align="center">
-      <img src="screenshots/adding player detail.jpeg" alt="Player Details" width="200"/><br/>
-      <b>Player Details</b><br/>
-      <sub>Detailed player profiles</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="screenshots/creating tournament.jpeg" alt="Creating Tournament" width="200"/><br/>
-      <b>Creating Tournament</b><br/>
-      <sub>Set up tournament formats</sub>
-    </td>
-    <td align="center">
-      <img src="screenshots/managing tournament.jpeg" alt="Managing Tournament" width="200"/><br/>
-      <b>Managing Tournament</b><br/>
-      <sub>Track tournament progress</sub>
-    </td>
-    <td align="center">
-      <img src="screenshots/matches.jpeg" alt="Matches" width="200"/><br/>
-      <b>Matches Overview</b><br/>
-      <sub>View all matches</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="screenshots/match details.jpeg" alt="Match Details" width="200"/><br/>
-      <b>Match Details</b><br/>
-      <sub>Detailed match information</sub>
-    </td>
-    <td align="center">
-      <img src="screenshots/updating match score.jpeg" alt="Updating Match Score" width="200"/><br/>
-      <b>Updating Match Score</b><br/>
-      <sub>Real-time score updates</sub>
-    </td>
-    <td align="center">
-      <img src="screenshots/error handling.jpeg" alt="Error Handling" width="200"/><br/>
-      <b>Error Handling</b><br/>
-      <sub>User-friendly error messages</sub>
-    </td>
-  </tr>
-</table>
-
-</div>
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-- **[Flutter](https://flutter.dev/)** (v3.9.0+) - UI framework
-- **[Dart](https://dart.dev/)** (v3.9.0+) - Programming language
-
-### Backend & Database
-- **[Firebase Authentication](https://firebase.google.com/products/auth)** - User authentication
-- **[Cloud Firestore](https://firebase.google.com/products/firestore)** - NoSQL database
-- **[Firebase Core](https://firebase.google.com/)** - Firebase SDK
-
-### State Management & Architecture
-- **[flutter_bloc](https://pub.dev/packages/flutter_bloc)** (v8.1.6) - BLoC pattern implementation
-- **[equatable](https://pub.dev/packages/equatable)** (v2.0.5) - Value equality
-
-### Local Storage
-- **[shared_preferences](https://pub.dev/packages/shared_preferences)** (v2.3.2) - Local data persistence
-
-### Utilities
-- **[intl](https://pub.dev/packages/intl)** (v0.19.0) - Internationalization and date formatting
-
----
-
-
-### Design Pattern: BLoC (Business Logic Component)
-
-```
-┌──────────┐         ┌──────────┐         ┌──────────┐
-│   View   │ ─Event→ │   BLoC   │ ─Query→ │Repository│
-│  (UI)    │ ←State─ │ (Logic)  │ ←Data─  │  (Data)  │
-└──────────┘         └──────────┘         └──────────┘
-                           │
-                           ▼
-                    ┌──────────┐
-                    │ Firebase │
-                    │ Services │
-                    └──────────┘
+```mermaid
+flowchart LR
+    App["Flutter · Dart"] --> Auth["Firebase Auth"]
+    App --> Repo["Sports repository"]
+    Repo -->|Protected commands| API["Cloudflare Workers · TypeScript"]
+    API --> Check["Identity and permissions"]
+    Check --> Rules["Tournament and sport rules"]
+    Rules -->|Transactions| DB[("Cloud Firestore")]
+    DB -->|Snapshot listeners| Repo
 ```
 
-### Key Architectural Principles
+- **Mobile** · BLoC manages [authentication](lib/presentation/blocs/auth/auth_bloc.dart). The [sports repository](lib/sports/repository.dart) scopes team, match and registration data by sport.
+- **Backend** · The [command router](backend/src/core/router.ts) checks access and records operation receipts. Retrying a draw after a timeout can return the original result without generating another bracket.
+- **Access control** · [Firestore rules](firestore.rules) govern direct client access. The backend separately checks who can score a match, including when an assignment changes.
 
-1. **Separation of Concerns**: Clear division between UI, business logic, and data
-2. **Dependency Inversion**: High-level modules don't depend on low-level modules
-3. **Single Responsibility**: Each class has one reason to change
-4. **Testability**: Easy to unit test business logic independently
-5. **Scalability**: Easy to add new features without affecting existing code
+[Engineering decisions](docs/ENGINEERING_CHALLENGES.md) · [Data model](docs/DATABASE_SCHEMA_V2.md) · [Hosted API](docs/STAGE_6C_HOSTED_API.md)
 
----
+## Verify the project
 
-## 📂 Project Structure
+Local results for [revision 4eb85ab](https://github.com/rudrapratap19/ArenaFlow-main/commit/4eb85ab) with Flutter 3.44.6, Dart 3.12.2 and Node 24.18.0
 
-```
-lib/
-├── core/                           # Core application files
-│   ├── config/                     # App configuration
-│   ├── constants/                  # Constants (colors, strings, etc.)
-│   │   ├── app_colors.dart         # Color palette
-│   │   └── app_constants.dart      # App-wide constants
-│   ├── routing/                    # Navigation & routing
-│   │   └── app_router.dart         # Route definitions
-│   ├── theme/                      # Theme configuration
-│   │   └── app_theme.dart          # Light/Dark themes
-│   ├── utils/                      # Utility functions
-│   │   └── helpers.dart            # Helper methods
-│   └── widgets/                    # Reusable widgets
-│       ├── custom_app_bar.dart
-│       ├── empty_state.dart
-│       ├── loading_shimmer.dart
-│       ├── modern_card.dart
-│       └── status_badge.dart
-│
-├── data/                           # Data layer
-│   ├── models/                     # Data models
-│   │   ├── auth/                   # Authentication models
-│   │   │   └── user_model.dart
-│   │   ├── team/                   # Team models
-│   │   │   ├── team_model.dart
-│   │   │   └── player_model.dart
-│   │   ├── tournament/             # Tournament models
-│   │   │   └── tournament_model.dart
-│   │   └── match/                  # Match models
-│   │       └── match_model.dart
-│   ├── repositories/               # Data repositories
-│   │   ├── auth/
-│   │   │   └── auth_repository.dart
-│   │   ├── team/
-│   │   │   └── team_repository.dart
-│   │   ├── tournament/
-│   │   │   └── tournament_repository.dart
-│   │   └── match/
-│   │       └── match_repository.dart
-│   └── services/                   # External services
-│       └── firebase/
-│           ├── firebase_service.dart      # Firebase singleton
-│           └── local_storage_service.dart # SharedPreferences wrapper
-│
-├── presentation/                   # UI layer
-│   ├── blocs/                      # BLoC state management
-│   │   ├── auth/
-│   │   │   ├── auth_bloc.dart
-│   │   │   ├── auth_event.dart
-│   │   │   └── auth_state.dart
-│   │   ├── team/
-│   │   │   ├── team_bloc.dart
-│   │   │   ├── team_event.dart
-│   │   │   └── team_state.dart
-│   │   ├── tournament/
-│   │   │   ├── tournament_bloc.dart
-│   │   │   ├── tournament_event.dart
-│   │   │   └── tournament_state.dart
-│   │   ├── match/
-│   │   │   ├── match_bloc.dart
-│   │   │   ├── match_event.dart
-│   │   │   └── match_state.dart
-│   │   └── theme/
-│   │       └── theme_cubit.dart
-│   ├── views/                      # UI pages
-│   │   ├── auth/
-│   │   │   ├── login_page.dart
-│   │   │   └── sign_up_page.dart
-│   │   ├── dashboard/
-│   │   │   ├── admin_panel.dart
-│   │   │   └── user_panel.dart
-│   │   ├── team/
-│   │   │   ├── teams_list_page.dart
-│   │   │   ├── add_team_page.dart
-│   │   │   ├── team_roster_page.dart
-│   │   │   ├── add_player_page.dart
-│   │   │   └── player_profile_page.dart
-│   │   ├── tournament/
-│   │   │   ├── tournaments_list_page.dart
-│   │   │   ├── create_tournament_page.dart
-│   │   │   ├── tournament_details_page.dart
-│   │   │   ├── bracket_view_page.dart
-│   │   │   └── standings_page.dart
-│   │   └── match/
-│   │       ├── scheduled_matches_page.dart
-│   │       ├── match_making_page.dart
-│   │       ├── match_details_page.dart
-│   │       └── live_match_panel.dart
-│   └── widgets/                    # Feature-specific widgets
-│
-├── firebase_options.dart           # Firebase configuration
-└── main.dart                       # App entry point
-```
+| Check | Result |
+| --- | --- |
+| Flutter tests | 171 passed |
+| TypeScript backend tests | 218 passed |
+| Flutter analyzer | No issues |
+| TypeScript type check | Passed |
 
----
+The [CI workflow](.github/workflows/checks.yml) runs these checks without a hosted account. Emulator integration tests and authenticated staging checks are separate.
 
-## 🚀 Installation
-
-### Prerequisites
-
-Before you begin, ensure you have the following installed:
-- [Flutter SDK](https://flutter.dev/docs/get-started/install) (v3.9.0 or higher)
-- [Dart SDK](https://dart.dev/get-dart) (v3.9.0 or higher)
-- [Android Studio](https://developer.android.com/studio) or [VS Code](https://code.visualstudio.com/)
-- [Git](https://git-scm.com/)
-- A Firebase account
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/yourusername/arenaflow.git
-cd arenaflow
-```
-
-### Step 2: Install Dependencies
-
-```bash
+```sh
 flutter pub get
+flutter analyze --no-pub
+flutter test --no-pub
+npm ci --prefix backend
+npm run check --prefix backend
+npm test --prefix backend
 ```
 
-### Step 3: Firebase Setup
+[Android emulator setup](docs/GETTING_STARTED.md) · [Integration tests](backend/README.md#local-verification) · [Release checks](docs/STAGING_VERIFICATION.md)
 
-See [Firebase Setup](#-firebase-setup) section below for detailed instructions.
+## Developer
 
-### Step 4: Run the App
+Built by [Rudra Pratap](https://github.com/rudrapratap19) · Flutter, TypeScript and Firebase
 
-```bash
-# For development
-flutter run
-
-# For release build
-flutter build apk  # Android
-flutter build ios  # iOS
-```
-
----
-
-## 🔥 Firebase Setup
-
-### 1. Create a Firebase Project
-
-1. Go to [Firebase Console](https://console.firebase.google.com/)
-2. Click "Add Project"
-3. Enter project name: `arenaflow` (or your preferred name)
-4. Follow the setup wizard
-
-### 2. Configure Firebase for Flutter
-
-#### Install FlutterFire CLI
-
-```bash
-dart pub global activate flutterfire_cli
-```
-
-#### Configure Your Apps
-
-```bash
-flutterfire configure
-```
-
-This will:
-- Create `firebase_options.dart` with your configuration
-- Link your Flutter app to Firebase
-- Configure Android, iOS, and Web platforms
-
-### 3. Enable Authentication
-
-1. In Firebase Console, go to **Authentication**
-2. Click "Get Started"
-3. Enable **Email/Password** sign-in method
-4. Save changes
-
-### 4. Test access locally
-
-See [Firebase setup](FIREBASE_SETUP.md) for the isolated emulator workflow. The current rules cover authentication and the public directory only.
-
-### 6. Create Firestore Indexes
-
-Add these indexes for better query performance:
-
-```json
-{
-  "indexes": [
-    {
-      "collectionGroup": "matches",
-      "queryScope": "COLLECTION",
-      "fields": [
-        { "fieldPath": "status", "order": "ASCENDING" },
-        { "fieldPath": "scheduledTime", "order": "ASCENDING" }
-      ]
-    },
-    {
-      "collectionGroup": "tournamentMatches",
-      "queryScope": "COLLECTION",
-      "fields": [
-        { "fieldPath": "tournamentId", "order": "ASCENDING" },
-        { "fieldPath": "scheduledTime", "order": "ASCENDING" }
-      ]
-    }
-  ]
-}
-```
-
-### 7. Download Configuration Files
-
-#### For Android:
-1. Download `google-services.json`
-2. Place it in `android/app/`
-
-#### For iOS:
-1. Download `GoogleService-Info.plist`
-2. Place it in `ios/Runner/`
-
----
-
-## 📖 Usage
-
-### Legacy organizer screens (pending v2 access rules)
-
-1. **Login as Admin**
-   - Use admin credentials to access the admin dashboard
-   - Organizer approval requires trusted provisioning.
-
-2. **Create Teams**
-   - Navigate to Teams section
-   - Add new teams with sport type
-   - Manage team rosters
-
-3. **Add Players**
-   - Select a team
-   - Add player details (name, jersey number, position)
-   - Track player statistics
-
-4. **Create Tournaments**
-   - Choose tournament type (Single/Double Elimination, Round Robin)
-   - Set start date and sport type
-   - Register teams
-
-5. **Schedule Matches**
-   - Create matches with teams, venue, and time
-   - Set match status (Scheduled/Live/Completed)
-   - Update scores in real-time
-
-6. **Manage Live Matches**
-   - Start matches when scheduled
-   - Update scores as game progresses
-   - Add commentary
-   - Complete matches
-
-### For Users
-
-1. **Login as User**
-   - Use user credentials to access user dashboard
-   - View-only access to matches and tournaments
-
-2. **View Matches**
-   - Browse all matches
-   - Filter by status (Live/Scheduled/All)
-   - View match details
-
-3. **Follow Tournaments**
-   - View tournament brackets
-   - Check standings
-   - See match schedules
-
-4. **View Teams**
-   - Browse team rosters
-   - View player profiles
-   - Check team statistics
-
----
-
-## 🔌 API Reference
-
-### Authentication
-
-```dart
-// Sign In
-final user = await authRepository.signIn(email, password);
-
-// Sign Up
-final user = await authRepository.signUp(name, email, password);
-
-// Sign Out
-await authRepository.signOut();
-
-// Reset Password
-await authRepository.resetPassword(email);
-
-// Check Auth State
-final user = await authRepository.checkAuthState();
-```
-
-### Team Management
-
-```dart
-// Create Team
-final teamId = await teamRepository.createTeam(team);
-
-// Get Team
-final team = await teamRepository.getTeam(teamId);
-
-// Update Team
-await teamRepository.updateTeam(team);
-
-// Delete Team
-await teamRepository.deleteTeam(teamId);
-
-// Get Teams by Sport
-final teams = await teamRepository.getTeamsBySport(sport);
-```
-
-### Match Management
-
-```dart
-// Create Match
-final matchId = await matchRepository.createMatch(match);
-
-// Get Live Matches (Stream)
-final liveMatches = matchRepository.getLiveMatches();
-
-// Get Scheduled Matches (Stream)
-final scheduledMatches = matchRepository.getScheduledMatches();
-
-// Update Match Score
-await matchRepository.updateMatchScore(matchId, team1Score, team2Score);
-
-// Update Match Status
-await matchRepository.updateMatchStatus(matchId, status);
-
-// Add Commentary
-await matchRepository.addCommentary(matchId, commentary);
-```
-
-### Tournament Management
-
-```dart
-// Create Tournament
-final tournamentId = await tournamentRepository.createTournament(tournament);
-
-// Get Tournament
-final tournament = await tournamentRepository.getTournament(tournamentId);
-
-// Register Team
-await tournamentRepository.registerTeam(tournamentId, teamId);
-
-// Generate Bracket
-await tournamentRepository.generateBracket(tournamentId);
-```
-
----
-
-## 🎨 Customization
-
-### Colors
-
-Edit `lib/core/constants/app_colors.dart` to customize the color scheme:
-
-```dart
-class AppColors {
-  static const Color primary = Color(0xFF6366F1);
-  static const Color accent = Color(0xFF06B6D4);
-  // ... more colors
-}
-```
-
-### Theme
-
-Modify `lib/core/theme/app_theme.dart` to change the theme:
-
-```dart
-class AppTheme {
-  static ThemeData lightTheme = ThemeData(
-    primaryColor: AppColors.primary,
-    // ... theme configuration
-  );
-}
-```
-
-### Constants
-
-Update `lib/core/constants/app_constants.dart` for app-wide constants:
-
-```dart
-class AppConstants {
-  static const String appName = 'ArenaFlow';
-  static const String appVersion = '1.0.0';
-  // ... more constants
-}
-```
-
----
-
-## 🧪 Testing
-
-### Run Unit Tests
-
-```bash
-flutter test
-```
-
-### Run Integration Tests
-
-```bash
-flutter drive --target=test_driver/app.dart
-```
-
-### Code Coverage
-
-```bash
-flutter test --coverage
-genhtml coverage/lcov.info -o coverage/html
-```
-
----
-
-## 🚢 Deployment
-
-### Android
-
-```bash
-# Generate release APK
-flutter build apk --release
-
-# Generate App Bundle (recommended for Play Store)
-flutter build appbundle --release
-```
-
-
-
-### Web
-
-```bash
-# Build for web
-flutter build web --release
-```
-
----
-
-
-
-## 🗺️ Roadmap
-
-### Version 2.0 (Planned)
-
-- [ ] Push notifications for match updates
-- [ ] Live chat during matches
-- [ ] Video highlights integration
-- [ ] Advanced analytics and reports
-- [ ] Social media sharing
-- [ ] Multi-language support
-- [ ] Offline mode
-- [ ] Payment integration for tournament fees
-- [ ] Referee management
-- [ ] Match officials assignment
-
----
-
-<div align="center">
-
-**Made with ❤️ using Flutter**
-
-⭐ Star this repo if you find it helpful!
-
-</div>
+For a short code review, start with the [draw generator](backend/src/domain/draw.ts), then follow its output into the [Dart bracket reader](lib/sports/bracket.dart) and [competition tests](test/competition_test.dart).
