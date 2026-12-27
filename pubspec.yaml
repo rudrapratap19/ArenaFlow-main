@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.9.0
@@ -110,5 +110,8 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/app icon.png"
+  adaptive_icon_background: "#8A231C"
+  # Keep the 13% foreground inset in mipmap-anydpi-v26/ic_launcher.xml after regeneration.
+  adaptive_icon_foreground: "assets/app icon.png"
   min_sdk_android: 21
   remove_alpha_ios: true
